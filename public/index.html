@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #garage,#board{background:#2a1238f2}
 .tab{width:min(100%,520px);display:grid;gap:4px}.tab>div{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 12px;min-height:34px;background:var(--plum);text-align:left}.tab .me{background:var(--teal);color:#08302e}.tab span:nth-child(3){font-variant-numeric:tabular-nums}
 .tab .btn{min-height:44px;padding:4px 12px;background:var(--night);color:var(--ink)}.btn.cup{background:var(--coral);color:#3a0010}.btn:disabled{opacity:.6}
-#scope{display:flex;box-shadow:0 0 0 3px var(--ink)}#scope[hidden]{display:none}#scope button{min-height:44px;min-width:130px;background:var(--night);touch-action:manipulation}#scope [aria-pressed=true]{background:var(--teal);color:#08302e}
+a{color:var(--sun)}#scope{display:flex;box-shadow:0 0 0 3px var(--ink)}#scope[hidden]{display:none}#scope button{min-height:44px;min-width:130px;background:var(--night);touch-action:manipulation}#scope [aria-pressed=true]{background:var(--teal);color:#08302e}
 #podC{position:static;width:min(100%,480px);height:auto;box-shadow:0 0 0 3px var(--ink)}
 input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--night);border:2px solid var(--ink);border-radius:0;padding:6px 10px;width:230px;min-height:44px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:auto}textarea{resize:none}#board label{width:min(100%,520px)}#board textarea,#board input,#board select{width:62%}
 #over,#pause,#opts{background:#2a1238d9}
@@ -115,6 +115,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
    <h2>Tabla y retos</h2>
    <label>Pista <select id="tabS"></select></label>
    <div id="scope" class="seg" role="group" aria-label="Tabla" hidden><button id="sW">Mundial</button><button id="sF">Amigos</button></div>
+   <p id="webL">La tabla mundial está en <a href="https://motoloco-tour.vercel.app" target="_blank" rel="noopener">motoloco-tour.vercel.app</a>. Para llevar tus puntos, usa Copiar mi progreso en Ajustes y pégalo allá, en Tabla.</p>
    <div id="tabL" class="tab"></div><p id="tabE"></p>
    <button class="btn cup" id="pubB" hidden>Publicar mi tiempo</button>
    <label>Tu nombre <input type="text" id="nm" maxlength="12" autocomplete="nickname" placeholder="Para tus retos"></label>
@@ -679,7 +680,7 @@ $('tourB').onclick=async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB
 let tabI=3;
 // La tabla mundial solo existe donde responde /api/tabla (la versión web), no dentro de claude.ai.
 const ONLINE=/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
-const LINK=ONLINE?location.origin:'https://claude.ai/artifact/7KBqUH6spa6snYokNd9GFz';
+const LINK='https://motoloco-tour.vercel.app';
 let scope=ONLINE?'w':'f',world={},pubAt={},wErr='',wReq=0;
 async function callApi(q,o){const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const r=await fetch('/api/tabla'+q,{cache:'no-store',...o,signal:c.signal}),j=await r.json();if(!r.ok)throw Error(j.error||'La tabla no responde');if(!Array.isArray(j.list))throw Error('La tabla no responde');return j}
  catch(e){throw Error(e.name=='AbortError'||e instanceof TypeError||e instanceof SyntaxError?'Sin conexión con la tabla':e.message)}finally{clearTimeout(k)}}
@@ -702,7 +703,7 @@ function applyProgress(o){const N=(v,M)=>typeof v=='number'&&isFinite(v)&&v>=0?M
 async function copyDare(i,btn){const g=ghosts[i];if(!g)return;const txt='¡Te reto en MOTOLOCO TOUR! '+tracks[i].T.name+' en '+fmt(g.t)+'. Abre '+LINK+' , entra a Tabla y pega este mensaje completo: '+makeCode(i,g);
  try{await navigator.clipboard.writeText(txt);btn.textContent='¡Copiado! Pégalo en un chat'}catch(e){show('board');tabI=i;board();$('code').value=txt;$('code').focus();$('code').select();$('tM').textContent='No pude copiarlo solo. Copia el texto seleccionado y envíalo.'}}
 function board(){const sl=$('tabS');sl.textContent='';GROUPS.flat().forEach(i=>{const o=document.createElement('option');o.value=i;o.textContent=tracks[i].T.name;sl.append(o)});sl.value=tabI;$('nm').value=save.nm||'';
- const w=scope=='w';$('scope').hidden=!ONLINE;$('sW').setAttribute('aria-pressed',w);$('sF').setAttribute('aria-pressed',!w);
+ const w=scope=='w';$('scope').hidden=!ONLINE;$('webL').hidden=ONLINE;$('sW').setAttribute('aria-pressed',w);$('sF').setAttribute('aria-pressed',!w);
  let L;if(w)L=(world[tabI]||[]).map(f=>({...f,f}));else{L=(friends[tabI]||[]).map(f=>({...f,f}));if(save.best[tabI])L.push({n:'Tú',t:save.best[tabI],me:1})}
  L.sort((a,b)=>a.t-b.t);table($('tabL'),L.map(q=>({n:q.n+(w&&q.me?' (tú)':''),v:fmt(q.t),me:q.me})));
  [...$('tabL').children].forEach((d,k)=>{const q=L[k],b=document.createElement('button');b.className='btn';if(q.me){b.textContent=ghosts[tabI]?'Copiar reto':'Corre para retar';b.disabled=!ghosts[tabI];b.onclick=()=>copyDare(tabI,b)}else{b.textContent='Correr';b.setAttribute('aria-label','Correr contra '+q.n);b.onclick=()=>{audio();rival=q.f;tour=null;start(tabI)}}d.append(b)});
