@@ -1,0 +1,9 @@
+{
+  "name": "motoloco-tour",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.js", "dev": "node test/server.js" },
+  "dependencies": { "@vercel/blob": "^3.0.1" }
+}
