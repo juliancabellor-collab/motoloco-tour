@@ -35,6 +35,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #hud #speed{top:50px;left:14px;font-size:21px}
 #hud #gap{top:60px;right:12px;font-size:24px;color:#ff9aa4}#hud #gap.up{color:#7ff0d8}
 #hud #pts{top:74px;left:14px;font-size:21px;color:var(--sun)}
+#hud #sty{top:100px;left:14px;width:112px}#sty div{height:12px;margin-top:3px;background:var(--night);border:2px solid var(--ink)}#sty i{display:block;height:100%;width:0;background:var(--coral)}#sty.on span{color:var(--sun)}#sty.on i{background:var(--teal)}
 #pauseB{position:absolute;top:8px;right:10px;width:44px;height:44px;background:var(--plum);box-shadow:inset 0 -4px 0 #0005;pointer-events:auto}
 #hud #bar{top:40px;left:50%;width:min(44%,260px);height:12px;transform:translateX(-50%);background:var(--night);border:2px solid var(--ink)}
 #bar i{display:block;height:100%;width:0;background:var(--sun)}
@@ -116,7 +117,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
  <div id="stage">
   <canvas id="c"></canvas>
   <div id="hud" hidden>
-   <div id="pos"></div><div id="speed"></div><div id="gap"></div><div id="pts"></div><div id="time"></div>
+   <div id="pos"></div><div id="speed"></div><div id="gap"></div><div id="pts"></div><div id="time"></div><div id="sty"><span id="styT">Estilo</span><div><i id="styB"></i></div></div>
    <div id="bar"><i></i></div><div id="prog"></div><div id="msg" role="status"></div><div id="level"><i></i></div>
    <button id="pauseB" aria-label="Pausa">II</button>
   </div>
@@ -156,6 +157,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
    <label>Efectos <input type="checkbox" id="sfx"></label>
    <button class="btn" id="expB">Copiar mi progreso</button><p id="expM" role="status">Para llevar tus puntos, premios y récords a otro navegador: copia aquí y pega allá, en Tabla.</p>
    <p id="keys">Teclado: flecha arriba acelera, abajo frena, izquierda y derecha giran en el aire, espacio usa el turbo y P pausa.</p>
+   <p>Trucos: gira una vuelta completa para el mortal. Toca Gas dos veces en el aire para ir sin manos, solo en saltos grandes: si caes antes de volver al manubrio, te caes. Al llenar la barra de estilo arranca el super turbo.</p>
    <button class="btn main" id="optX">Listo</button>
   </section>
   <section class="scr" id="inst" hidden>
@@ -251,14 +253,15 @@ function sprites(r){
  bike.line(-14,-8,-4,-6,INK,3);bike.line(-19,-9,-13,-7,r.a,2);bike.line(7,-4,18,-2,r.a,2);bike.line(9,-5,16,-4,r.hi);
  bike.line(8,-10,6,-14,'#43466a',2);bike.disc(11,-9,1.5,'#fff4dc');}
  bike.outline(INK);
- const rd=Px(64,72,32,42),Q=r.hk||0;if(Q)r={...r,helm:['','#ffc92e','#d8284a','#4a2a5e','#e86a3c','#8a5a3c'][Q]};
+ const man=up=>{const rd=Px(64,72,32,42),Q=r.hk||0;if(Q)r={...r,helm:['','#ffc92e','#d8284a','#4a2a5e','#e86a3c','#8a5a3c'][Q]};
  if(r.kind=='ajo'){rd.line(-9,-8,-15,-12,r.skin,4);rd.line(-15,-12,-21,-11,r.skin,3);rd.line(-14,-15,-20,-14,r.sk2,1)}
  if(r.kind=='arm'){rd.disc(-7,-14,5,'#a88f7d');rd.line(-11,-15,-5,-18,'#d6bfa6');rd.line(-11,-12,-4,-16,'#7c6656')}
  if(r.kind=='igu'){rd.line(-9,-8,-22,-13,r.skin,2)}
  if(r.kind=='tec'){rd.poly([[-6,-18],[-16,-10],[-8,-7]],r.helm)}
  rd.line(-7,-8,2,-6,r.suit,5);rd.line(2,-6,0,1,r.sd,4);rd.rect(-2,1,6,3,'#4b1d52');
  rd.line(-7,-9,-2,-18,r.suit,7);rd.line(-9,-10,-5,-19,r.sd,2);
- rd.line(-1,-17,3,-12,r.sd,3);rd.line(3,-12,7,-14,r.suit,3);rd.disc(7,-14,1.5,r.skin);
+ if(!up){rd.line(-1,-17,3,-12,r.sd,3);rd.line(3,-12,7,-14,r.suit,3);rd.disc(7,-14,1.5,r.skin)}
+ else if(up==1){rd.line(-4,-17,-10,-23,r.sd,3);rd.line(-10,-23,-11,-32,r.sd,3);rd.disc(-11,-34,2,r.skin)}
  if(r.kind=='ajo'){for(const[a,b]of[[-11,-31],[-14,-26],[-12,-21]]){rd.line(-3,-25,a,b,r.sk2,2);rd.dot(a-1,b-1,'#ff5d6c');rd.dot(a+1,b-2,'#ff5d6c');rd.dot(a-1,b+1,'#ff5d6c')}}
  rd.disc(1,-25,6,r.helm);
  rd.poly([[2,-27],[8,-26],[9,-23],[7,-20],[2,-20]],r.skin);rd.rect(3,-27,5,3,INK);rd.rect(4,-27,2,1,'#7fd8ff');rd.line(4,-21,8,-22,r.sk2);
@@ -271,8 +274,10 @@ function sprites(r){
  if(r.kind=='arm'){rd.rect(-4,-34,2,4,r.skin);rd.rect(0,-34,2,3,r.skin)}
  if(r.kind=='igu'){for(let i=0;i<4;i++)rd.line(-5-i%2,-22-i*3,-9,-24-i*3,'#c7ef6a',2)}
  if(r.kind=='tec'){rd.line(-3,-30,-6,-35,r.helm,2);rd.line(3,-31,2,-35,r.helm,2);rd.rect(8,-24,3,2,'#ffc53d')}
- rd.outline(INK);
- return{bike:bike.c,rider:rd.c}}
+ if(up==1){rd.line(0,-16,9,-19,r.suit,3);rd.line(9,-19,12,-29,r.suit,3);rd.line(10,-18,13,-28,r.sd,1);rd.disc(12,-32,2,r.skin)}
+ if(up==2){rd.line(-1,-16,7,-15,r.suit,3);rd.line(7,-15,13,-20,r.suit,3);rd.disc(14,-21,1.6,r.skin)}
+ return rd.outline(INK).c};
+ return{bike:bike.c,rider:man(0),up:man(1),mid:man(2)}}
 riders.forEach(r=>Object.assign(r,sprites(r)));
 const mkWheels=(rim,hub,spk)=>[0,1,2,3].map(f=>{const p=Px(18,18,9,9);p.disc(0,0,7,'#3a2148');p.disc(0,0,4.6,rim);p.disc(0,0,3.6,hub);
  for(let i=0;i<4;i++){const a=f*TAU/16+i*TAU/4;p.line(0,0,Math.cos(a)*4,Math.sin(a)*4,spk)}
@@ -445,40 +450,41 @@ function build(pi){
 const tracks=plans.map((_,i)=>build(i));
 
 /* ---------- física ---------- */
-const G=345;
-const newBike=(i,t)=>({i,x:150-i*36,y:t.gy(150-i*36),vx:0,vy:0,ang:0,av:0,air:false,airT:0,rot:0,boost:.35,crash:0,safe:0,flips:0,crashes:0,wh:0,done:0,squash:0,lean:0});
+const G=345,HANDS=.62,SUPER=3.5; // segundos sin manos y de super turbo
+const newBike=(i,t)=>({i,x:150-i*36,y:t.gy(150-i*36),vx:0,vy:0,ang:0,av:0,air:false,airT:0,rot:0,boost:.35,crash:0,safe:0,flips:0,crashes:0,wh:0,done:0,squash:0,lean:0,hands:0,nh:0,tricks:0,style:0,sup:0});
 function ev(b,type,n){if(b===me&&mode!='title')onEvent(type,n)}
 function stepBike(b,inp,dt,t){
  if(b.crash>0){b.crash-=dt;b.vx*=.985;b.x+=b.vx*dt;b.y+=(t.gy(b.x)-b.y)*.2;b.ang+=b.vx*dt*.05;
   if(b.crash<=0){b.vx=40;b.vy=0;b.ang=0;b.av=0;b.air=false;b.safe=1.2}return}
  b.safe-=dt;b.squash*=.92;b.lean+=(inp.tilt-b.lean)*.1;
- const turbo=inp.turbo&&b.boost>0;b.turbo=turbo;if(turbo)b.boost=Math.max(0,b.boost-dt*.36);
+ const sup=b.sup>0&&!b.done;if(b.sup>0)b.sup=Math.max(0,b.sup-dt);
+ const turbo=sup||inp.turbo&&b.boost>0;b.turbo=turbo;if(turbo&&!sup)b.boost=Math.max(0,b.boost-dt*.36);
  if(!b.air){
   const s=(t.gy(b.x)-t.gy(b.x-5))/5,c=1/Math.hypot(1,s);let v=Math.hypot(b.vx,b.vy)*(b.vx<0?-1:1);
-  const mud=t.mud.some(m=>b.x>m[0]&&b.x<m[1]),top=(turbo?345:250)*(inp.k||1)*(mud?.45:1);
-  if(inp.gas||turbo)v+=(turbo?330:190)*(1-Math.min(1,v/top))*1.5*dt;else v-=v*.35*dt;
+  const mud=!sup&&t.mud.some(m=>b.x>m[0]&&b.x<m[1]),top=(sup?400:turbo?345:250)*(inp.k||1)*(mud?.45:1);
+  if(inp.gas||turbo)v+=(sup?460:turbo?330:190)*(1-Math.min(1,v/top))*1.5*dt;else v-=v*.35*dt;
   if(v>top)v-=(v-top)*(mud?3.4:.9)*dt;
   if(inp.brake)v-=Math.min(Math.max(v,0),330*dt);
-  v+=G*.42*s*c*dt;if(v<0)v=0;if(inp.gas&&v<26)v=26;
+  v+=G*.42*s*c*dt;if(v<0)v=0;if(inp.gas&&v<26)v=26;v=Math.min(v,430);
   b.vx=v*c;b.vy=v*s*c;b.mud=mud&&v>40;
   const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt+G*dt*dt/2,g=t.gy(nx);b.x=nx;
-  if(ny<g-.55){b.y=ny;b.vy+=G*dt;b.air=true;b.airT=0;b.rot=0;b.av=0}
+  if(ny<g-.55){b.y=ny;b.vy+=G*dt;b.air=true;b.airT=0;b.rot=0;b.av=0;b.hands=0;b.nh=0}
   else{b.y=g;const ns=Math.atan((t.gy(nx)-t.gy(nx-5))/5)-Math.max(0,-b.lean)*.22;b.ang+=norm(ns-b.ang)*Math.min(1,dt*22)}
   b.wh+=v*dt/7;
  }else{
-  b.airT+=dt;b.vy+=G*dt;if(turbo)b.vx+=60*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  b.airT+=dt;b.vy+=G*dt;if(turbo)b.vx=Math.max(b.vx,Math.min(430,b.vx+60*dt));if(b.hands>0&&(b.hands-=dt)<=0){b.hands=0;b.nh++}b.x+=b.vx*dt;b.y+=b.vy*dt;
   let want=inp.tilt*8;if(Math.abs(inp.tilt)<.06)want=clamp(norm(Math.atan2(b.vy,b.vx)-b.ang),-1,1)*.12;
   b.av+=(want-b.av)*Math.min(1,dt*11);b.ang+=b.av*dt;b.rot+=b.av*dt;b.wh+=dt*20;
   const g=t.gy(b.x);
   if(b.y>=g){
    const s=(t.gy(b.x+3)-t.gy(b.x-5))/8,sa=Math.atan(clamp(s,-1.4,1.4)),df=Math.abs(norm(b.ang-sa)),fl=Math.floor((Math.abs(b.rot)+.9)/TAU);
-   b.y=g;b.air=false;
-   if(df>.9&&b.airT>.12&&b.safe<=0){b.crash=1.25;b.crashes++;b.vx*=.6;ev(b,'crash');return}
+   b.y=g;b.air=false;const loose=b.hands>.05;if(b.hands>0&&!loose)b.nh++;b.hands=0;
+   if(loose||df>.9&&b.airT>.12&&b.safe<=0){b.sup=0;b.crash=1.25;b.crashes++;b.vx*=.6;ev(b,'crash',loose);return}
    const c=Math.cos(sa),sn=Math.sin(sa);let v=b.vx*c+b.vy*sn;const hard=Math.abs(b.vy*c-b.vx*sn);v=Math.max(30,v);
    if(df>.42&&b.airT>.25)v*=.68;
    b.vx=v*c;b.vy=v*sn;b.ang=sa+norm(b.ang-sa);b.squash=Math.min(4,hard/45);
-   if(fl){b.flips+=fl;b.boost=Math.min(1,b.boost+.4*fl)}
-   if(b.airT>.3){const perf=df<.2;if(perf)b.boost=Math.min(1,b.boost+.1);ev(b,fl?'flip':perf?'perfect':'land',fl)}}
+   b.tricks+=fl+b.nh;if(fl){b.flips+=fl;b.boost=Math.min(1,b.boost+.4*fl)}
+   if(b.airT>.3){const perf=df<.2;if(perf)b.boost=Math.min(1,b.boost+.1);ev(b,fl||b.nh?'trick':perf?'perfect':'land',{fl,nh:b.nh,perf})}}
  }
  if(b.x<20)b.x=20;
 }
@@ -526,15 +532,21 @@ function table(box,rows){box.textContent='';box.hidden=!rows.length;rows.forEach
 function podium(o){const c=$('podC'),g=c.getContext('2d'),T=themes[3];g.imageSmoothingEnabled=false;g.drawImage(skyFor(T,240,110),0,0);g.drawImage(T.layers[0],-140,-8);g.fillStyle='#4b1d52';g.fillRect(0,96,240,14);
  for(let i=0;i<60;i++){g.fillStyle=['#ffc53d','#ff5d6c','#1fb5a8','#fff4dc'][i%4];g.fillRect(i*73%240,i*37%88,2,2)}
  [[1,68,24],[0,120,38],[2,172,15]].forEach(([k,x,h])=>{g.fillStyle=INK;g.fillRect(x-25,95-h,50,h+1);g.fillStyle=['#ffc53d','#c8d0e0','#d8854a'][k];g.fillRect(x-24,96-h,48,h);g.fillStyle='#ffffff66';g.fillRect(x-24,96-h,48,2);g.drawImage(riders[o[k]].rider,x-32,96-h-47);g.fillStyle=INK;for(let j=0;j<=k;j++)g.fillRect(x-k*3+j*6-1,101-h,3,7)})}
-function start(i){load(i);setGhost(i);$('retryP').hidden=!!tour;mode='count';count=3.4;show('');$('hud').hidden=false;$('pad').classList.add('on');$('level').hidden=!motion.on;say('');
+function start(i){load(i);setGhost(i);$('retryP').hidden=!!tour;mode='count';count=3.4;gasT=-9;show('');$('hud').hidden=false;$('pad').classList.add('on');$('level').hidden=!motion.on;say('');
  $('prog').innerHTML=riders.map(r=>`<i style="background:${r.a}"></i>`).reverse().join('');audio();music(true);wake()}
 let lock=null;async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
 function say(s,t=1.1){$('msg').textContent=s;msgT=t}
 function onEvent(k,n){
- if(k=='crash'){say('¡Porrazo!');shake=8;beep('crash');for(let i=0;i<26;i++)puff(me.x,me.y-8,'#fff4dc',150)}
- if(k=='flip'){const q=150*n+100*(n-1);score+=q;say((n>1?'¡Mortal x'+n+'!':'¡Mortal!')+' +'+q);beep('flip')}
- if(k=='perfect'){score+=40;say('Aterrizaje fino +40',.7);beep('ok')}
+ if(k=='crash'){me.style*=.5;say(n?'¡Porrazo sin manos!':'¡Porrazo!');shake=8;beep('crash');for(let i=0;i<26;i++)puff(me.x,me.y-8,'#fff4dc',150)}
+ if(k=='trick'){const{fl,nh}=n,both=fl&&nh,q=(fl?150*fl+100*(fl-1):0)+120*nh+(both?100:0);score+=q;
+  say((fl?(fl>1?'¡Mortal x'+fl:'¡Mortal')+(nh?' sin manos!':'!'):nh>1?'¡Sin manos x'+nh+'!':'¡Sin manos!')+' +'+q);beep('flip');addStyle(fl*.35+nh*.3+(both?.15:0)+(n.perf?.08:0))}
+ if(k=='perfect'){score+=40;say('Aterrizaje fino +40',.7);beep('ok');addStyle(.08)}
  if(k!='crash')for(let i=0;i<9;i++)puff(me.x+(Math.random()*30-15),me.y,tr.T.top,70)}
+/* estilo: se llena con trucos; al completarse arranca solo el super turbo */
+function addStyle(v){if(me.sup>0||me.done)return;me.style=Math.min(1,me.style+v);if(me.style>.995){me.style=0;me.sup=SUPER;say('¡SUPER TURBO!',1.4);beep('super');shake=5}}
+let gasT=-9;
+function tapGas(){if(mode!='race'||!me.air||me.crash>0){gasT=-9;return}
+ if(!me.hands&&clock-gasT<.4&&gasT>=clock-me.airT){me.hands=HANDS;gasT=-9;beep('hands')}else gasT=clock}
 function puff(x,y,c,s=40){if(parts.length<160)parts.push({x,y,vx:(Math.random()-.6)*s,vy:-Math.random()*s,l:.35+Math.random()*.4,c})}
 function finish(){
  mode='over';const t=clock,old=save.best[tr.id],rec=!old||t<old;if(rec)save.best[tr.id]=t;
@@ -545,7 +557,7 @@ function finish(){
  beep('win');say('');
  setTimeout(()=>{if(mode!='over')return;show('over');$('hud').hidden=true;$('pad').classList.remove('on');
  $('oT').textContent=pl==1?'¡Primer lugar!':pl+'.º lugar';
- $('stats').innerHTML=[['+'+num(won),'Puntos'],[fmt(t),'Tiempo'],[me.flips,'Mortales'],[me.crashes,'Caídas']].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+ $('stats').innerHTML=[['+'+num(won),'Puntos'],[fmt(t),'Tiempo'],[me.tricks,'Trucos'],[me.crashes,'Caídas']].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
  $('oM').textContent='Pilotaje '+num(ride)+' + puesto '+bon+(rb?' + récord '+rb:'')+'. Total: '+num(save.pts)+'.'+(rec?' ¡Nuevo récord de pista!':'');
  $('news').textContent='';$('news').hidden=!news.length;news.forEach(it=>{const b=document.createElement('button'),q=document.createElement('span');b.className='btn';q.textContent=(it.k=='bike'?'¡Moto ':'¡Casco ')+it.n+' desbloqueado! Usar'.replace('desbloqueado',it.k=='bike'?'desbloqueada':'desbloqueado');b.append(icon(it),q);b.onclick=()=>{save[it.k]=it.i;store();dress();q.textContent=it.n+': en uso';beep('ok')};$('news').append(b)});if(news.length)beep('flip');
  const beat=gh&&t<gh.t,df=gh&&Math.abs(t-gh.t).toFixed(2);if(gh)$('oM').textContent+=(rv?(beat?' Le ganaste a '+rv.n+' por ':' '+rv.n+' te ganó por '):(beat?' Le ganaste a tu fantasma por ':' Tu fantasma ganó por '))+df+' s.';
@@ -595,11 +607,11 @@ const read=r=>typeof r=='string'?r:r===true?'granted':typeof r?.motion=='string'
  if(!window.DeviceMotionEvent?.requestPermission&&!window.DeviceOrientationEvent?.requestPermission&&(!motion.perm||motion.state=='granted'))motion.listen()})();
 function ui(){
  $('motionB').hidden=motion.on||!touch;document.querySelectorAll('.tb').forEach(b=>b.hidden=motion.on);$('level').hidden=!motion.on;$('motionB').textContent=motion.again?'Toca otra vez para permitir':'Activar inclinación';
- $('tip').textContent=motion.on?'Inclinación lista. En el aire, ladea el teléfono como un volante para girar la moto. Conviene bloquear la rotación de pantalla.'
+ $('tip').textContent=motion.on?'Inclinación lista. En el aire, ladea el teléfono para girar y toca Gas dos veces para ir sin manos. Conviene bloquear la rotación de pantalla.'
   :motion.again?'Falta un paso: toca otra vez el botón amarillo y elige Permitir.'
   :motion.bad?({app:'La app de Claude no deja usar el sensor. Abre este enlace en Safari. ',denied:'El iPhone tiene el permiso rechazado. Cierra esta pestaña, abre el enlace de nuevo y elige Permitir. ',none:'No llegan datos del sensor. Abre el enlace directamente en Safari y vuelve a intentarlo. '})[motion.bad]+'Mientras, usa los botones ↺ ↻. (Diagnóstico: '+motion.state+' / '+(motion.log||'sin respuesta')+')'
-  :touch?'Activa la inclinación y elige pista. Los mortales y los buenos aterrizajes cargan el turbo.'
-  :'Flecha arriba acelera, izquierda y derecha giran en el aire, espacio usa el turbo. Ábrelo en el teléfono para jugar inclinándolo.'}
+  :touch?'Activa la inclinación y elige pista. En el aire, dos toques a Gas: sin manos. Llena la barra de estilo con trucos.'
+  :'Flecha arriba acelera, izquierda y derecha giran en el aire, espacio usa el turbo; dos toques arriba en el aire: sin manos. Ábrelo en el teléfono para jugar inclinándolo.'}
 $('motionB').onclick=()=>{const q=motion.ask();$('tip').textContent='Buscando el sensor…';audio();return q};
 
 /* ---------- sonido ---------- */
@@ -614,6 +626,7 @@ let nb;function noise(t,d,v,out,hp){if(!nb){nb=AC.createBuffer(1,AC.sampleRate*.
 function beep(k){if(!AC)return;const t=AC.currentTime,sq=(f,d,l)=>note(f,t+d,l,'square',.12,sg);
  if(k=='spark')note(980,t,.12,'square',.08,sg,1560);if(k=='ok'){sq(660,0,.08);sq(990,.07,.12)}
  if(k=='flip')[523,659,784,1047].forEach((f,i)=>sq(f,i*.06,.12));if(k=='crash'){noise(t,.45,.5,sg);note(220,t,.4,'sawtooth',.2,sg,45)}
+ if(k=='hands')note(420,t,.22,'triangle',.22,sg,1250);if(k=='super'){[392,523,659,784,1047,1319].forEach((f,i)=>sq(f,i*.05,.16));noise(t,.7,.25,sg,700)}
  if(k=='tick')sq(440,0,.14);if(k=='go')sq(880,0,.35);if(k=='win')[523,523,698,880,698,1047].forEach((f,i)=>sq(f,i*.13,.22))}
 const midi=n=>440*2**((n-69)/12),BASS=[0,0,7,0,3,3,10,3,5,5,0,5,7,7,10,7],LEAD=[12,-1,15,17,-1,19,-1,15,17,-1,12,-1,10,12,-1,-1,19,-1,22,-1,24,22,-1,19,17,19,-1,15,-1,14,10,-1];
 function music(on){musOn=on;if(on&&AC)musT=AC.currentTime+.05;if(engG&&!on)engG.gain.value=0}
@@ -652,8 +665,9 @@ function drawBike(b){
  else cx.rotate(a);
  if(b.safe>0&&b.safe<1.2&&(tick*14&1)&&b.crashes)cx.globalAlpha=.45;
  const f=(R.wh||wheels)[(b.wh*4|0)&3];cx.drawImage(f,-22,-3);cx.drawImage(f,4,-3);
- cx.drawImage(R.bike,-32,-34+sq);if(!(b.crash>0))cx.drawImage(R.rider,-32+Math.round(b.lean*3),-42+sq*2);
- if(b.turbo){cx.fillStyle='#ff5d6c';cx.fillRect(-28-Math.random()*8,-2,12,4);cx.fillStyle='#ffe08a';cx.fillRect(-23,-1,7,2)}
+ cx.drawImage(R.bike,-32,-34+sq);if(!(b.crash>0))cx.drawImage(b.hands>0&&R.up?(b.hands>HANDS-.07||b.hands<.13?R.mid:R.up):R.rider,-32+Math.round(b.lean*3),-42+sq*2);
+ if(b.sup>0){for(const[k,l,h]of[['#ff5d6c',26,8],['#ffc53d',18,6],['#7ff0d8',11,4]]){const w=l+Math.random()*9|0;cx.fillStyle=k;cx.fillRect(-16-w,-h/2,w,h)}}
+ else if(b.turbo){cx.fillStyle='#ff5d6c';cx.fillRect(-28-Math.random()*8,-2,12,4);cx.fillStyle='#ffe08a';cx.fillRect(-23,-1,7,2)}
  cx.restore()}
 function arch(x,fin){const X=Math.round(x-cam.x),Y=Math.round(tr.gy(x)-cam.y);if(X<-90||X>W+90)return;
  for(const s of[-34,34]){cx.fillStyle=INK;cx.fillRect(X+s-4,Y-86,8,87);cx.fillStyle='#ff5d6c';cx.fillRect(X+s-3,Y-85,6,85);cx.fillStyle='#fff4dc';for(let i=0;i<5;i++)cx.fillRect(X+s-3,Y-80+i*17,6,7)}
@@ -672,11 +686,12 @@ function draw(){
   for(let j=-r;j<=r;j++){const n=Math.max(1,Math.round(w*(1-Math.abs(j)/r)));cx.fillStyle=INK;cx.fillRect(x-n-1,y+j,n*2+2,1);cx.fillStyle=j<0?'#fff2a8':k.big?'#ff5d6c':'#ffc53d';cx.fillRect(x-n,y+j,n*2,1)}}
  drawGhost();for(let i=3;i>=0;i--)drawBike(all[i]);
  if(T.rain){cx.fillStyle='#e4f0f488';for(let i=0;i<(calm?18:52);i++){const x=((i*97-cam.x*.6-tick*60)%W+W)%W,y=(i*53+tick*(260+i%5*30))%H;cx.fillRect(x|0,y|0,1,5+i%3)}}
+ if(me.sup>0&&mode=='race'&&!calm){cx.fillStyle='#fff4dc55';for(let i=0;i<14;i++){const w=30+i*13%46;cx.fillRect(((i*131-tick*900)%(W+90)+W+90)%(W+90)-90|0,(i*47+9)%H,w,1+i%2)}}
  for(const p of parts){cx.fillStyle=p.c;const z=p.l>.35?3:2;cx.fillRect(Math.round(p.x-cam.x),Math.round(p.y-cam.y),z,z)}
  if(mode!='title'){const pl=me.done?all.filter(b=>b.done).length&&placedAt():1+all.filter(b=>b!==me&&b.x>me.x).length;
   $('pos').innerHTML=pl+'<small>/4</small>';$('time').textContent=fmt(clock);$('speed').textContent=Math.round(Math.hypot(me.vx,me.vy)*.42)+' km/h';$('pts').textContent=num(score)+' pts';
   if((gapN=(gapN+1)%6)==0){const g=ghost&&mode=='race'?gap():null,e=$('gap');e.textContent=g==null?'':(g<0?'−':'+')+Math.abs(g).toFixed(2);e.className=g<0?'up':''}
-  $('bar').firstChild.style.width=me.boost*100+'%';const pi=$('prog').children;all.forEach((b,i)=>pi[3-i].style.left=clamp(b.x/tr.fin,0,1)*100+'%');
+  $('bar').firstChild.style.width=me.boost*100+'%';const su=me.sup>0;$('sty').className=su?'on':'';$('styT').textContent=su?'Super turbo':'Estilo';$('styB').style.width=(su?me.sup/SUPER:me.style)*100+'%';const pi=$('prog').children;all.forEach((b,i)=>pi[3-i].style.left=clamp(b.x/tr.fin,0,1)*100+'%');
   if(motion.on)$('level').firstChild.style.left=50+motion.val()*46+'%'}
 }
 let myPl=0,gapN=0;const placedAt=()=>{if(clock!==placedAt.c){placedAt.c=clock;myPl=placed}return myPl};
@@ -686,12 +701,12 @@ let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=
 
 /* ---------- entradas ---------- */
 const K={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'turbo',ShiftLeft:'turbo'};
-addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();inp[K[e.code]]=1}});
+addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(K[e.code]=='gas'&&!e.repeat)tapGas();inp[K[e.code]]=1}});
 addEventListener('keyup',e=>{if(K[e.code])inp[K[e.code]]=0});
 const clearInp=()=>{for(const k in inp)inp[k]=0;document.querySelectorAll('.dn').forEach(b=>b.classList.remove('dn'))};
 addEventListener('blur',clearInp);document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);clearInp();AC?.suspend()}else AC?.resume()});
 for(const[id,k]of[['gas','gas'],['brake','brake'],['turbo','turbo'],['tl','l'],['tr','r']]){const b=$(id),up=()=>{inp[k]=0;b.classList.remove('dn')};
- b.addEventListener('pointerdown',e=>{e.preventDefault();inp[k]=1;b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}});b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(k=='gas')tapGas();inp[k]=1;b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}});b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
 addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 function cards(){const box=$('tracks');box.textContent='';document.querySelectorAll('#grp button').forEach((b,k)=>b.setAttribute('aria-pressed',k==save.grp));$('tracks').className=save.grp?'':'five';tracksOf().forEach(i=>{const t=tracks[i],b=document.createElement('button'),c=mk(150,72),g=c.getContext('2d'),T=t.T;
  g.drawImage(skyFor(T,150,72),0,0);T.layers.forEach((l,k)=>g.drawImage(l,k?-150-k*40:-172,[T.far[2]>70?-8:-46,T.mid[2]<20?-46:-36,T.mid[2]>70?0:-24][k]));g.drawImage(T.soilC,0,0,150,20,0,60,150,20);g.fillStyle=T.top;g.fillRect(0,58,150,3);g.drawImage(T.props[1],104,16);
@@ -759,7 +774,7 @@ $('sens').value=save.sens;$('inv').checked=save.inv;$('mus').checked=save.mus;$(
 $('opts').addEventListener('input',()=>{save.sens=+$('sens').value;save.inv=$('inv').checked;save.mus=$('mus').checked;save.sfx=$('sfx').checked;save.gho=$('gho').checked;store();vol()});
 try{if(sessionStorage.getItem('ajo2')){sessionStorage.removeItem('ajo2');motion.again=!!window.DeviceMotionEvent?.requestPermission}}catch(e){}
 title();ui();requestAnimationFrame(frame);
-if(location.protocol=='file:')window.__t={tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
+if(location.protocol=='file:')window.__t={tapGas,addStyle,riders,tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
 }
 </script>
 </body>
