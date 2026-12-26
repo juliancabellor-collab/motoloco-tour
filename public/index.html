@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 /* pantallas */
 .scr{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;padding:18px 16px;gap:14px;text-align:center}
 .scr>*{flex-shrink:0}.scr>:first-child{margin-top:auto}.scr>.row:nth-last-child(-n+2),#optX,#garX,#tabX{margin-bottom:auto}
-#garage,#board,#inst{background:#2a1238f2}
+#garage,#board,#inst,#tricks{background:#2a1238f2}
 .tab{width:min(100%,520px);display:grid;gap:4px}.tab>div{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 12px;min-height:34px;background:var(--plum);text-align:left}.tab .me{background:var(--teal);color:#08302e}.tab span:nth-child(3){font-variant-numeric:tabular-nums}
 .tab .btn{min-height:44px;padding:4px 12px;background:var(--night);color:var(--ink)}.btn.cup{background:var(--coral);color:#3a0010}.btn:disabled{opacity:.6}
 a{color:var(--sun)}#scope{display:flex;box-shadow:0 0 0 3px var(--ink)}#scope[hidden]{display:none}#scope button{min-height:44px;min-width:130px;background:var(--night);touch-action:manipulation}#scope [aria-pressed=true]{background:var(--teal);color:#08302e}
@@ -108,6 +108,9 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
 @media(orientation:portrait){.touch #pad.on{height:calc(min(34%,270px) + var(--sb));padding-bottom:calc(22px + var(--sb))}}
 @media(max-height:460px){.scr{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#over{padding-bottom:0}#over>.row:last-child{padding-bottom:calc(10px + var(--sb))}#grp{left:calc(14px + var(--sl))}}
 @media(display-mode:standalone){html,body{height:100vh}}
+#triL{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;width:min(100%,780px)}
+#triL article{background:var(--plum);text-align:left;padding-bottom:12px}#triL canvas{position:static;width:100%;height:auto}
+#triL h3{margin:8px 14px 0;font-size:28px}#triL p{margin:2px 14px 6px;color:var(--sun)}#triL ol{margin:0 14px;padding-left:1.2em;display:grid;gap:4px}
 #inst ol{margin:0;padding-left:1.4em;max-width:46ch;text-align:left;display:grid;gap:10px}
 #expB2{margin-top:6px}
 </style>
@@ -126,7 +129,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
    <div id="grp" role="group" aria-label="Escenarios"><button id="g0">Chile</button><button id="g1">Mundo Loco</button></div>
    <div id="tracks"></div>
    <p id="tip"></p>
-   <div class="row"><button class="btn main" id="motionB">Activar inclinación</button><button class="btn cup" id="tourB">Tour Chile</button><button class="btn" id="tabB">Tabla</button><button class="btn" id="garB">Garaje</button><button class="btn" id="optB">Ajustes</button><button class="btn" id="insB" hidden>Instalar</button></div>
+   <div class="row"><button class="btn main" id="motionB">Activar inclinación</button><button class="btn cup" id="tourB">Tour Chile</button><button class="btn" id="triB">Trucos</button><button class="btn" id="tabB">Tabla</button><button class="btn" id="garB">Garaje</button><button class="btn" id="optB">Ajustes</button><button class="btn" id="insB" hidden>Instalar</button></div>
    <claude-share id="shareT"></claude-share>
   </section>
   <section class="scr" id="board" hidden>
@@ -157,8 +160,13 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
    <label>Efectos <input type="checkbox" id="sfx"></label>
    <button class="btn" id="expB">Copiar mi progreso</button><p id="expM" role="status">Para llevar tus puntos, premios y récords a otro navegador: copia aquí y pega allá, en Tabla.</p>
    <p id="keys">Teclado: flecha arriba acelera, abajo frena, izquierda y derecha giran en el aire, espacio usa el turbo y P pausa.</p>
-   <p>Trucos: gira una vuelta completa para el mortal. Toca Gas dos veces en el aire para ir sin manos, solo en saltos grandes: si caes antes de volver al manubrio, te caes. Al llenar la barra de estilo arranca el super turbo.</p>
    <button class="btn main" id="optX">Listo</button>
+  </section>
+  <section class="scr" id="tricks" hidden>
+   <h2>Trucos</h2>
+   <p>Hazlos en el aire y cae bien parado. Llenan la barra de estilo y, al completarla, arranca el super turbo.</p>
+   <div id="triL"></div>
+   <button class="btn main" id="triX">Listo</button>
   </section>
   <section class="scr" id="inst" hidden>
    <h2>Instalar MOTOLOCO</h2>
@@ -523,7 +531,7 @@ function resize(){const r=$('stage').getBoundingClientRect(),a=r.width/Math.max(
  cv.width=W;cv.height=H;cx.imageSmoothingEnabled=false;skyKey=''}
 new ResizeObserver(resize).observe($('stage'));resize();
 function load(i){tr=tracks[i];tr.sparks.forEach(s=>s.got=0);all=riders.map((_,k)=>newBike(k,tr));me=all[0];clock=0;score=0;recd=[];rstep=0;parts=[];placed=0;cam.x=me.x-W*.3;cam.y=me.y-H*.64}
-const show=id=>['title','opts','pause','over','garage','board','inst'].forEach(k=>$(k).hidden=k!==id);
+const show=id=>['title','opts','pause','over','garage','board','inst','tricks'].forEach(k=>$(k).hidden=k!==id);
 function title(){mode='title';tour=null;rival=null;ghost=null;{const G=tracksOf();load(G[Math.random()*G.length|0])}all.forEach(b=>b.x+=200);show('title');$('hud').hidden=true;$('pad').classList.remove('on');cards();music(false)}
 const TOUR=[10,7,5,3];let tour=null;
 function startTour(){save.grp=0;store();tour={s:0,pts:[0,0,0,0],time:0};rival=null;start(GROUPS[0][0])}
@@ -695,13 +703,40 @@ function draw(){
   if(motion.on)$('level').firstChild.style.left=50+motion.val()*46+'%'}
 }
 let myPl=0,gapN=0;const placedAt=()=>{if(clock!==placedAt.c){placedAt.c=clock;myPl=placed}return myPl};
-let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();seq();
+let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();if(!$('tricks').hidden)demos(t/1000);seq();
  if(engG){const on=mode=='race'||mode=='count',v=Math.hypot(me.vx,me.vy);engG.gain.setTargetAtTime(on&&!(me.crash>0)?.07:0,AC.currentTime,.05);eng.frequency.setTargetAtTime(48+v*.38+(me.air&&inp.gas?50:0)+(me.turbo?40:0),AC.currentTime,.06)}
  requestAnimationFrame(frame)}
 
+/* ---------- escuela de trucos ----------
+ Para sumar un truco: agrega una entrada. a(k) da el ángulo de la moto, pose(k) los brazos y guia(g,k)
+ el gesto del jugador; k va de 0 a 1 durante el vuelo y queda fuera de ese rango al rodar. */
+const phoneS=(()=>{const p=Px(48,28,24,14);p.rect(-19,-10,38,20,'#6b6f92');p.rect(-16,-8,32,16,'#7ff0d8');p.rect(-16,2,32,6,'#c87848');p.rect(-16,1,32,1,'#fff4dc');p.disc(0,-2,3,'#ffc53d');p.rect(-18,-1,1,3,INK);return p.outline(INK).c})();
+const gasS=[0,1].map(dn=>{const p=Px(44,30,0,0);p.rect(2,dn?4:1,40,24,dn?'#7ff0d8':'#1fb5a8');if(!dn)p.rect(2,22,40,4,'#0f7f86');
+ [['111','100','101','101','111'],['010','101','111','101','101'],['111','100','111','001','111']].forEach((L,i)=>L.forEach((f,y)=>[...f].forEach((b,x)=>{if(b=='1')p.rect(8+i*10+x*2,(dn?10:7)+y*2,2,2,INK)})));return p.outline(INK).c});
+const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+const TRICKS=[
+ {n:'Mortal',v:'150 puntos, estilo +35 %',how:()=>[motion.on||touch?'En el aire, ladea el teléfono como un volante y mantenlo ladeado.':'En el aire, mantén la flecha izquierda o derecha.','La moto da la vuelta hacia ese lado. Sirven los dos.',motion.on||touch?'Endereza el teléfono antes de caer, con las ruedas hacia el suelo.':'Suelta la flecha antes de caer, con las ruedas hacia el suelo.'],
+  a:k=>TAU*ease((k-.08)/.8),pose:()=>'rider',
+  guia(g,k){const t=ease((k-.02)/.14)*(1-ease((k-.72)/.16))*.62*(save.inv?-1:1);g.save();g.translate(204,30);g.rotate(t);g.drawImage(phoneS,-24,-14);g.restore()}},
+ {n:'Sin manos',v:'120 puntos, estilo +30 %',how:()=>['Elige un salto grande.',touch?'Apenas despegues, toca Gas dos veces seguidas.':'Apenas despegues, toca la flecha arriba dos veces seguidas.','Las manos vuelven solas al manubrio. Si caes antes de eso, te caes de la moto.'],
+  a:k=>0,pose:k=>k>.2&&k<.8?(k<.27||k>.7?'mid':'up'):'rider',
+  guia(g,k){g.drawImage(gasS[k>=0&&k<=1&&!(k>.03&&k<.09||k>.14&&k<.2)?0:1],182,12);for(let i=0;i<2;i++){g.fillStyle=INK;g.fillRect(193+i*14,45,9,9);g.fillStyle=k>[.03,.14][i]&&k<1.2?'#ffc53d':'#4b1d52';g.fillRect(194+i*14,46,7,7)}}}];
+const dGy=x=>x<84?132-26*ease((x-28)/56)**1.4:x<92?106+(x-84)*3.25:132;
+let triC=[],dSky=null;
+function openTricks(){const L=$('triL');L.textContent='';triC=TRICKS.map(q=>{const a=document.createElement('article'),c=mk(240,150),h=document.createElement('h3'),v=document.createElement('p'),o=document.createElement('ol');c.setAttribute('role','img');c.setAttribute('aria-label','Demostración: '+q.n);h.textContent=q.n;v.textContent=q.v;q.how().forEach(t=>{const l=document.createElement('li');l.textContent=t;o.append(l)});a.append(c,h,v,o);L.append(a);return c});show('tricks')}
+function demos(t){const T=themes[3];dSky||=skyFor(T,240,150);const s=t%3.4,R=riders[0];
+ // rueda .7 s, vuela 1.7 s y sigue rodando
+ const k=(s-.7)/1.7,fly=k>=0&&k<=1,x=k<0?84+k*1.7/.7*110:84+k*88,y=fly?106-148*k*(1-k)+26*k:dGy(x);
+ triC.forEach((c,i)=>{const q=TRICKS[i],g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(dSky,0,0);g.drawImage(T.layers[0],-150,34);
+  for(let X=0;X<240;X++){const Y=Math.round(dGy(X));g.drawImage(T.soilC,X,0,1,60,X,Y,1,60);g.fillStyle=T.top;g.fillRect(X,Y,1,3)}
+  const sl=fly?-.42*(1-ease(k*1.3)):k<0?Math.atan((dGy(x+8)-dGy(x-8))/16):0,a=fly?sl+q.a(k):sl;
+  g.save();g.translate(Math.round(x),Math.round(y)-13);g.rotate(Math.round(a*64/TAU)*TAU/64);const w=(R.wh||wheels)[(t*24|0)&3];g.drawImage(w,-22,-3);g.drawImage(w,4,-3);g.drawImage(R.bike,-32,-34);g.drawImage(R[q.pose(k)],-32,-42);g.restore();
+  g.fillStyle=INK;g.fillRect(172,4,64,54);g.fillStyle='#7b5a80';g.fillRect(173,5,62,52);q.guia(g,k)})}
+$('triB').onclick=()=>{audio();openTricks()};$('triX').onclick=()=>show('title');
+
 /* ---------- entradas ---------- */
 const K={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'turbo',ShiftLeft:'turbo'};
-addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(K[e.code]=='gas'&&!e.repeat)tapGas();inp[K[e.code]]=1}});
+addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('tricks').hidden)$('triX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(K[e.code]=='gas'&&!e.repeat)tapGas();inp[K[e.code]]=1}});
 addEventListener('keyup',e=>{if(K[e.code])inp[K[e.code]]=0});
 const clearInp=()=>{for(const k in inp)inp[k]=0;document.querySelectorAll('.dn').forEach(b=>b.classList.remove('dn'))};
 addEventListener('blur',clearInp);document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);clearInp();AC?.suspend()}else AC?.resume()});
