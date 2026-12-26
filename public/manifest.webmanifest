@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "MOTOLOCO TOUR",
+  "short_name": "Motoloco",
+  "description": "Motocross arcade en pixel art. Inclina el teléfono para girar en el aire.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a1238",
+  "theme_color": "#2a1238",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
