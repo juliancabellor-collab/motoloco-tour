@@ -22,6 +22,7 @@ html,body{height:100%}
 body{margin:0;background:var(--night);color:var(--ink);font:400 21px/1.25 "Jersey 15","Courier New",monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 [hidden]{display:none!important}
 #app{height:100%;display:flex;flex-direction:column;position:relative}
+#vin{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 62% 75% at var(--vx,30%) var(--vy,50%),transparent 45%,rgba(26,10,38,.62) 100%)}
 #stage{flex:1;position:relative;overflow:hidden;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
@@ -45,6 +46,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #hud #prog{top:58px;left:50%;width:min(44%,260px);height:4px;transform:translateX(-50%);background:#0006}
 #prog i{position:absolute;top:-3px;width:6px;height:10px;margin-left:-3px}
 #hud #msg{top:24%;left:0;right:0;text-align:center;font-size:clamp(28px,7vw,52px);color:var(--sun);text-shadow:3px 3px 0 var(--night)}
+@media(orientation:landscape){#hud #msg.pw{top:19%;font-size:clamp(26px,4.2vw,40px)}}
 #hud #level{top:auto;bottom:12px;left:50%;width:90px;height:8px;margin-left:-45px;background:#0007}
 #level i{position:absolute;top:-3px;left:50%;width:8px;height:14px;margin-left:-4px;background:var(--teal)}
 
@@ -144,7 +146,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
 <body>
 <div id="app">
  <div id="stage">
-  <canvas id="c"></canvas>
+  <canvas id="c"></canvas><div id="vin"></div>
   <div id="hud" hidden>
    <div id="pos"></div><div id="speed"></div><div id="gap"></div><div id="pts"></div><div id="time"></div><div id="sty"><span id="styT">Estilo</span><div><i id="styB"></i></div></div><div id="fuel" hidden><span>Gasolina</span><div><i id="fuelB"></i></div></div><div id="lugar" hidden></div>
    <div id="bar"><i></i></div><div id="prog"></div><div id="msg" role="status"></div><div id="level"><i></i></div>
@@ -787,7 +789,7 @@ function podium(o){fiestaB=mk(240,110);fiestaK=o[0]==0?[120,58]:null;fiestaT=per
 function start(i){if(save.char==4)robot();if(save.char==3)cabezon();if(save.char==5)angel();load(i);setGhost(i);$('retryP').hidden=!!tour;mode='count';count=3.4;gasT=brT=repT=gritoT=-9;hist=[];show('');$('hud').hidden=false;$('pad').classList.add('on');$('level').hidden=!motion.on;say('');
  $('prog').innerHTML=riders.map(r=>`<i style="background:${r.a}"></i>`).reverse().join('')+(tr.rally?tr.cps.map(c=>`<u style="left:${c.x/tr.fin*100}%"></u>`).join(''):'');$('fuel').hidden=$('lugar').hidden=!tr.rally;audio();music(true);wake()}
 let lock=null;async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
-function say(s,t=1.1){$('msg').textContent=s;msgT=t}
+function say(s,t=1.1){$('msg').textContent=s;$('msg').className='';msgT=t}
 function onEvent(k,n){
  if(k=='jump'){beep('jump');for(let i=0;i<10;i++)puff(me.x+(Math.random()*30-15),me.y,tr.T.top,80);return}
  if(k=='crash'){gritoT=-9;if(me.style<1)me.style*=.5;say({hands:'¡Porrazo sin manos!',feet:'¡Porrazo sin pies!',fly:'¡Porrazo volador!',back:'¡De espaldas!'}[n]||'¡Porrazo!');shake=8;beep('crash');for(let i=0;i<26;i++)puff(me.x,me.y-8,'#fff4dc',150)}
@@ -816,7 +818,7 @@ function usarPoder(){
  const k=save.char,P=PODER[k],viv=all.filter(b=>b!==me&&!b.done),ade=viv.filter(b=>b.x>me.x+10);
  // sin nadie a quien afectar, la barra no se gasta
  if(k==1&&!ade.length)return say('¡No llevas a nadie delante!');if((k==2||k==5)&&!viv.length)return say('¡No quedan rivales en pista!');
- me.style=0;pod={k,t:0,d:P.d,v:k==1?ade:[]};say('¡'+P.n.toUpperCase()+'!',1.1);shake=5;
+ me.style=0;pod={k,t:0,d:P.d,v:k==1?ade:[]};say('¡'+P.n.toUpperCase()+'!',1.1);$('msg').className='pw';zt=0;shake=5;
  if(k==1)beep('laser');
  if(k==2){viv.forEach(b=>{b.hack=P.d;b.luz=0;if(!b.air){b.vx*=.25;b.vy*=.25}});beep('hack')}
  if(k==3){me.sup=SUPER;beep('super')}
@@ -826,6 +828,13 @@ const botar=b=>{if(b.done||b.crash>0||b.hack>0)return;fall(b,'poder');for(let i=
 function podPaso(dt){
  pod.t+=dt;if(pod.k==1)pod.v=pod.v.filter(b=>{if(b.x-me.x>pod.t*1900&&pod.t<pod.d-.05)return true;botar(b)});
  if(pod.k==3?me.sup<=0:pod.k==4?!(me.robot>0):pod.k==5?!(me.angel>0):pod.t>=pod.d||me.done)pod=null}
+/* Acento dramático al usar el poder: la cámara se acerca y todo va más lento un instante.
+   Se mide en tiempo real; el cronómetro y las reglas siguen al tiempo del juego. */
+const ZOOM=.25,curva=u=>{u=clamp(u,0,1);return u*u*(3-2*u)},golpe=()=>calm||zt>1.15?0:zt<.2?curva(zt/.2):1-curva((zt-.7)/.45),lento=()=>calm||zt>.8?1:.4+.6*curva((zt-.45)/.35);
+let zt=9,zv=0;
+function acercar(d){if(mode=='pause')return;if(zt<9)zt=mode=='race'?zt+d:9;const k=golpe();if(!k&&!zv)return;zv=k;
+ if(!k){cv.style.transform='';$('vin').style.opacity=0;return}
+ const pc=v=>clamp(v*100,0,100).toFixed(2)+'%',X=pc((me.x-cam.x+4)/W),Y=pc((me.y-cam.y-(me.robot>0?52:30))/H);cv.style.transformOrigin=X+' '+Y;cv.style.transform='scale('+(1+ZOOM*k).toFixed(4)+')';const v=$('vin').style;v.opacity=k.toFixed(3);v.setProperty('--vx',X);v.setProperty('--vy',Y)}
 /* cada paso del robot sacude el suelo y bota a los rivales cercanos que lo estén tocando */
 function pisada(){shake=Math.max(shake,7);beep('paso');pod&&(pod.p=pod.t);for(let i=0;i<12;i++)puff(me.x+10+(Math.random()*44-22),me.y,tr.T.top2,95);
  for(const b of all)if(b!==me&&!b.air&&!(b.safe>0&&b.crashes)&&Math.abs(b.x-me.x)<560)botar(b)}
@@ -1149,7 +1158,7 @@ function pu(A,B,C){const p=Px(42,36);p.rect(12,26,19,10,C);p.rect(13,26,16,10,A)
 const puno=[pu('#6a3f86','#8a5ca8','#43225c'),pu('#ffc53d','#fff2a8','#c8782a'),pu('#1fd0c0','#b8fff0','#0f7f86')];let powQ=[];
 puno.forEach((c,i)=>{if(i)c.className='b';$('pow').insertBefore(c,$('pow').lastChild)});for(const[k,c]of[['gas',pedal('#1fc9b8','#a8fff0','#0f7f86')],['turbo',pedal('#ffc53d','#fff2a8','#c8782a',1)],['jump',ala()]])$(k).prepend(c);
 let myPl=0,gapN=0;const placedAt=()=>{if(clock!==placedAt.c){placedAt.c=clock;myPl=placed}return myPl};
-let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();if(!$('over').hidden&&!$('podC').hidden)fiesta();seq();
+let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=mode=='race'?d*lento():d;while(acc>=1/120){update(1/120);acc-=1/120}draw();acercar(d);if(!$('over').hidden&&!$('podC').hidden)fiesta();seq();
  if(engG){const on=mode=='race'||mode=='count',v=Math.hypot(me.vx,me.vy);engG.gain.setTargetAtTime(on&&!(me.crash>0)?.07:0,AC.currentTime,.05);eng.frequency.setTargetAtTime(48+v*.38+(me.air&&inp.gas?50:0)+(me.turbo?40:0),AC.currentTime,.06)}
  requestAnimationFrame(frame)}
 
@@ -1356,7 +1365,7 @@ $('sens').value=save.sens;$('inv').checked=save.inv;$('mus').checked=save.mus;$(
 $('opts').addEventListener('input',()=>{save.sens=+$('sens').value;save.inv=$('inv').checked;save.mus=$('mus').checked;save.sfx=$('sfx').checked;save.gho=$('gho').checked;store();vol()});
 try{if(sessionStorage.getItem('ajo2')){sessionStorage.removeItem('ajo2');motion.again=!!window.DeviceMotionEvent?.requestPermission}}catch(e){}
 title();ui();requestAnimationFrame(frame);
-if(location.protocol=='file:')window.__t={start,fondo,getFondo:()=>[fonI,fonT,!!velo],sprites,chars,wheelSets,angel,usarPoder,PODER,getPod:()=>pod,robot,cabezon,ruta,rutaBuena,probar,startRally,ambiente,amb,LUGAR,themes,getFuel:()=>fuel,setFuel:v=>fuel=v,tr:()=>tr,gasto,CARGA,aiTruco,onEvent,festejo,look,chars,tapJump,vary,TRICKS,tapGas,addStyle,riders,tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
+if(location.protocol=='file:')window.__t={start,fondo,getFondo:()=>[fonI,fonT,!!velo],sprites,chars,wheelSets,angel,usarPoder,PODER,getPod:()=>pod,getZ:()=>[zt,zv],robot,cabezon,ruta,rutaBuena,probar,startRally,ambiente,amb,LUGAR,themes,getFuel:()=>fuel,setFuel:v=>fuel=v,tr:()=>tr,gasto,CARGA,aiTruco,onEvent,festejo,look,chars,tapJump,vary,TRICKS,tapGas,addStyle,riders,tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
 }
 </script>
 </body>
