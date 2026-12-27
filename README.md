@@ -33,3 +33,7 @@ Ruta por semilla de San Pedro de Atacama a Torres del Paine (2:30 a 3 minutos), 
 - `ruta(sem)` arma terreno, controles y clima; `probar(t)` la recorre con un piloto automático y se descarta si no se puede terminar.
 - No forma parte de `tracks`: no tiene fantasma, reto ni tabla en línea. El récord personal se guarda en `save.ral`.
 - `TANQUE`, `CARGA` y `SED` ajustan la dificultad de la gasolina.
+
+## Superpoderes
+
+La barra de estilo llena enciende el botón Poder (tecla E). Cada piloto tiene el suyo en `PODER`: Meganane, Bios hack, Headcrash y Armatoste. `usarPoder()` lo activa y `podPaso()` lo lleva hasta que termina. Los rivales conservan el super turbo.
