@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MOTOLOCO TOUR</title>
-<meta name="claude:search" content="Juego arcade retro de motocross en estilo 16 bits. Nane, Pable, Xalo y Munchi corren en moto contra tres rivales por San Pedro de Atacama, Valparaíso, Torres del Paine y Rapa Nui y Chiloé; en el aire se inclina el teléfono para girar la moto, hacer mortales y aterrizar bien. Tiene modo Tour con podio, fantasma del récord y retos para enviar a amigos. Los puntos de cada carrera desbloquean motos en el garaje. Pixel art con música chiptune. También se juega con teclado o botones táctiles. Carreras de motos, dirt bike, motocross.">
+<meta name="claude:search" content="Juego arcade retro de motocross en estilo 16 bits. Nane, Pable, Xalo y Munchi corren en moto contra tres rivales por San Pedro de Atacama, Rapa Nui, Viña del Mar, Valparaíso, Chiloé y Torres del Paine; en el aire se inclina el teléfono para girar la moto, hacer mortales y aterrizar bien. Tiene modo Tour con podio, fantasma del récord y retos para enviar a amigos. Los puntos de cada carrera desbloquean motos en el garaje. Pixel art con música chiptune. También se juega con teclado o botones táctiles. Carreras de motos, dirt bike, motocross.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#2a1238">
 <meta name="mobile-web-app-capable" content="yes">
@@ -91,7 +91,7 @@ p{margin:0;max-width:46ch}
 #tracks button{padding:0 0 10px;background:var(--night);box-shadow:0 0 0 3px var(--ink);font-size:21px;line-height:1.15;text-align:center;touch-action:manipulation}
 #tracks button:hover,#tracks button:focus-visible{box-shadow:0 0 0 4px var(--sun)}
 #tracks canvas{position:static;height:auto;width:100%;margin-bottom:8px}
-#tracks.five{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,960px)}#tracks.five button{font-size:19px;display:flex;flex-direction:column}#tracks.five span{margin:auto;padding:0 4px}#tracks small{display:block;font-size:19px;color:var(--sun);margin-top:3px}
+#tracks.lista{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,960px)}#tracks.lista button{font-size:19px;display:flex;flex-direction:column}#tracks.lista span{margin:auto;padding:0 4px}#tracks small{display:block;font-size:19px;color:var(--sun);margin-top:3px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn{min-height:46px;padding:8px 18px;background:var(--plum);box-shadow:inset 0 -5px 0 #0005;touch-action:manipulation}
 .btn.main{background:var(--sun);color:#4a2500}
@@ -110,7 +110,7 @@ h3{margin:0 0 6px;font-weight:400;font-size:24px;line-height:1;text-align:left}
 label{display:flex;gap:14px;align-items:center;justify-content:space-between;width:min(100%,360px);min-height:44px;text-align:left}
 input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width:26px;height:26px;accent-color:var(--sun)}
 #shareT{position:absolute;top:8px;right:10px;margin:0!important}
-@media(max-width:520px){#tracks.five{grid-template-columns:1fr}#tracks.five button{display:grid;font-size:21px}#tracks.five canvas{height:52px;object-fit:cover}.items{grid-template-columns:repeat(3,minmax(0,1fr))}#stats{gap:18px!important}#tracks{grid-template-columns:1fr}#tracks button{display:grid;grid-template-columns:112px 1fr;align-items:center;padding:0}#tracks canvas{margin:0}}
+@media(max-width:520px){#tracks.lista{grid-template-columns:1fr}#tracks.lista button{display:grid;font-size:21px}#tracks.lista canvas{height:52px;object-fit:cover}.items{grid-template-columns:repeat(3,minmax(0,1fr))}#stats{gap:18px!important}#tracks{grid-template-columns:1fr}#tracks button{display:grid;grid-template-columns:112px 1fr;align-items:center;padding:0}#tracks canvas{margin:0}}
 @media(max-height:460px){.scr{gap:9px;padding-block:10px}h1{font-size:54px}h1 br{display:none}#tracks{margin-top:4px}#gTop{grid-template-columns:150px 1fr}#over{padding-bottom:0}#over>.row:last-child{position:sticky;bottom:0;width:100%;padding:6px 0 10px;background:#2a1238}#over h2{font-size:32px}#stats b{font-size:26px}#over #oM{max-width:90ch}#tourT{grid-template-columns:1fr 1fr;width:min(100%,640px)}#podW{width:300px}#ralC{width:330px!important}#rally p{max-width:88ch}#garX,#tabX{position:fixed;z-index:2;top:10px;right:14px;margin:0!important}#garage>p{max-width:none;font-size:19px;margin-bottom:auto}#garage>:first-child{margin-top:0}h1{font-size:46px!important}#tracks button{padding-bottom:5px}#tracks canvas{margin-bottom:4px}#title{gap:8px}#title .btn{padding-inline:11px}#title .row{gap:8px}#tip{padding:4px 12px;max-width:70ch}}
 /* bordes seguros: isla, esquinas y barra inferior del iPhone */
 .scr{padding-top:calc(18px + var(--st));padding-right:calc(16px + var(--sr));padding-bottom:calc(18px + var(--sb));padding-left:calc(16px + var(--sl))}
@@ -140,7 +140,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
   <span id="grito" class="globo" aria-hidden="true" hidden></span>
   <section class="scr" id="title">
    <h1>MOTOLOCO<br> TOUR</h1>
-   <div id="tracks" class="five"></div>
+   <div id="tracks" class="lista"></div>
    <p id="tip"></p>
    <div class="row"><button class="btn main" id="motionB">Activar inclinación</button><button class="btn cup" id="tourB">Tour Chile</button><button class="btn cup" id="ralB">Rally Chile</button><button class="btn" id="pilB">Pilotos</button><button class="btn" id="triB">Trucos</button><button class="btn" id="tabB">Tabla</button><button class="btn" id="garB">Garaje</button><button class="btn" id="optB">Ajustes</button><button class="btn" id="insB" hidden>Instalar</button></div>
    <claude-share id="shareT"></claude-share>
@@ -183,7 +183,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
   </section>
   <section class="scr" id="rally" hidden>
    <h2>Rally Chile</h2>
-   <canvas id="ralC" width="300" height="84" role="img" aria-label="San Pedro de Atacama, Valparaíso, Santiago, Chiloé y Torres del Paine, del día a la noche"></canvas>
+   <canvas id="ralC" width="300" height="84" role="img" aria-label="San Pedro de Atacama, Viña del Mar, Valparaíso, Santiago, Chiloé y Torres del Paine, del día a la noche"></canvas>
    <p>De San Pedro de Atacama a Torres del Paine, de día y de noche. La ruta y el clima cambian cada vez.</p>
    <p>La gasolina baja al acelerar, y mucho más rápido con el turbo. Se recarga en cada control. Si se acaba, tienes que alcanzar el siguiente rodando.</p>
    <p id="ralM"></p>
@@ -391,17 +391,21 @@ const themes=[,,,
  {name:'Santiago',cl:1,sky:['#4a80b8','#7aa6cc','#b0c8d4','#e0d4b8','#f0c890'],sun:['#fffbe8','#ffeab0',.7,14],
   far:['#5f7096','#a8b0c8',84,'andes'],mid:['#4a5a6c','#6c7c8c',18,'ciudad'],near:['#3c5a48','#648c58',18,'dune'],
   top:'#c8ccd4',top2:'#8c92a4',soil:['#6c6474','#544c60','#3e364c','#2a2438'],lift:10,prop:'santiago',tempo:146,root:40,
-  lead:[12,-1,12,15,-1,17,-1,19,-1,17,15,-1,12,-1,10,-1,12,-1,12,17,-1,15,-1,12,-1,10,-1,7,10,-1,-1,-1]}];
+  lead:[12,-1,12,15,-1,17,-1,19,-1,17,15,-1,12,-1,10,-1,12,-1,12,17,-1,15,-1,12,-1,10,-1,7,10,-1,-1,-1]},
+ {name:'Viña del Mar',cl:1,sky:['#1f78c4','#48a8dc','#96dce4','#f4f2d4','#ffdca4'],sun:['#fffdf0','#fff0a8',.84,17],
+  far:['#1f86b8','#54c4d8',26,'bahia'],mid:['#2a94b8','#6cd4dc',16,'vina'],near:['#d8a860','#f4d490',18,'playa'],
+  top:'#fff0c0',top2:'#f0c880',soil:['#dcaa6a','#bc8456','#87584c','#573a44'],lift:19,prop:'vina',tempo:144,root:45,
+  lead:[12,-1,15,-1,17,19,-1,15,-1,12,-1,15,17,-1,-1,-1,10,-1,14,-1,17,15,-1,14,-1,10,12,-1,7,-1,-1,-1]}];
 function dither(g,w,h,fn,y0=0){const im=g.createImageData(w,h),d=im.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const Y=y+y0,k=fn(x,Y,BAY[(Y&3)*4+(x&3)]);if(k){const i=(y*w+x)*4;d[i]=k[0];d[i+1]=k[1];d[i+2]=k[2];d[i+3]=255}}g.putImageData(im,0,y0)}
 const LW=512,LH=150;
 function layer([c1,c2,amp,kind],seed){
  const c=mk(LW,LH),g=c.getContext('2d'),A=hex(c1),B=hex(c2),hs=[];
  for(let x=0;x<LW;x++){const t=x/LW*TAU,s=seed;let v;
-  if(kind=='dune')v=.5+.3*Math.sin(t*2+s)+.2*Math.sin(t*5+s*2);
+  if(kind=='dune'||kind=='playa')v=.5+.3*Math.sin(t*2+s)+.2*Math.sin(t*5+s*2);
   else{const tri=(f,p)=>Math.abs(((x/LW*f+p)%1)*2-1);v=.6*tri(4,s*.31)+.28*tri(9,s*.17)+.12*tri(23,s*.7);}
   if(kind=='cone'){const q=Math.abs(x-260)/175;v=Math.max(v*.34+.04*Math.sin(t*9),q<1?(q<.05?.97:1.03*Math.pow(1-q,1.45)):0)}
   if(kind=='luna'){const k=(x/LW*6)%1;v=.18+.6*(k<.7?Math.pow(k/.7,1.6):(1-k)/.3)*(.6+.4*Math.sin(t*2+1))+.06*Math.sin(t*37)}
-  if(kind=='mar'||kind=='lago'||kind=='oceano')v=.3;if(kind=='palafitos'||kind=='ciudad')v=.2;if(kind=='ahu'&&x>150&&x<350)v=.75+(v-.75)*clamp(Math.abs(x-250)/22-3.55,0,1);
+  if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='bahia')v=.3;if(kind=='palafitos'||kind=='vina'||kind=='ciudad')v=.2;if(kind=='ahu'&&x>150&&x<350)v=.75+(v-.75)*clamp(Math.abs(x-250)/22-3.55,0,1);
   if(kind=='cerros')v=.42+.34*Math.sin(t*2+s)+.18*Math.sin(t*3+s*2);
   if(kind=='torres'){v=v*.42+.16*Math.max(0,1-Math.abs(x-250)/170);for(const[c,w,h]of[[214,13,.86],[246,15,1],[281,13,.9]]){const e=Math.abs(x-c-1)/w;if(e<1.5)v=Math.max(v,e<.35?h-.05*e+.02*Math.sin(x*2):h*(1-.36*(e-.35))-(e>1?(e-1)*.75:0))}}
   hs.push(LH-60-v*amp)}
@@ -412,7 +416,7 @@ function layer([c1,c2,amp,kind],seed){
  if(kind=='luna')for(let x=0;x<LW;x++){for(let y=0;y<60;y+=9)if(rn(x>>3)*9>y%13)px(x,hs[x]+y+3+3*Math.sin(x*.05),1,1,'#c46a58');if(rn(x>>2)>.45)px(x,hs[x],1,3,'#fff0dc')}
  if(kind=='torres')for(let x=0;x<LW;x++){const tw=[214,246,281].some(c=>Math.abs(x-c)<17);const n=tw?0:9+5*Math.sin(x*.7)+4*Math.sin(x*.23);for(let y=0;y<n;y++)if((1-y/n)*1.5>BAY[((hs[x]+y|0)&3)*4+(x&3)])px(x,hs[x]+y,1,1,'#f4f8fc');
   if(tw){if(x%5==0)px(x,hs[x]+5,1,34+x%7,'#8a7c94');const b=54+4*Math.sin(x*.8);for(let y=0;y<9;y++)if(rn(x*9+y)>.35)px(x,b+y,1,1,'#f4f8fc')}}
- if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='palafitos'){for(let i=0;i<150;i++)px(rn(i)*LW,hs[0]+3+rn(i+400)*66,3+rn(i+800)*9,1,kind=='lago'?'#b8f0ea':'#a8e0ea');
+ if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='palafitos'||kind=='bahia'||kind=='vina'){for(let i=0;i<150;i++)px(rn(i)*LW,hs[0]+3+rn(i+400)*66,3+rn(i+800)*9,1,kind=='lago'?'#b8f0ea':'#a8e0ea');
   if(kind=='mar')for(const[x,h,k]of[[70,26,'#d84a4a'],[330,34,'#2f4f8a']]){const y=hs[0]+8;px(x,y,h*2,5,k);px(x+3,y+5,h*2-6,2,'#3a2148');px(x+h*2-13,y-9,9,9,'#fff4dc');px(x+h*2-11,y-7,5,2,'#2f4f8a');for(let i=0;i<h-9;i+=6)px(x+4+i,y-5+(i%4),5,5-(i%4),['#ffc53d','#ff5d6c','#58c8cc'][(i/6)%3])}
   if(kind=='lago')for(const x of[120,390]){px(x,hs[0]+5,14,3,'#e8fbff');px(x+3,hs[0]+1,6,4,'#ffffff');px(x+1,hs[0]+8,12,1,'#8fd8ea')}}
  if(kind=='ahu'){const Y=Math.round(hs[250]);px(172,Y-5,156,8,'#3a3040');px(173,Y-4,154,6,'#8a7a78');for(let i=0;i<26;i++)px(173+i*6,Y-4+(i%2)*3,5,2,'#a89890');
@@ -425,6 +429,29 @@ function layer([c1,c2,amp,kind],seed){
    for(const a of[1,7,13,18])px(x+a,Y-7,2,16,'#3a2a34');for(let a=0;a<8;a++)px(x-1-a*.0+a*1.4,y-a,22-a*2.8,1,a%2?'#5a4a54':'#77656a');
    px(x,y,20,h,k);for(let a=2;a<h;a+=3)px(x,y+a,20,1,'#2a123822');px(x+17,y,3,h,'#2a123844');px(x+3,y+4,4,5,'#fff0c0');px(x+11,y+4,4,5,'#34405a');px(x-2,Y-8,24,2,'#6b5048');for(let a=0;a<20;a+=3)px(x+a,Y+10+(a%2),2,1,k)}
   const X=272;px(X,Y-24,48,20,'#e8dcae');px(X,Y-24,48,2,'#fff6d8');for(let a=0;a<9;a++)px(X-2+a*2,Y-25-a,52-a*4,1,'#8f4a4a');px(X+17,Y-46,14,42,'#e8c85a');px(X+27,Y-46,4,42,'#b8923c');px(X+19,Y-56,10,10,'#4f9aa0');px(X+21,Y-63,6,7,'#e8c85a');px(X+23,Y-69,2,6,'#5a4a54');px(X+22,Y-67,4,1,'#5a4a54');px(X+21,Y-14,6,10,'#5a3a3c');px(X+22,Y-38,4,6,'#34405a');for(const a of[5,38])px(X+a,Y-17,5,8,'#34405a');px(X-6,Y-5,60,9,'#4c5a4c');px(X-10,Y-1,68,5,'#5f7058')}
+ if(kind=='bahia'){const Y=Math.round(hs[0]);for(let x=380;x<LW;x++){const h=13*Math.sin((x-380)/132*Math.PI)**.6;px(x,Y-h+1,1,h,x%4?'#5f93a4':'#74a8b0')} // puntas de Concón
+  for(const[x,k,z]of[[40,'#ffffff',1],[118,'#ffc53d',.7],[196,'#ff5d6c',1.1],[300,'#ffffff',.7],[352,'#58d0b0',.9]]){const y=Y+4+x%9,h=20*z|0;px(x-6*z,y,13*z,2,'#fff4dc');px(x-5*z,y+2,11*z,1,'#3a2148');px(x,y-h,1,h,'#5a4a54');for(let a=0;a<h-2;a++){px(x+1,y-h+a,a*.42,1,k);px(x-a*.28,y-h+a+2,a*.28,1,'#e4eef0')}}}
+ if(kind=='vina'){const Y=Math.round(hs[0]),V='#ffe89a',N='#3a3560';
+  for(let x=0;x<LW;x++){const h=26+12*Math.sin(x/LW*TAU*2+1)+5*Math.sin(x/LW*TAU*5);px(x,Y-h,1,h,(x*7+(x>>2))%5?'#6fa06c':'#86b478')} // cerros verdes
+  for(let i=0;i<70;i++){const x=rn(i+9)*LW,y=Y-12-rn(i+70)*20;px(x,y,6,5,['#f4ecd8','#e8a084','#f0d090','#d8e4e8'][i%4]);px(x,y-1,6,1,'#a8544c');px(x+2,y+2,2,2,rn(i)>.5?V:N)}
+  // torres de la avenida San Martín
+  const T=(x,w,h,k,b)=>{px(x,Y-h,w,h,k);px(x+w-3,Y-h,3,h,'#2a123826');px(x,Y-h,w,1,'#ffffff');px(x+3,Y-h-3,w-8,3,b);for(let y=5;y<h-4;y+=5){px(x+1,Y-h+y+3,w-2,1,b);for(let a=2;a<w-3;a+=4)px(x+a,Y-h+y,2,3,rn(x*3+a*7+y)>.6?V:N)}};
+  [[6,17,60,'#f4efe4','#8fb8c8'],[26,14,46,'#e8d4b4','#c08a64'],[43,19,74,'#dfeaf0','#5f9ab8'],[65,15,54,'#f8f0e0','#e08a6c'],[83,18,66,'#e4ecec','#6fa8a0'],[104,14,42,'#f0dcc0','#b87c5c'],[121,17,56,'#f6f2ea','#7a94c0'],[141,13,36,'#e8e0d0','#8aa0a8'],[466,16,48,'#f4efe4','#e08a6c'],[486,18,64,'#dfeaf0','#5f9ab8']].forEach(q=>T(...q));
+  // Reñaca: edificios escalonados en el cerro
+  for(let f=0;f<9;f++)for(let i=0;i<2;i++){const x=352+i*58+f*4,w=50-f*5,y=Y-8-f*7;if(w<6)continue;px(x,y,w,7,i?'#f2e6d0':'#ffffff');px(x,y+6,w,1,i?'#c89870':'#9cb8c8');px(x-2,y+3,3,4,'#6fa06c');for(let a=3;a<w-3;a+=6)px(x+a,y+1,4,4,rn(f*17+a+i*90)>.55?V:N)}
+  // costanera, rocas y espuma
+  px(0,Y-7,LW,3,'#e8dcc4');px(0,Y-4,LW,5,'#a08c80');for(let x=0;x<LW;x+=7){px(x,Y-4,1,5,'#7c6860');px(x,Y-9,1,3,'#fff4dc')}px(0,Y-9,LW,1,'#fff4dc');for(let x=0;x<LW;x+=5)px(x,Y+1+(x*7%3),4,1,'#f4ffff');
+  for(let x=0;x<LW;x+=26)if(x<168||x>340){px(x+9,Y-18,2,11,'#7a5a44');for(const[a,b,c]of[[-4,1,5],[-5,3,3],[4,1,5],[6,3,3],[0,-2,5]])px(x+8+a,Y-20+b,c,2,'#3f8a4c')}
+  // Castillo Wulff sobre las rocas
+  const X=196;for(let x=-16;x<74;x++){const h=13+4*Math.sin(x*.5)+3*Math.sin(x*.21)-Math.max(0,Math.abs(x-29)-34)*1.1;for(let a=0;a<h;a++)px(X+x,Y+7-a,1,1,(x*5+a*3)%7<2?'#8a7468':a>h-3?'#a89080':'#5c4a4c')}
+  const M='#c8aa88',D='#94765f',m=(a,b,w,h)=>{px(X+a,Y-b,w,h,M);px(X+a+w-2,Y-b,2,h,D);for(let y=2;y<h;y+=4)for(let x=(y%8?1:3);x<w-3;x+=6)px(X+a+x,Y-b+y,3,1,'#ad8f72')},al=(a,b,w)=>{for(let x=0;x<w;x+=4)px(X+a+x,Y-b-3,2,3,M);px(X+a-1,Y-b,w+2,1,'#e8d0ac')},ve=(a,b,l)=>{px(X+a,Y-b,3,5,l?V:N);px(X+a,Y-b-1,3,1,'#e8d0ac')};
+  m(2,30,42,27);for(let a=0;a<9;a++)px(X+4+a*2,Y-31-a,24-a*2.6,1,a%2?'#7a4440':'#96564c');px(X+1,Y-31,46,1,'#e8d0ac');al(30,31,14);ve(7,24,1);ve(15,24,0);ve(23,24,1);ve(34,24,1);ve(11,14,0);ve(20,14,1);ve(31,14,0);
+  m(44,47,15,44);al(44,47,15);ve(50,40,1);ve(50,29,0);ve(50,17,1);m(-9,37,12,33);for(let a=0;a<12;a++)px(X-3-a*.62,Y-49+a,1+a*1.24,1,a%3?'#5a6a78':'#76889a');px(X-3,Y-54,1,5,'#5a4a54');px(X-2,Y-54,5,3,'#ff5d6c');ve(-5,31,1);ve(-5,19,0);px(X+51,Y-58,1,9,'#5a4a54');px(X+52,Y-58,7,2,'#2f4f8a');px(X+52,Y-56,7,2,'#d8303c');px(X+14,Y-8,8,5,'#5a3a3c');
+  // Muelle Vergara con su grúa
+  const P=276;for(let x=0;x<66;x+=8){px(P+x,Y-6,2,17,'#4c3a44');px(P+x+2,Y+1+x%5,5,1,'#4c3a44')}px(P-4,Y-10,72,4,'#b08a68');px(P-4,Y-10,72,1,'#e8c89c');for(let x=0;x<70;x+=5)px(P-3+x,Y-14,1,4,'#fff4dc');px(P-4,Y-14,72,1,'#fff4dc');
+  px(P+34,Y-30,8,20,'#d8483c');px(P+36,Y-28,4,5,'#d8f4ff');px(P+32,Y-32,12,3,'#8f2f34');for(let a=0;a<26;a++){px(P+40+a,Y-32-a*.9,2,2,'#d8483c');if(a%5==0)px(P+40+a,Y-30-a*.9,1,3,'#8f2f34')}px(P+65,Y-54,1,34,'#3a2a34');px(P+63,Y-20,5,3,'#ffc53d');px(P+35,Y-42,2,10,'#8f2f34');for(let a=0;a<29;a++)px(P+36+a,Y-42-a*.42,1,1,'#5a4a54')}
+ if(kind=='playa')for(let i=0;i<17;i++){const x=12+i*30+rn(i)*9|0,y=Math.round(hs[x])+5+(i%3)*3,k=['#ff5d6c','#ffc53d','#2fb8c8','#ff8a4c','#7a6cd0'][i%5];
+  if(i%4==3){px(x-6,y+2,13,3,k);px(x-6,y+3,13,1,'#ffffff');continue}px(x,y-13,1,15,'#fff4dc');for(let a=0;a<5;a++){const w=5+a*4;for(let b=0;b<w;b++)px(x-(w>>1)+b,y-17+a,1,1,Math.floor(b/w*5)%2?'#ffffff':k)}px(x+5,y,8,2,'#8a5c4c');px(x+5,y-1,8,1,'#ffffff')}
  if(kind=='andes')for(let x=0;x<LW;x++){const e=(LH-60-hs[x])/amp,d=e<.3?0:(e-.3)*62+5*Math.sin(x*.8)+4*Math.sin(x*.31);for(let y=0;y<d;y++)if((1-y/d)*1.6>BAY[((hs[x]+y|0)&3)*4+(x&3)])px(x,hs[x]+y,1,1,hs[(x+3)%LW]>hs[x]?'#c8d0e8':'#ffffff')}
  if(kind=='ciudad'){const Y=Math.round(hs[0])+6,C=['#8c98ac','#b8a890','#6f8098','#c4bcae','#7c88a0','#a08878','#94a8b4'];
   // cerro San Cristóbal con la Virgen
@@ -448,6 +475,11 @@ function prop(kind,v){
   else{p.line(-4,0,-2,-15,'#a8806a',4);p.line(-2,-15,4,-29,'#a8806a',3);p.line(-5,0,-3,-15,'#d0a888',1);for(const[x,y]of[[-10,-32],[-6,-40],[5,-42],[14,-38],[17,-28],[-5,-25]]){p.line(4,-30,(x+4)/2,y-1,'#4c9a4c',3);p.line((x+4)/2,y-1,x,y+5,'#2f7044',2)}p.disc(2,-27,1.6,'#5a3a30');p.disc(6,-26,1.6,'#5a3a30')}}
  else if(kind=='chilote'){if(!v){for(const x of[-7,-3,4,8])p.rect(x,-6,2,7,'#3a3040');for(const[x,y,q]of[[-6,-11,5],[0,-13,6],[6,-11,5],[0,-8,5]])p.disc(x,y,q,'#d8d4d0');for(const[x,y]of[[-6,-13],[0,-16],[5,-13]])p.disc(x,y,3,'#fffaf0');p.disc(12,-15,3,'#3a3040');p.rect(9,-18,2,2,'#5a4a5a');p.dot(13,-16,'#ffffff')}
   else{for(const[x,y,q]of[[-11,-17,7],[9,-22,8],[-1,-32,8],[14,-9,5]]){p.line(0,0,x,y,'#a8544c',2);p.disc(x,y,q,'#2f7044');p.disc(x-1,y-1,q-2,'#4f9a50');for(const a of[-1,0,1])p.line(x,y+q-2,x+a*(q-3),y-q+3,'#a0d070')}}}
+ else if(kind=='vina'){if(!v){for(let i=0;i<30;i++)p.rect(-2+Math.round(Math.sin(i*.07)*2),-i,4,1,i%3?'#a8785a':'#7c5444');for(const[x,y]of[[-16,-24],[-17,-33],[-9,-41],[1,-43],[11,-41],[17,-33],[16,-24]]){p.line(1,-31,(x+1)/2,Math.min(-32,y-2),'#4fa050',3);p.line((x+1)/2,Math.min(-32,y-2),x,y+3,'#2f7a48',3);p.line(1,-33,(x+1)/2,Math.min(-34,y-4),'#a0d870')}for(const x of[-1,2,4])p.disc(x,-28,1.4,'#e8963c')}
+  else{ // Reloj de Flores
+   p.poly([[-19,1],[-15,-9],[15,-9],[19,1]],'#3f8a4c');for(let i=0;i<16;i++)p.rect(-16+i*2.1,-5+(i%3)*2,2,2,['#ff5d6c','#ffc53d','#ffffff','#d86cc0'][i%4]);p.disc(0,-20,15,'#3f8a4c');p.disc(0,-20,13,'#6cb850');
+   for(let i=0;i<36;i++){const a=i/36*TAU;p.rect(Math.cos(a)*13-.5,-20+Math.sin(a)*13-.5,2,2,i%3?'#ff5d6c':'#ffe04c')}for(let i=0;i<12;i++){const a=i/12*TAU;p.rect(Math.cos(a)*9.5-.5,-20+Math.sin(a)*9.5-.5,2,2,'#ffffff')}
+   p.line(0,-20,6,-26,INK,2);p.line(0,-20,-3,-28,INK,2);p.disc(0,-20,1.6,'#ffc53d')}}
  else if(kind=='santiago'){if(!v){p.rect(-1,-40,3,41,'#5a6478');p.rect(-3,-3,7,4,'#3f4a5e');for(const d of[-1,1]){p.line(0,-39,d*11,-41,'#5a6478',2);p.rect(d*11-3,-41,7,2,'#3f4a5e');p.rect(d*11-2,-39,5,3,'#ffe89a')}p.rect(-5,-22,5,11,'#2f364a');p.rect(-4,-21,3,3,'#d84a4a');p.rect(-4,-17,3,3,'#ffc53d');p.rect(-4,-13,3,2,'#4fc07a')}
   else{p.rect(-2,-20,4,21,'#8a6a54');p.rect(-2,-20,2,21,'#b08c6c');for(const[x,y,q]of[[-8,-22,6],[7,-23,7],[-4,-32,7],[5,-35,5]]){p.disc(x,y,q,'#4c7c40');p.disc(x-1,y-1.5,q-2,'#7cac50')}}}
  else if(kind=='patagonia'){if(!v)camel(p,'#b8683c','#f4e4cc','#5a4a50');else{p.line(4,0,2,-14,'#8c7c78',4);p.line(2,-14,-4,-25,'#8c7c78',3);p.line(5,-2,4,-12,'#5a4c54',1);p.line(2,-14,8,-22,'#8c7c78',2);for(const[x,y,q]of[[-12,-28,5],[-4,-32,6],[4,-29,6],[9,-24,4]]){p.disc(x,y,q,'#a83a30');p.disc(x-1,y-1.5,q-2,'#e0643c');p.line(x-q+2,y-2,x,y-q+1,'#ffb050')}}}
@@ -476,8 +508,11 @@ const plans=[,,,
  // Rapa Nui: laderas de volcán, cráteres y acantilados al mar
  'f380 r150,70 d110,40 f70 d110,30 f130 h220,54 h220,54 f110 r170,96 x56 f190 r120,52 x52 f110 m70 f110 h160,40 h240,64 f110 r140,72 d240,72 f150 w5,72,16 f130 r130,60 f80 r130,60 f100 x44 f130 x44 f130 x32 f170 r160,90 d120,45 f90 d130,45 f170 m60 f110 r120,54 x54 f120 r140,66 x66 f180 h260,62 f100 r180,108 d300,108 f540',
  // Chiloé: barro, puentes de tablas y lomas mojadas
- 'f380 h180,38 f90 m90 f110 r120,54 x54 f130 w8,40,7 f100 m70 f90 r140,68 d170,68 f110 h170,42 h170,42 f110 r120,50 x25 f80 x25 f120 m100 f100 r130,60 x60 f130 w8,40,7 f110 r150,80 d240,80 f130 m80 f90 r120,54 d120,54 r120,54 d150,54 f150 m70 f100 r130,62 f100 d170,30 f110 x32 f170 w5,66,14 f120 r160,88 d250,88 f540'];
-const ETAPAS=[3,6,4,7,5];
+ 'f380 h180,38 f90 m90 f110 r120,54 x54 f130 w8,40,7 f100 m70 f90 r140,68 d170,68 f110 h170,42 h170,42 f110 r120,50 x25 f80 x25 f120 m100 f100 r130,60 x60 f130 w8,40,7 f110 r150,80 d240,80 f130 m80 f90 r120,54 d120,54 r120,54 d150,54 f150 m70 f100 r130,62 f100 d170,30 f110 x32 f170 w5,66,14 f120 r160,88 d250,88 f540',
+ , // el 8 es Santiago, que solo existe en el rally
+ // Viña: dunas de Concón, terrazas de Reñaca, arena mojada y tablones del muelle
+ 'f390 h240,48 h240,48 f100 r150,80 d250,80 f140 m80 f110 r120,52 f100 r114,48 f100 r110,46 x38 f90 x36 f90 x36 f90 x36 f180 w9,40,7 f100 r130,58 x58 f190 m70 f90 h200,44 h260,60 f120 r170,92 d290,92 f160 r120,52 d120,52 r130,58 d170,58 f150 w6,68,15 f130 r140,64 f100 x34 f120 x30 f170 r120,54 x54 f150 m60 f110 r170,96 d300,96 f540'];
+const ETAPAS=[3,6,9,4,7,5]; // de norte a sur, con Rapa Nui de segunda
 const STEP=2;
 function build(pi){return{...trazar(plans[pi]),T:themes[pi],id:pi}}
 function trazar(plan){
@@ -563,12 +598,12 @@ function stepBike(b,inp,dt,t){
  if(b.x<20)b.x=20;
 }
 /* ---------- rally ----------
- Cada semilla da una ruta distinta por cinco lugares. Todo depende de la posición: terreno, hora y clima. */
+ Cada semilla da una ruta distinta por seis lugares. Todo depende de la posición: terreno, hora y clima. */
 const CL=40; // px por muestra de clima
-const LUGAR=[{t:3,n:'San Pedro de Atacama'},{t:4,n:'Valparaíso'},{t:8,n:'Santiago'},{t:7,n:'Chiloé'},{t:5,n:'Torres del Paine'}];
+const LUGAR=[{t:3,n:'San Pedro de Atacama'},{t:9,n:'Viña del Mar'},{t:4,n:'Valparaíso'},{t:8,n:'Santiago'},{t:7,n:'Chiloé'},{t:5,n:'Torres del Paine'}];
 const DIA={3:['#2f6cc0','#5a98d8','#9cc4e4','#e8dccc','#ffd8a0'],7:['#4a7cb0','#7aa8c8','#a8ccd4','#d0dcd4','#ece4cc']};
 const NOCHE=['#070a24','#0d133c','#182058','#28306e','#3e4484'],OCASO=['#2e2a6e','#7a3f8c','#d8587a','#ff9460','#ffd084'],ALBA=['#34488c','#806ab0','#e08ca4','#ffbc90','#ffe6b4'];
-const CLIMAS={3:['sol','sol','viento','viento','niebla'],4:['sol','niebla','lluvia','viento'],8:['sol','lluvia','niebla','tormenta'],7:['lluvia','tormenta','lluvia','niebla'],5:['nieve','nieve','viento','lluvia','sol']};
+const CLIMAS={3:['sol','sol','viento','viento','niebla'],9:['sol','sol','viento','niebla'],4:['sol','niebla','lluvia','viento'],8:['sol','lluvia','niebla','tormenta'],7:['lluvia','tormenta','lluvia','niebla'],5:['nieve','nieve','viento','lluvia','sol']};
 const azar=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const suave=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 function ruta(sem){
@@ -579,8 +614,8 @@ function ruta(sem){
   meseta:()=>{const h=n(55,75),k=n(36,50);return`r${h*2+20},${h} f${n(80,110)} r${k*2+26},${k} d${(h+k)*2+n(50,90)},${h+k}`},
   duna:()=>{const h=n(84,106);return`r${h*2-n(6,16)},${h} d${h*3},${h}`},dunas:()=>`h${n(230,280)},${n(46,62)} h${n(230,280)},${n(46,62)}`,
   escalera:()=>{const h=n(50,64),k=n(3,4),c=n(22,30);return`r${h*2+16},${h} f${n(80,100)} r${h*2+10},${h-6} f110 `+Array(k).fill(`x${c} f78`).join(' ')},
-  techos:()=>`r124,50 f100 r120,50 x36 f84 x34`,puente:()=>`w8,40,7 f90 m${n(60,90)}`,rampas:()=>`r110,44 x44 f${n(130,170)} r114,46 x46`,cumbre:()=>{const h=n(56,66);return`r${h*2+4},${h} d${h*2+4},${h} r${h*2+12},${h+8} d${h*2+50},${h+8}`}};
- const comun=['corte','lomo','lomas','olas','meseta'],propio={3:['duna','duna','dunas'],4:['escalera','escalera','techos'],8:['rampas','techos','corte'],7:['puente','barro','barro','lomas'],5:['cumbre','duna','meseta']};
+  techos:()=>`r124,50 f100 r120,50 x36 f84 x34`,playa:()=>`h${n(210,250)},${n(40,54)} f${n(70,100)} m${n(60,85)} f90 r116,${n(46,52)} d130,50`,muelle:()=>`w9,40,7 f100 r120,52 x52`,puente:()=>`w8,40,7 f90 m${n(60,90)}`,rampas:()=>`r110,44 x44 f${n(130,170)} r114,46 x46`,cumbre:()=>{const h=n(56,66);return`r${h*2+4},${h} d${h*2+4},${h} r${h*2+12},${h+8} d${h*2+50},${h+8}`}};
+ const comun=['corte','lomo','lomas','olas','meseta'],propio={3:['duna','duna','dunas'],9:['duna','playa','playa','muelle'],4:['escalera','escalera','techos'],8:['rampas','techos','corte'],7:['puente','barro','barro','lomas'],5:['cumbre','duna','meseta']};
  let plan='f420';LUGAR.forEach((L,i)=>{let largo=0,prev='',mitad=false;const meta=n(5000,5900);plan+=i?' s0 c f120':' s0';
   while(largo<meta){let q;do q=R()<.55?una(propio[L.t]):una(comun);while(q==prev);prev=q;const z=P[q]()+` f${n(100,180)}`;plan+=' '+z;largo+=z.split(' ').reduce((a,k)=>a+(k[0]=='x'?6:k[0]=='w'?k.slice(1).split(',').slice(0,2).reduce((x,y)=>x*y,1):parseInt(k.slice(1))),0);
    if(!mitad&&largo>meta*.5){mitad=true;plan+=' c f110'}}});
@@ -590,7 +625,7 @@ function ruta(sem){
  for(let i=0;i<N;i++){const X=i*CL;let w=0;for(const e of ev){const v=e.f*suave((X-e.a+250)/500)*suave((e.b+250-X)/500);if(v<=0)continue;if(e.k=='tormenta'){C.lluvia[i]+=v;C.tormenta[i]+=v;w+=e.d*v*22}else if(e.k=='viento')w+=e.d*v*58;else if(e.k!='sol')C[e.k][i]+=v;if(e.k=='nieve')w+=e.d*v*12}
   C.wind[i]=w;C.grip[i]=1-.2*Math.min(1,C.lluvia[i])-.26*Math.min(1,C.nieve[i])}
  const h0=n(90,150)/10,dh=n(185,205)/10;
- return Object.assign(t,{C,ev,sem,rally:1,id:'R',T:themes[3],hora:x=>h0+dh*clamp(x/t.fin,0,1),seg:x=>{let j=0;while(j<4&&x>=t.segs[j+1])j++;return j}})}
+ return Object.assign(t,{C,ev,sem,rally:1,id:'R',T:themes[3],hora:x=>h0+dh*clamp(x/t.fin,0,1),seg:x=>{let j=0;while(j<LUGAR.length-1&&x>=t.segs[j+1])j++;return j}})}
 /* gasolina: en el suelo con gas gasta 1; el turbo suma; en el aire casi nada */
 const TANQUE=26,CARGA=.65,SED=3;
 const gasto=(b,I)=>b.crash>0?0:((I.gas||I.turbo?b.air?.35:1:.12)+(I.turbo&&b.boost>0&&!(b.sup>0)?SED:0))/TANQUE;
@@ -1154,8 +1189,8 @@ function cards(){const box=$('tracks');box.textContent='';ETAPAS.forEach(i=>{con
  paint(g,riders[0],52,38,-.3);
  const s=document.createElement('span');s.textContent=T.name;const m=document.createElement('small');m.textContent=save.best[i]?'Récord '+fmt(save.best[i]):'Sin récord';s.append(m);b.id='track'+i;b.append(c,s);b.onclick=async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on)return}rival=null;start(i)};box.append(b)})}
 $('pauseB').onclick=()=>setPause(true);$('resume').onclick=()=>setPause(false);$('retryP').onclick=$('retry').onclick=()=>start(tr.id);$('quitP').onclick=$('quit').onclick=title;$('next').onclick=()=>{if(tr.rally)return startRally();if(tour)return tour.s>=ETAPAS.length?startTour():start(ETAPAS[tour.s]);rival=null;start(ETAPAS[(ETAPAS.indexOf(tr.id)+1)%ETAPAS.length])};
-function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabled=false;LUGAR.forEach((L,i)=>{const T=themes[L.t],n=[0,0,.35,1,0][i],sky=(DIA[L.t]||T.sky).map((k,j)=>i==2?mez(k,OCASO[j],.9):i==4?ALBA[j]:mez(k,NOCHE[j],n)),q=mk(60,84),z=q.getContext('2d');z.drawImage(skyFor({sky,sun:i==3?['#f4f0ff','#cfc8ec',.7,7]:['#fffbe0','#ffe0a0',.7,8],stars:n==1},60,84),0,0);
-  T.layers.forEach((l,k)=>{const im=n==1?(T.R?.noc[k]||nocturno(l,.7)):l;z.drawImage(im,[[-230,-200,-60],[-60,-215,-120],[-40,-160,-60],[-60,-262,-80],[-218,-90,-60]][i][k],[-38,-46,-44][k]+(k==1&&L.t==4?14:0))});z.fillStyle=T.top;z.fillRect(0,72,60,3);z.drawImage(T.soilC,0,0,60,10,0,75,60,10);if(n==1){z.fillStyle='#0b103680';z.fillRect(0,72,60,12)}g.drawImage(q,i*60,0);if(i){g.fillStyle=INK;g.fillRect(i*60-1,0,2,84)}});paint(g,riders[0],30,59);
+function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabled=false;LUGAR.forEach((L,i)=>{const T=themes[L.t],n=[0,0,0,.35,1,0][i],sky=(DIA[L.t]||T.sky).map((k,j)=>i==3?mez(k,OCASO[j],.9):i==5?ALBA[j]:mez(k,NOCHE[j],n)),q=mk(50,84),z=q.getContext('2d');z.drawImage(skyFor({sky,sun:i==4?['#f4f0ff','#cfc8ec',.7,7]:['#fffbe0','#ffe0a0',.7,8],stars:n==1},50,84),0,0);
+  T.layers.forEach((l,k)=>{const im=n==1?(T.R?.noc[k]||nocturno(l,.7)):l;z.drawImage(im,[[-235,-200,-60],[-20,-208,-8],[-60,-220,-120],[-40,-165,-60],[-60,-267,-80],[-223,-90,-60]][i][k],[-38,-46,-44][k]+(k==1&&L.t==4?14:0))});z.fillStyle=T.top;z.fillRect(0,72,50,3);z.drawImage(T.soilC,0,0,50,10,0,75,50,10);if(n==1){z.fillStyle='#0b103680';z.fillRect(0,72,50,12)}g.drawImage(q,i*50,0);if(i){g.fillStyle=INK;g.fillRect(i*50-1,0,2,84)}});paint(g,riders[0],25,59);
  const o=save.ral;$('ralM').textContent=o?'Tu mejor rally: '+num(o.p)+' puntos'+(o.n?', '+o.n+(o.n>1?' terminados':' terminado')+(o.g?' y '+o.g+(o.g>1?' ganados':' ganado'):''):', '+o.d+' % de la ruta')+'.':'Todavía no tienes récord.'}
 $('ralB').onclick=()=>{audio();show('rally');verRally()};$('ralX').onclick=()=>show('title');$('ralG').onclick=async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on)return}startRally()};
 $('tourB').onclick=async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on)return}startTour()};
