@@ -976,7 +976,7 @@ function draw(){
   if(motion.on)$('level').firstChild.style.left=50+motion.val()*46+'%'}
 }
 let myPl=0,gapN=0;const placedAt=()=>{if(clock!==placedAt.c){placedAt.c=clock;myPl=placed}return myPl};
-let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();if(!$('over').hidden&&!$('podC').hidden)fiesta();if(!$('pilots').hidden)posar();if(!$('tricks').hidden)demos(t/1000);seq();
+let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();if(!$('over').hidden&&!$('podC').hidden)fiesta();if(!$('pilots').hidden)posar();seq();
  if(engG){const on=mode=='race'||mode=='count',v=Math.hypot(me.vx,me.vy);engG.gain.setTargetAtTime(on&&!(me.crash>0)?.07:0,AC.currentTime,.05);eng.frequency.setTargetAtTime(48+v*.38+(me.air&&inp.gas?50:0)+(me.turbo?40:0),AC.currentTime,.06)}
  requestAnimationFrame(frame)}
 
@@ -988,41 +988,37 @@ const GL={G:'111100101101111',A:'010101111101101',S:'111100111001111',F:'1111001
 const btnS=(txt,A,B,C)=>[0,1].map(dn=>{const p=Px(58,30,0,0),st=txt.length>3?9:10,x0=(58-txt.length*st+st-6)/2|0;p.rect(2,dn?4:1,54,24,dn?B:A);if(!dn)p.rect(2,22,54,4,C);
  [...txt].forEach((l,i)=>[...GL[l]].forEach((b,j)=>{if(b=='1')p.rect(x0+i*st+j%3*2,(dn?10:7)+(j/3|0)*2,2,2,INK)}));return p.outline(INK).c});
 const gasS=btnS('GAS','#1fb5a8','#7ff0d8','#0f7f86'),salS=btnS('SALTO','#ff5d6c','#ffb0b8','#a8303f');
-const taps=(g,k,S,A,B)=>{const dn=S==gasS&&(k<0||k>1)||k>A&&k<A+.06||k>B&&k<B+.06;g.drawImage(S[dn?1:0],175,12);[A,B].forEach((v,i)=>{g.fillStyle=INK;g.fillRect(193+i*14,45,9,9);g.fillStyle=k>v&&k<1.2?'#ffc53d':'#4b1d52';g.fillRect(194+i*14,46,7,7)})};
+const taps=(g,S)=>{g.drawImage(S[1],175,10);g.fillStyle='#ffc53d';['100010111','010100001','001000111','010100100','100010111'].forEach((f,y)=>[...f].forEach((b,x)=>{if(b=='1')g.fillRect(191+x*3,40+y*3,3,3)}))};
 const tiltP=(g,a)=>{g.save();g.translate(204,30);g.rotate(a*(save.inv?-1:1));g.drawImage(phoneS,-24,-14);g.restore()};
 const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 const TRICKS=[
- {n:'Salto',v:'Más altura para tus trucos',how:()=>[touch?'Toca Salto cuando la moto esté en el suelo.':'Toca la flecha abajo cuando la moto esté en el suelo.','En la punta de una rampa subes mucho más, porque se suma a tu impulso.','Úsalo para hacer trucos: saltar por saltar te quita velocidad.'],
+ {n:'Salto',f:0.5,m:0,v:'Más altura para tus trucos',how:()=>[touch?'Toca Salto cuando la moto esté en el suelo.':'Toca la flecha abajo cuando la moto esté en el suelo.','En la punta de una rampa subes mucho más, porque se suma a tu impulso.','Úsalo para hacer trucos: saltar por saltar te quita velocidad.'],
   alto:1,a:()=>0,pose:()=>'rider',guia:(g,k)=>g.drawImage(salS[k>-.05&&k<.1?1:0],175,16)},
- {n:'Mortal',v:'150 puntos, estilo +35 %',how:()=>[motion.on||touch?'En el aire, ladea el teléfono como un volante y mantenlo ladeado.':'En el aire, mantén la flecha izquierda o derecha.','La moto da la vuelta hacia ese lado. Sirven los dos.',motion.on||touch?'Endereza el teléfono antes de caer, con las ruedas hacia el suelo.':'Suelta la flecha antes de caer, con las ruedas hacia el suelo.'],
+ {n:'Mortal',f:0.44,m:0.4,v:'150 puntos, estilo +35 %',how:()=>[motion.on||touch?'En el aire, ladea el teléfono como un volante y mantenlo ladeado.':'En el aire, mantén la flecha izquierda o derecha.','La moto da la vuelta hacia ese lado. Sirven los dos.',motion.on||touch?'Endereza el teléfono antes de caer, con las ruedas hacia el suelo.':'Suelta la flecha antes de caer, con las ruedas hacia el suelo.'],
   a:k=>TAU*ease((k-.08)/.8),pose:()=>'rider',
   guia:(g,k)=>tiltP(g,ease((k-.02)/.14)*(1-ease((k-.72)/.16))*.62)},
- {n:'Sin manos',v:'120 puntos, estilo +30 %',how:()=>['Busca altura: salta en una rampa.',touch?'Apenas despegues, toca Gas dos veces seguidas.':'Apenas despegues, toca la flecha arriba dos veces seguidas.','Las manos vuelven solas al manubrio. Si caes antes de eso, te caes de la moto.'],
+ {n:'Sin manos',f:0.5,m:0.06,v:'120 puntos, estilo +30 %',how:()=>['Busca altura: salta en una rampa.',touch?'Apenas despegues, toca Gas dos veces seguidas.':'Apenas despegues, toca la flecha arriba dos veces seguidas.','Las manos vuelven solas al manubrio. Si caes antes de eso, te caes de la moto.'],
   a:k=>0,pose:k=>k>.2&&k<.8?(k<.27||k>.7?'mid':'up'):'rider',
-  guia:(g,k)=>taps(g,k,gasS,.03,.14)},
- {n:'Sin pies',v:'80 puntos, estilo +20 %',how:()=>[touch?'En el aire, toca Salto dos veces seguidas.':'En el aire, toca la flecha abajo dos veces seguidas.','Dura poco: sirve en saltos medianos.','Si caes con los pies afuera, te caes de la moto.'],
-  a:()=>0,pose:k=>k>.2&&k<.62?'feet':'rider',guia:(g,k)=>taps(g,k,salS,.03,.14)},
- {n:'Superman',v:'Hasta 200 puntos, estilo +35 %',how:()=>[touch?'Ya en el aire, mantén pulsado Salto. El cuerpo se estira hacia atrás.':'Ya en el aire, mantén la flecha abajo. El cuerpo se estira hacia atrás.','Si despegaste con ese mismo botón, suéltalo y púlsalo otra vez.','Mientras más aguantes, más puntos.','Suelta antes de caer para volver al asiento.'],
+  guia:(g,k)=>taps(g,gasS)},
+ {n:'Sin pies',f:0.42,m:0.06,v:'80 puntos, estilo +20 %',how:()=>[touch?'En el aire, toca Salto dos veces seguidas.':'En el aire, toca la flecha abajo dos veces seguidas.','Dura poco: sirve en saltos medianos.','Si caes con los pies afuera, te caes de la moto.'],
+  a:()=>0,pose:k=>k>.2&&k<.62?'feet':'rider',guia:(g,k)=>taps(g,salS)},
+ {n:'Superman',f:0.5,m:0.4,v:'Hasta 200 puntos, estilo +35 %',how:()=>[touch?'Ya en el aire, mantén pulsado Salto. El cuerpo se estira hacia atrás.':'Ya en el aire, mantén la flecha abajo. El cuerpo se estira hacia atrás.','Si despegaste con ese mismo botón, suéltalo y púlsalo otra vez.','Mientras más aguantes, más puntos.','Suelta antes de caer para volver al asiento.'],
   a:()=>0,pose:k=>k>.2&&k<.76?(k<.26||k>.7?'feet':'fly'):'rider',guia:(g,k)=>g.drawImage(salS[k>.06&&k<.7?1:0],175,16)},
- {n:'Caballito',v:'80 puntos por segundo, estilo hasta +35 %',how:()=>[motion.on||touch?'En el suelo y con velocidad, ladea el teléfono hacia la izquierda.':'En el suelo y con velocidad, mantén la flecha izquierda.',motion.on||touch?'Cuando suba la rueda, endereza de a poco hasta encontrar el equilibrio.':'Cuando suba la rueda, da toques cortos para mantener el equilibrio.','Aguanta al menos 0,8 segundos. Si te pasas, caes de espaldas.'],
+ {n:'Caballito',f:0.5,m:0.05,v:'80 puntos por segundo, estilo hasta +35 %',how:()=>[motion.on||touch?'En el suelo y con velocidad, ladea el teléfono hacia la izquierda.':'En el suelo y con velocidad, mantén la flecha izquierda.',motion.on||touch?'Cuando suba la rueda, endereza de a poco hasta encontrar el equilibrio.':'Cuando suba la rueda, da toques cortos para mantener el equilibrio.','Aguanta al menos 0,8 segundos. Si te pasas, caes de espaldas.'],
   suelo:1,a:k=>-(.72*ease(k/.25)*(1-ease((k-.85)/.12))+(k>.25&&k<.85?.1*Math.sin(k*26):0)),pose:()=>'rider',guia:(g,k)=>tiltP(g,-(ease((k+.05)/.1)*.6-ease((k-.16)/.14)*.33+(k>.3&&k<.8?.12*Math.sin(k*26+1.5):0)-ease((k-.8)/.1)*.27))},
- {n:'Doble mortal',v:'400 puntos, estilo +70 %',how:()=>['Necesitas mucha altura: salta en la punta de una rampa grande. Con el super turbo es más fácil.','Gira apenas despegues y no endereces hasta completar dos vueltas.','Endereza justo antes de caer, con las ruedas hacia el suelo.'],
+ {n:'Doble mortal',f:0.36,m:0.4,v:'400 puntos, estilo +70 %',how:()=>['Necesitas mucha altura: salta en la punta de una rampa grande. Con el super turbo es más fácil.','Gira apenas despegues y no endereces hasta completar dos vueltas.','Endereza justo antes de caer, con las ruedas hacia el suelo.'],
   fuego:1,a:k=>2*TAU*ease((k-.03)/.92),pose:()=>'rider',guia:(g,k)=>tiltP(g,ease(k/.08)*(1-ease((k-.84)/.12))*.62)}];
 const dGy=x=>x<84?132-26*ease((x-28)/56)**1.4:x<92?106+(x-84)*3.25:132;
-let triC=[],dSky=null;
-function openTricks(){const L=$('triL');L.textContent='';triC=TRICKS.map(q=>{const a=document.createElement('article'),c=mk(240,150),h=document.createElement('h3'),v=document.createElement('p'),o=document.createElement('ol');c.setAttribute('role','img');c.setAttribute('aria-label','Demostración: '+q.n);h.textContent=q.n;v.textContent=q.v;q.how().forEach(t=>{const l=document.createElement('li');l.textContent=t;o.append(l)});a.append(c,h,v,o);L.append(a);return c});show('tricks')}
-function suelo(c,g,q,s,t){const T=themes[3],R=riders[0],k=(s-.5)/2.4,x=8+s*62,w=-clamp(q.a(clamp(k,0,1)),-1,0),C=Math.cos(w),N=Math.sin(w);g.imageSmoothingEnabled=false;g.drawImage(dSky,0,0);g.drawImage(T.layers[0],-150,34);
- g.drawImage(T.soilC,0,0,240,40,0,132,240,40);g.fillStyle=T.top;g.fillRect(0,132,240,3);
- g.save();g.translate(Math.round(x+13*C-6*N-13),Math.round(132-13+6-13*N-6*C));g.rotate(-w);bici(g,R,'rider',t);g.restore();panel(g,q,k)}
-const bici=(g,R,p,t)=>{const w=(R.wh||wheels)[(t*24|0)&3];g.drawImage(w,-22,-3);g.drawImage(w,4,-3);g.drawImage(R.bike,-32,-34);g.drawImage(R[p],-32,-54)};
-const panel=(g,q,k)=>{g.fillStyle=INK;g.fillRect(172,4,64,54);g.fillStyle='#7b5a80';g.fillRect(173,5,62,52);q.guia(g,k)};
-function demos(t){const T=themes[3];dSky||=skyFor(T,240,150);const s=t%3.4,R=riders[0];
- // rueda .7 s, vuela 1.7 s y sigue rodando
- const k=(s-.7)/1.7,fly=k>=0&&k<=1,x=k<0?84+k*1.7/.7*110:84+k*88,y=fly?106-148*k*(1-k)+26*k:dGy(x);
- triC.forEach((c,i)=>{const q=TRICKS[i],g=c.getContext('2d');if(q.suelo){suelo(c,g,q,s,t);return}g.imageSmoothingEnabled=false;g.drawImage(dSky,0,0);g.drawImage(T.layers[0],-150,34);
-  for(let X=0;X<240;X++){const Y=Math.round(dGy(X));g.drawImage(T.soilC,X,0,1,60,X,Y,1,60);g.fillStyle=T.top;g.fillRect(X,Y,1,3)}
-  const sl=fly?-.42*(1-ease(k*1.3)):k<0?Math.atan((dGy(x+8)-dGy(x-8))/16):0,a=fly?sl+q.a(k):sl;
-  g.save();g.translate(Math.round(x),Math.round(y-(q.alto&&fly?72*k*(1-k):0))-13);g.rotate(Math.round(a*64/TAU)*TAU/64);if(q.fuego)[['#ff5d6c',24,8],['#ffc53d',16,6],['#7ff0d8',10,4]].forEach(([f,l,h])=>{const w=l+(t*50|0)%7;g.fillStyle=f;g.fillRect(-16-w,-h/2,w,h)});bici(g,R,q.pose(k),t);g.restore();panel(g,q,k)})}
+let dSky=null;
+function openTricks(){const L=$('triL');L.textContent='';TRICKS.forEach(q=>{const a=document.createElement('article'),c=mk(192,120),h=document.createElement('h3'),v=document.createElement('p'),o=document.createElement('ol');c.setAttribute('role','img');c.setAttribute('aria-label','Foto del truco: '+q.n);h.textContent=q.n;v.textContent=q.v;q.how().forEach(t=>{const l=document.createElement('li');l.textContent=t;o.append(l)});a.append(c,h,v,o);L.append(a);foto(c,q)});show('tricks')}
+const bici=(g,R,p)=>{const w=(R.wh||wheels)[0];g.drawImage(w,-22,-3);g.drawImage(w,4,-3);g.drawImage(R.bike,-32,-34);g.drawImage(R[p],-32,-54)};
+const panel=(g,q)=>{g.fillStyle=INK;g.fillRect(172,4,64,54);g.fillStyle='#7b5a80';g.fillRect(173,5,62,52);q.guia(g,q.m)};
+/* foto fija del mejor momento de cada truco, con el control que hay que usar */
+function foto(c,q){const T=themes[3],R=riders[0],g=c.getContext('2d'),k=q.f,piso=x=>q.suelo?132:dGy(x);dSky||=skyFor(T,240,150);g.imageSmoothingEnabled=false;g.translate(-44,-18);g.drawImage(dSky,0,0);g.drawImage(T.layers[0],-150,34);
+ for(let X=0;X<240;X++){const Y=Math.round(piso(X));g.drawImage(T.soilC,X,0,1,60,X,Y,1,60);g.fillStyle=T.top;g.fillRect(X,Y,1,3)}
+ g.save();if(q.suelo){const w=-q.a(k),C=Math.cos(w),N=Math.sin(w);g.translate(Math.round(107+13*C-6*N-13),Math.round(125-13*N-6*C));g.rotate(-w)}
+ else{g.translate(Math.round(84+k*88),Math.round(93-148*k*(1-k)+26*k-(q.alto?52*k*(1-k):0)));g.rotate(Math.round((q.a(k)-.42*(1-ease(k*1.3)))*64/TAU)*TAU/64)}
+ if(q.fuego)[['#ff5d6c',28,8],['#ffc53d',19,6],['#7ff0d8',12,4]].forEach(([f,l,h])=>{g.fillStyle=f;g.fillRect(-16-l,-h/2,l,h)});bici(g,R,q.pose(k));g.restore();g.translate(0,18);panel(g,q)}
 let posa=null;
 function posar(){if(!posa)return;const{g,b,t}=posa;g.drawImage(b,0,0);festejo(g,save.char,36,57,performance.now()/1000-t)}
 function pilots(){const L=$('pilL');L.textContent='';chars.forEach((o,i)=>{if(!o)return;const b=document.createElement('button'),c=mk(72,63),g=c.getContext('2d'),T=themes[3],K=look(save.bike,save.helm,i),on=i==save.char,n=document.createElement('b'),m=document.createElement('small');
