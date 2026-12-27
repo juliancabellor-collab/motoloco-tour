@@ -73,8 +73,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
 /* pantallas */
 .scr{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;padding:18px 16px;gap:14px;text-align:center}
-.scr>*{flex-shrink:0}.scr>:first-child{margin-top:auto}.scr>.row:nth-last-child(-n+2),#optX,#garX,#tabX,#pilX,#triX,#inst>:last-child{margin-bottom:auto}
-#garage,#board,#inst,#tricks,#pilots,#rally{background:#2a1238f2}
+.scr>*{flex-shrink:0}.scr>:first-child{margin-top:auto}.scr>.row:nth-last-child(-n+2),#optX,#garX,#tabX,#pilX,#triX,#etaL,#inst>:last-child{margin-bottom:auto}
+#garage,#board,#inst,#tricks,#pilots,#rally,#etapas{background:#2a1238f2}
 .tab{width:min(100%,520px);display:grid;gap:4px}.tab>div{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 12px;min-height:34px;background:var(--plum);text-align:left}.tab .me{background:var(--teal);color:#08302e}.tab span:nth-child(3){font-variant-numeric:tabular-nums}
 .tab .btn{min-height:44px;padding:4px 12px;background:var(--night);color:var(--ink)}.btn.cup{background:var(--coral);color:#3a0010}.btn:disabled{opacity:.6}
 a{color:var(--sun)}#scope{display:flex;box-shadow:0 0 0 3px var(--ink)}#scope[hidden]{display:none}#scope button{min-height:44px;min-width:130px;background:var(--night);touch-action:manipulation}#scope [aria-pressed=true]{background:var(--teal);color:#08302e}
@@ -141,6 +141,10 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
 #menu .gr .btn{padding-block:6px 10px}
 @media(max-height:400px){#pilP{min-height:0;max-width:90ch}}
 #garX,#tabX{position:relative}@media(max-height:460px){#garX,#tabX{position:fixed}}
+#etaL{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(100%,900px)}#etaL .eta{position:relative;flex:0 1 200px;padding:9px 9px 14px;touch-action:manipulation;line-height:1.1;background:none;border:3px solid transparent;border-image:var(--pp) 63 fill/21px/0 stretch}#etaL .eta:active{transform:translateY(2px);filter:brightness(1.12)}
+#etaL canvas{position:static;display:block;width:100%;height:auto;margin-bottom:6px}#etaL b{display:block;font-weight:400;font-size:22px}#etaL small{display:block;font-size:18px;color:var(--sun)}#etapas p{max-width:46ch}#etaX{align-self:center}
+@media(orientation:portrait){#etaL{gap:10px;max-width:460px}#etaL .eta{flex-basis:calc(50% - 5px)}}
+@media(max-height:460px){#etapas p{max-width:88ch;font-size:18px}#etaL{gap:8px;max-width:720px}#etaL .eta{flex-basis:calc(25% - 6px);max-width:172px;padding:7px 7px 10px}#etaL b{font-size:19px}#etaL canvas{margin-bottom:4px}#etaX{position:fixed;z-index:2;top:calc(10px + var(--st));right:calc(14px + var(--sr))}}
 </style>
 </head>
 <body>
@@ -199,6 +203,11 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
    <p id="pilP" aria-live="polite"></p>
    <div id="pilL" role="group" aria-label="Pilotos"></div>
    <button class="btn main" id="pilX">Listo</button>
+  </section>
+  <section class="scr" id="etapas" hidden>
+   <h2>¿Dónde partimos?</h2>
+   <p>El Tour sigue desde ahí hasta Torres del Paine. Más etapas, mayor premio.</p>
+   <div id="etaL" role="group" aria-label="Etapas"><button class="btn" id="etaX">Volver</button></div>
   </section>
   <section class="scr" id="rally" hidden>
    <h2>Rally Chile</h2>
@@ -845,7 +854,7 @@ function resize(){const r=$('stage').getBoundingClientRect(),a=r.width/Math.max(
  cv.width=W;cv.height=H;cx.imageSmoothingEnabled=false;skyKey=''}
 new ResizeObserver(resize).observe($('stage'));resize();
 function load(i){tr=i=='R'?rTr&&rTr.sem==rSem?rTr:rTr=rutaBuena(rSem):tracks[i];if(!tr.listo)ponerObs(tr);tr.obs.forEach(o=>o.r=o.t=0);if(tr.rally){tr.cps.forEach(c=>c.got=0);tr.T=themes[LUGAR[0].t];fuel=1;quieto=avisoG=0;rcielo=null;rayo=0;rayoT=4}tr.sparks.forEach(s=>s.got=0);pod=null;all=riders.map((_,k)=>newBike(k,tr));me=all[0];clock=0;score=0;recd=[];rstep=0;parts=[];placed=0;cam.x=me.x-W*.3;cam.y=me.y-H*.64}
-const show=id=>['title','opts','pause','over','garage','board','inst','tricks','pilots','rally'].forEach(k=>$(k).hidden=k!==id);
+const show=id=>['title','opts','pause','over','garage','board','inst','tricks','pilots','rally','etapas'].forEach(k=>$(k).hidden=k!==id);
 function title(){mode='title';tour=null;rival=null;ghost=null;fondo(Math.random()*ETAPAS.length|0);show('title');$('hud').hidden=true;$('pad').classList.remove('on');music(false)}
 const bidon=(()=>{const p=Px(26,28,13,14);p.line(4,-9,9,-12,'#ffc53d',3);p.rect(-7,-7,14,17,'#e8384a');p.rect(-7,-7,3,17,'#ff7a80');p.rect(5,-7,2,17,'#a81e3c');p.rect(-7,8,14,2,'#a81e3c');p.rect(-6,-11,8,2,'#e8384a');p.rect(-6,-11,2,4,'#e8384a');p.rect(0,-11,2,4,'#a81e3c');p.rect(3,-9,3,2,'#c8d0e4');
  p.line(-3,-2,3,5,'#ffe9a0',1);p.line(3,-2,-3,5,'#ffe9a0',1);return p.outline(INK).c})();
@@ -858,7 +867,8 @@ function pintaVelo(){if(!velo)return;if(mode!='title'||velo.c.width!=W||velo.c.h
  const g=velo.c.getContext('2d'),n=Math.min(16,velo.t/.9*16|0);g.globalCompositeOperation='destination-out';for(;velo.n<n;velo.n++){g.fillStyle=g.createPattern(deshace[velo.n],'repeat');g.fillRect(0,0,W,H)}
  if(n>15)velo=null;else cx.drawImage(velo.c,0,0)}
 const TOUR=[10,7,5,3];let tour=null;
-function startTour(){tour={s:0,pts:[0,0,0,0],time:0};rival=null;start(ETAPAS[0])}
+/* s: etapa que viene, d: etapa en que partió. El premio final es proporcional a las etapas corridas y la copa pide el Tour completo */
+function startTour(d=0){tour={s:d,d,pts:[0,0,0,0],time:0};rival=null;start(ETAPAS[d])}
 const standing=()=>[0,1,2,3].sort((a,b)=>tour.pts[b]-tour.pts[a]||a-b);
 function table(box,rows){box.textContent='';box.hidden=!rows.length;rows.forEach((q,i)=>{const d=document.createElement('div');if(q.me)d.className='me';[i+1+'.º',q.n,q.v].forEach(v=>{const e=document.createElement('span');e.textContent=v;d.append(e)});box.append(d)})}
 /* ---------- celebraciones ----------
@@ -979,7 +989,7 @@ function finish(){
  mode='over';const t=clock,old=save.best[tr.id],rec=!old||t<old;if(rec)save.best[tr.id]=t;
  const pl=placed,ride=score,bon=[0,500,300,200,100][pl],rb=rec&&old?200:0,was=save.pts,won=ride+bon+rb;save.pts+=won;let cup=null;
  recd.push([me.x,me.y,me.ang]);const run={t,d:enc(recd)},gh=ghost,rv=rival,tk=tr.id;if(!ghosts[tk]||t<ghosts[tk].t){ghosts[tk]=run;keep('ajolote-g',ghosts)}
- if(tour){const o=[0,1,2,3].sort((a,b)=>(all[a].pl||9)-(all[b].pl||9)||all[b].x-all[a].x);o.forEach((b,k)=>tour.pts[b]+=TOUR[k]);tour.time+=t;tour.s++;if(tour.s==ETAPAS.length){cup=standing();const k=cup.indexOf(0);tour.cup=[1500,800,400,0][k];save.pts+=tour.cup;if(k==0)save.cups=(save.cups||0)+1}}
+ if(tour){const o=[0,1,2,3].sort((a,b)=>(all[a].pl||9)-(all[b].pl||9)||all[b].x-all[a].x);o.forEach((b,k)=>tour.pts[b]+=TOUR[k]);tour.time+=t;tour.s++;if(tour.s==ETAPAS.length){cup=standing();const k=cup.indexOf(0);tour.cup=Math.round([1500,800,400,0][k]*(ETAPAS.length-tour.d)/ETAPAS.length/10)*10;save.pts+=tour.cup;if(k==0&&!tour.d)save.cups=(save.cups||0)+1}}
  store();
  beep('win');say('');
  setTimeout(()=>{if(mode!='over')return;show('over');$('hud').hidden=true;$('pad').classList.remove('on');
@@ -989,7 +999,7 @@ function finish(){
  premios(was);
  const beat=gh&&t<gh.t,df=gh&&Math.abs(t-gh.t).toFixed(2);if(gh)$('oM').textContent+=(rv?(beat?' Le ganaste a '+rv.n+' por ':' '+rv.n+' te ganó por '):(beat?' Le ganaste a tu fantasma por ':' Tu fantasma ganó por '))+df+' s.';
  $('podC').hidden=!cup&&pl!=1;if(!cup&&pl==1)victoria();table($('tourT'),tour?standing().map(k=>({n:riders[k].n+(k?'':' (tú)'),v:tour.pts[k]+' pts',me:!k})):[]);
- if(cup){podium(cup);fiesta();const k=cup.indexOf(0);$('oT').textContent=k?'Tour: '+(k+1)+'.º lugar':'¡Campeón del Tour!';$('oM').textContent='Etapa: +'+num(won)+'. Premio del Tour: +'+num(tour.cup)+'. Tiempo total '+fmt(tour.time)+'. Total: '+num(save.pts)+'.'}
+ if(cup){podium(cup);fiesta();const k=cup.indexOf(0);$('oT').textContent=k?'Tour: '+(k+1)+'.º lugar':tour.d?'¡Ganaste desde '+lugarDe(ETAPAS[tour.d])+'!':'¡Campeón del Tour!';$('oM').textContent='Etapa: +'+num(won)+'. Premio del Tour: +'+num(tour.cup)+'. Tiempo total '+fmt(tour.time)+'. Total: '+num(save.pts)+'.'}
  else if(tour)$('oT').textContent='Etapa '+tour.s+' de '+ETAPAS.length+': '+pl+'.º';
  $('retry').textContent='Repetir';$('retry').hidden=$('dare').hidden=!!tour;$('next').textContent=cup?'Correr otro Tour':tour?'Siguiente etapa':'Siguiente pista';$('dare').textContent='Retar a un amigo';$('pubM').hidden=true;$('pubO').hidden=!canPub(tk);if(canPub(tk)&&save.on&&cleanName(save.nm))pubFromResult(tk);
  $('next').focus({preventScroll:true})},1300)}
@@ -1391,7 +1401,7 @@ $('triB').onclick=()=>{audio();openTricks()};$('triX').onclick=()=>show('title')
 
 /* ---------- entradas ---------- */
 const K={ArrowUp:'gas',KeyW:'gas',ArrowDown:'jump',KeyS:'jump',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'turbo',ShiftLeft:'turbo',KeyE:'poder',KeyX:'poder'};
-addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('tricks').hidden)$('triX').click();else if(!$('pilots').hidden)$('pilX').click();else if(!$('rally').hidden)$('ralX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(!e.repeat){if(K[e.code]=='gas')tapGas();if(K[e.code]=='jump')tapJump();if(K[e.code]=='poder')usarPoder()}inp[K[e.code]]=1}});
+addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('tricks').hidden)$('triX').click();else if(!$('pilots').hidden)$('pilX').click();else if(!$('rally').hidden)$('ralX').click();else if(!$('etapas').hidden)$('etaX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(!e.repeat){if(K[e.code]=='gas')tapGas();if(K[e.code]=='jump')tapJump();if(K[e.code]=='poder')usarPoder()}inp[K[e.code]]=1}});
 addEventListener('keyup',e=>{if(K[e.code])inp[K[e.code]]=0});
 const clearInp=()=>{for(const k in inp)inp[k]=0;document.querySelectorAll('.dn').forEach(b=>b.classList.remove('dn'))};
 addEventListener('blur',clearInp);document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);clearInp();AC?.suspend()}else AC?.resume()});
@@ -1400,12 +1410,18 @@ for(const[id,k]of[['gas','gas'],['jump','jump'],['turbo','turbo'],['pow','poder'
 addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 // Pide la inclinación si hace falta y recién entonces corre. No puede haber un await antes del permiso.
 const conSensor=f=>async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on)return}f()};
-$('pauseB').onclick=()=>setPause(true);$('resume').onclick=()=>setPause(false);$('retryP').onclick=$('retry').onclick=()=>start(tr.id);$('quitP').onclick=$('quit').onclick=title;$('next').onclick=()=>{if(tr.rally)return startRally();if(tour)return tour.s>=ETAPAS.length?startTour():start(ETAPAS[tour.s]);rival=null;start(ETAPAS[(ETAPAS.indexOf(tr.id)+1)%ETAPAS.length])};
+$('pauseB').onclick=()=>setPause(true);$('resume').onclick=()=>setPause(false);$('retryP').onclick=$('retry').onclick=()=>start(tr.id);$('quitP').onclick=$('quit').onclick=title;$('next').onclick=()=>{if(tr.rally)return startRally();if(tour)return tour.s>=ETAPAS.length?elegirEtapa():start(ETAPAS[tour.s]);rival=null;start(ETAPAS[(ETAPAS.indexOf(tr.id)+1)%ETAPAS.length])};
 function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabled=false;LUGAR.forEach((L,i)=>{const T=themes[L.t],n=[0,0,0,.35,1,1,0][i],sky=(DIA[L.t]||T.sky).map((k,j)=>i==3?mez(k,OCASO[j],.9):i==6?ALBA[j]:mez(k,NOCHE[j],n)),q=mk(43,84),z=q.getContext('2d');z.drawImage(skyFor({sky,sun:n==1?['#f4f0ff','#cfc8ec',.7,7]:['#fffbe0','#ffe0a0',.7,8],stars:n==1},43,84),0,0);
   T.layers.forEach((l,k)=>{const im=n==1?(T.R?.noc[k]||nocturno(l,.7)):l;z.drawImage(im,[[-235,-200,-60],[-20,-208,-8],[-60,-220,-120],[-44,-165,-60],[-60,-114,-80],[-64,-267,-80],[-223,-90,-60]][i][k],[-38,-46,-44][k]+(k==1?{4:14,10:30}[L.t]||0:0))});z.fillStyle=T.top;z.fillRect(0,72,50,3);z.drawImage(T.soilC,0,0,50,10,0,75,50,10);if(n==1){z.fillStyle='#0b103680';z.fillRect(0,72,50,12)}g.drawImage(q,i*43,0);if(i){g.fillStyle=INK;g.fillRect(i*43-1,0,2,84)}});paint(g,riders[0],25,59);
  const o=save.ral;$('ralM').textContent=o?'Tu mejor rally: '+num(o.p)+' puntos'+(o.n?', '+o.n+(o.n>1?' terminados':' terminado')+(o.g?' y '+o.g+(o.g>1?' ganados':' ganado'):''):', '+o.d+' % de la ruta')+'.':'Todavía no tienes récord.'}
 $('ralB').onclick=()=>{audio();show('rally');verRally()};$('ralX').onclick=()=>show('title');$('ralG').onclick=conSensor(()=>startRally());
-$('tourB').onclick=conSensor(startTour);$('tabG').onclick=conSensor(()=>{rival=null;tour=null;start(tabI)});
+const lugarDe=i=>LUGAR.find(l=>l.t==i)?.n||themes[i].name;
+/* tarjetas del Tour: el paisaje de cada etapa encuadrado en su lugar más reconocible */
+function elegirEtapa(){if(mode!='title')title();const L=$('etaL');show('etapas');if(!L.children[1])ETAPAS.forEach((i,k)=>{const T=themes[i],b=document.createElement('button'),c=mk(160,86),g=c.getContext('2d'),n=document.createElement('b'),m=document.createElement('small'),x={3:260,6:250,9:222,4:255,10:146,7:296,5:248}[i];
+  g.drawImage(skyFor(T,160,86),0,0);T.layers.forEach((l,j)=>{const X=80-(j==2?x*1.7%LW:x),Y=[-4,-8,2][j];for(const o of[-LW,0,LW])g.drawImage(l,X+o|0,Y)});g.fillStyle=T.top;g.fillRect(0,79,160,2);g.drawImage(T.soilC,0,0,160,5,0,81,160,5);
+  b.className='eta';n.textContent=k+1+'. '+lugarDe(i).replace(' de Atacama','');b.append(c,n,m);b.onclick=conSensor(()=>startTour(k));L.insertBefore(b,$('etaX'))});
+ ETAPAS.forEach((i,k)=>L.children[k].lastChild.textContent=save.best[i]?'Récord '+fmt(save.best[i]):'Sin récord');$('etapas').scrollTop=0}
+$('tourB').onclick=()=>{audio();elegirEtapa()};$('etaX').onclick=()=>show('title');$('tabG').onclick=conSensor(()=>{rival=null;tour=null;start(tabI)});
 
 /* ---------- tabla y retos ---------- */
 let tabI=3;
