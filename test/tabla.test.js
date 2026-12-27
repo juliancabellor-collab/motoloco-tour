@@ -1,12 +1,12 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { validate, merge, handlers, FIN, TOP } from '../lib/tabla.js'; import { memory } from './memory.js';
+import { validate, merge, handlers, FIN, TOP, REGLAS } from '../lib/tabla.js'; import { memory } from './memory.js';
 const laps = JSON.parse(fs.readFileSync(new URL('./vueltas.json', import.meta.url))), id = n => n.toString(16).padStart(32, '0');
-const body = (i, n = 1, x = {}) => ({ i, n: 'Piloto ' + n, t: laps[i].t, d: laps[i].d, id: id(n), ...x });
+const body = (i, n = 1, x = {}) => ({ i, n: 'Piloto ' + n, t: laps[i].t, d: laps[i].d, id: id(n), reg: REGLAS, ...x });
 const post = (h, b) => h.POST(new Request('http://x/api/tabla', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b) }));
 test('las metas coinciden con el juego', () => assert.deepEqual(FIN, laps.map(l => l && l.fin)));
 test('acepta una vuelta real en cada pista', () => laps.forEach((l, i) => l && assert.equal(validate(body(i)).error, undefined, 'pista ' + i)));
 test('rechaza datos inventados', () => {
-  const bad = [null, [], {}, body(3, 1, { i: 8 }), body(3, 1, { i: 0 }), body(3, 1, { i: '3' }), body(3, 1, { t: 3 }), body(3, 1, { t: laps[3].t - 5 }), body(3, 1, { t: NaN }), body(3, 1, { t: '40' }), body(3, 1, { n: '<>' }), body(3, 1, { id: 'x' }), body(3, 1, { d: laps[3].d.slice(0, 400) }), body(3, 1, { d: '<script>' }), body(3, 1, { d: '9' + laps[3].d.slice(1).replace(/^.{3}/, '///') })];
+  const bad = [body(3, 1, { reg: undefined }), null, [], {}, body(3, 1, { i: 8 }), body(3, 1, { i: 0 }), body(3, 1, { i: '3' }), body(3, 1, { t: 3 }), body(3, 1, { t: laps[3].t - 5 }), body(3, 1, { t: NaN }), body(3, 1, { t: '40' }), body(3, 1, { n: '<>' }), body(3, 1, { id: 'x' }), body(3, 1, { d: laps[3].d.slice(0, 400) }), body(3, 1, { d: '<script>' }), body(3, 1, { d: '9' + laps[3].d.slice(1).replace(/^.{3}/, '///') })];
   bad.forEach((b, k) => assert.ok(validate(b).error, 'caso ' + k));
   assert.equal(validate(body(3, 1, { n: ' <b>Ñandú</b>  loco largo' })).entry.n, 'bÑandúb loco');
 });

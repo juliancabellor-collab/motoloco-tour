@@ -38,6 +38,12 @@ Ruta por semilla de San Pedro de Atacama a Torres del Paine (2:30 a 3 minutos), 
 
 La barra de estilo llena enciende el botón Poder (tecla E). Cada piloto tiene el suyo en `PODER`: Meganane, Bios hack, Headcrash, Armatoste y Arcángel. `usarPoder()` lo activa y `podPaso()` lo lleva hasta que termina. Los rivales conservan el super turbo. Al usarlo, `acercar()` hace un zoom de 1,25× con cámara lenta de menos de un segundo (se omite si el teléfono pide menos movimiento).
 
+## Obstáculos
+
+`OBS` define los nueve y `DELUGAR` cuál le toca a cada lugar; neumáticos y fardos salen en todos. `ponerObs(t)` los ubica sin azar en suelo parejo, lejos de barro, bencina y controles, y quita los que un piloto automático no pueda saltar. En las etapas quedan siempre igual; en el rally dependen de la semilla.
+
+Cambian los tiempos, así que `REGLAS` (en `index.html` y `lib/tabla.js`) separa los récords: la tabla nueva parte de cero en `tabla/r1/` y los datos anteriores no se borran.
+
 ## Trajes
 
 `TRAJES` guarda colores y piezas de cada traje, y `trajesL` los puntos que lo desbloquean. Las piezas se dibujan sobre los ejes del torso, así que sirven para todas las poses. La cara siempre queda a la vista.
