@@ -3,7 +3,7 @@
 Juego arcade original de motocross en pixel art, con inclinación del teléfono y tabla mundial.
 
 - `public/index.html`: el juego completo, sin dependencias.
-- `public/manifest.webmanifest`, `public/sw.js`, `public/icono-*.png`: instalación en el teléfono y juego sin conexión. Si cambian los íconos, sube el número de `C` en `sw.js`.
+- `public/manifest.webmanifest`, `public/sw.js`, `public/moto-*.png`: instalación en el teléfono y juego sin conexión. Si cambian los íconos, sube el número de `C` en `sw.js`.
 - `api/tabla.js`: `GET /api/tabla?i=3` lee los 20 mejores tiempos de una pista; `POST /api/tabla` publica uno.
 - `lib/tabla.js`: reglas y validación. `lib/blob.js`: guardado en Vercel Blob (almacén privado).
 

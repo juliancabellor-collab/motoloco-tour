@@ -1,5 +1,5 @@
 // Juego sin conexión. Con internet siempre se busca la versión nueva; la copia guardada es el respaldo.
-const C = 'motoloco-2', FILES = ['/', '/manifest.webmanifest', '/icono-180.png', '/icono-192.png', '/icono-512.png'];
+const C = 'motoloco-3', FILES = ['/', '/manifest.webmanifest', '/moto-180.png', '/moto-192.png', '/moto-512.png'];
 addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' })))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x != C).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
