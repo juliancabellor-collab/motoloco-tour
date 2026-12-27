@@ -126,6 +126,18 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
 #menu{display:grid;gap:12px;justify-items:center;width:min(100%,760px)}#menu .row{width:100%}#menu .gr .btn{min-height:60px;font-size:28px;padding-inline:24px}
 @media(orientation:landscape){#title h1{font-size:min(calc((100vw - var(--sl) - var(--sr))*.162),44vh);white-space:nowrap}#title h1 br{display:none}}
 @media(orientation:portrait){#menu .gr .btn{flex:1 1 40%;padding-inline:8px}#menu #motionB{flex-basis:100%}#menu .row:last-child .btn{flex:1 1 30%}}
+/* botones como placa de carrera: contorno de píxeles dibujado por placas() y estirado en nueve partes */
+.btn,#pauseB,#scope button,.items button,#pilL button{position:relative;background:none!important;box-shadow:none!important;border:3px solid transparent;border-image:var(--pp) 63 fill/21px/0 stretch}
+.btn{padding:6px 22px 10px;color:var(--ink)}.btn:active,#scope button:active{transform:translateY(2px);filter:brightness(1.12)}
+.btn:before,.btn:after{content:"";position:absolute;top:calc(50% - 3px);left:8px;width:3px;height:3px;background:var(--night)}.btn:after{left:auto;right:8px}
+.btn.main{border-image-source:var(--py);color:#4a2500}.btn.cup,#news .btn{border-image-source:var(--pc);color:#3a0010}
+.tab .btn{padding:2px 14px 6px;border-image-source:var(--pn)}.tab .btn:before,.tab .btn:after{display:none}
+#pauseB{position:absolute;padding:0 0 4px}#pad .tb{background:none;box-shadow:none;border:3px solid transparent;border-image:var(--pp) 63 fill/21px/0 stretch}#scope{gap:8px;box-shadow:none}#scope button{border-image-source:var(--pn);padding-bottom:6px}
+.items button{padding:8px 4px 13px}#pilL button{padding:9px 9px 16px}
+#scope [aria-pressed=true],.items [aria-pressed=true],#pilL [aria-pressed=true]{border-image-source:var(--pt)}
+.items .lk{border-image-source:var(--po)}.items .see{border-image-source:var(--ps)}
+#menu .gr .btn{padding-block:6px 10px}
+#garX,#tabX{position:relative}@media(max-height:460px){#garX,#tabX{position:fixed}}
 </style>
 </head>
 <body>
@@ -375,6 +387,11 @@ const wheelSets=[mkWheels('#c9b6c8','#7b5a80','#fff4dc'),mkWheels('#ffc090','#8f
 /* ---------- garaje: el total acumulado de puntos desbloquea; nada se gasta ---------- */
 const bikesL=[{n:'Turquesa',p:0},{n:'Cobriza',p:3000},{n:'Centella',p:9000},{n:'Cóndor',p:20000},{n:'Chilota',p:28000},{n:'Glaciar',p:40000}];
 const trajesL=[{n:'Sin traje',p:0},{n:TRAJES[1].n,p:5500},{n:TRAJES[2].n,p:14000},{n:TRAJES[3].n,p:24000}];
+// Placa de esquinas cortadas: cada píxel mide 3 de pantalla (9 en la imagen, para que no se vea borroso en el iPhone).
+(function placas(){const N=15,Q=9;for(const[k,M,L,S,I]of[['p','#6a2f78','#9a58a8','#3c1548'],['y','#ffc53d','#ffe9a0','#c07a1c'],['c','#ff5d6c','#ffa0a4','#a82a4c'],['t','#1fb5a8','#7ff0d8','#0f6f70'],['n','#2f1442','#5a3470','#1a0a26','#fff4dc'],['o','#3a1a45','#4f2a5c','#281030'],['s','#3a1a45','#4f2a5c','#281030','#ffc53d']]){
+ const c=mk(N*Q,N*Q),g=c.getContext('2d'),en=(x,y)=>{if(y<0||y>N-1||x<0||x>N-1)return 0;const q=Math.max(0,5-Math.min(y,N-1-y));return x>=q&&x<N-q};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(en(x,y)){g.fillStyle=!en(x-1,y)||!en(x+1,y)||!en(x,y-1)||!en(x,y+1)?I||INK:y>N-5?S:!en(x,y-2)?L:M;g.fillRect(x*Q,y*Q,Q,Q)}
+ document.documentElement.style.setProperty('--p'+k,'url('+c.toDataURL()+')')}})();
 const num=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.'),looks={};
 const look=(b,t=save.tj,c=save.char)=>looks[b+'_'+t+'_'+c]||=({...sprites({...chars[c],bk:b,tj:t}),wh:wheelSets[b]});
 if(!(bikesL[save.bike]?.p<=save.pts))save.bike=0;if(!(trajesL[save.tj]?.p<=save.pts))save.tj=0;delete save.helm; // los cascos se retiraron
