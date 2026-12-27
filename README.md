@@ -37,3 +37,7 @@ Ruta por semilla de San Pedro de Atacama a Torres del Paine (2:30 a 3 minutos), 
 ## Superpoderes
 
 La barra de estilo llena enciende el botón Poder (tecla E). Cada piloto tiene el suyo en `PODER`: Meganane, Bios hack, Headcrash y Armatoste. `usarPoder()` lo activa y `podPaso()` lo lleva hasta que termina. Los rivales conservan el super turbo.
+
+## Trajes
+
+`TRAJES` guarda colores y piezas de cada traje, y `trajesL` los puntos que lo desbloquean. Las piezas se dibujan sobre los ejes del torso, así que sirven para todas las poses. La cara siempre queda a la vista.
