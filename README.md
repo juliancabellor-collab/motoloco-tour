@@ -25,3 +25,11 @@ El servidor rechaza recorridos imposibles, pero no es un sistema antitrampas com
 ## Licencias
 
 La fuente Jersey 15 va incluida en `index.html` bajo SIL OFL 1.1 (`OFL.txt`).
+
+## Rally Chile
+
+Ruta por semilla de San Pedro de Atacama a Torres del Paine (2:30 a 3 minutos), con ciclo de día y noche, clima por tramos y gasolina.
+
+- `ruta(sem)` arma terreno, controles y clima; `probar(t)` la recorre con un piloto automático y se descarta si no se puede terminar.
+- No forma parte de `tracks`: no tiene fantasma, reto ni tabla en línea. El récord personal se guarda en `save.ral`.
+- `TANQUE`, `CARGA` y `SED` ajustan la dificultad de la gasolina.
