@@ -53,9 +53,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .touch #pad.on{display:flex}
 #pad button{background:var(--plum);box-shadow:inset 0 -6px 0 #0005;min-height:64px;font-size:21px;flex:1}
 #pad button.dn{box-shadow:inset 0 4px 0 #0006;filter:brightness(1.3)}
-#gas{background:var(--teal)!important;color:#08302e}#turbo{background:var(--sun)!important;color:#4a2500}
-#jump{background:var(--coral)!important;color:#46000c}
-#pow{position:relative;overflow:hidden;color:#cdb8d8}#pow i{position:absolute;inset:auto 0 0;height:0;background:#7a3fa8}#pow span{position:relative}#pow.on{color:#2a1238;box-shadow:inset 0 0 0 4px #fff4dc!important}#pow.on i{background:#ffe08a}#pow.us{color:#08302e}#pow.us i{background:var(--teal)}
+/* botones con forma: pedales, ala y puño. El área táctil sigue siendo todo el rectángulo */
+#pad .f{position:relative;background:none!important;box-shadow:none!important;padding:0}#pad .f canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}#pad .f span{position:relative}
+#pad .f.dn canvas,#pad .f.dn span{transform:translateY(4px) scaleY(.94)}
+#gas{color:#08302e}#turbo{color:#4a2500}#jump{color:#46000c;text-shadow:1px 0 #ff7a86,-1px 0 #ff7a86,0 1px #ff7a86,0 -1px #ff7a86}
+#pow{color:#fff4dc;text-shadow:2px 0 var(--night),-2px 0 var(--night),0 2px var(--night),0 -2px var(--night)}#pow.on,#pow.us{color:#2a1238;text-shadow:none}#pow .b{clip-path:inset(100% 0 0)}
 @media(prefers-reduced-motion:no-preference){#pow.on{animation:listo .5s steps(2) infinite}@keyframes listo{50%{filter:brightness(1.25)}}}
 #pad .g{display:flex;gap:10px;flex:1}
 @media(orientation:portrait){
@@ -211,8 +213,8 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
   </section>
  </div>
  <div id="pad">
-  <div class="g"><button id="jump">Salto</button><button id="tl" class="tb" aria-label="Girar hacia atrás">↺</button><button id="tr" class="tb" aria-label="Girar hacia delante">↻</button></div>
-  <div class="g"><button id="pow" aria-label="Superpoder"><i id="powB"></i><span>Poder</span></button><button id="turbo">Turbo</button><button id="gas">Gas</button></div>
+  <div class="g"><button id="jump" class="f"><span>Salto</span></button><button id="tl" class="tb" aria-label="Girar hacia atrás">↺</button><button id="tr" class="tb" aria-label="Girar hacia delante">↻</button></div>
+  <div class="g"><button id="pow" class="f" aria-label="Superpoder"><span>Poder</span></button><button id="turbo" class="f"><span>Turbo</span></button><button id="gas" class="f"><span>Gas</span></button></div>
  </div>
 </div>
 <script>
@@ -1019,9 +1021,22 @@ function draw(){
   $('pos').innerHTML=pl+'<small>/4</small>';$('time').textContent=fmt(clock);$('speed').textContent=Math.round(Math.hypot(me.vx,me.vy)*.42)+' km/h';$('pts').textContent=num(score)+' pts';
   if(ral){$('fuelB').style.width=fuel*100+'%';$('fuel').className=fuel<.25?'low':''}
   if((gapN=(gapN+1)%6)==0){if(ral){const h=amb.h;$('lugar').textContent=LUGAR[tr.seg(me.x)].n+' · '+String(h|0).padStart(2,'0')+':'+String((h%1*6|0)*10).padStart(2,'0')+' · '+climaTxt()}const g=ghost&&mode=='race'?gap():null,e=$('gap');e.textContent=g==null?'':(g<0?'−':'+')+Math.abs(g).toFixed(2);e.className=g<0?'up':''}
-  $('bar').firstChild.style.width=me.boost*100+'%';const su=!!pod,ll=!su&&me.style>=1;$('sty').className=su||ll?'on':'';if($('pow').className!=(ll?'on':su?'us':''))$('pow').classList.remove('on','us'),ll&&$('pow').classList.add('on'),su&&$('pow').classList.add('us');$('powB').style.height=(su?podQ():me.style)*100+'%';if(ll&&clock-listoT<1.6&&!msgT)say('¡'+PODER[save.char].n+' listo!',1.4),listoT=-9;$('styT').textContent=su?PODER[pod.k].n:ll?'¡Poder listo!':clock-repT<1.8?'Repetido: '+repV*100+' %':'Estilo';if(mode=='race'&&!me.air&&me.wt>.5)say(me.wl>.85?'¡Te pasas!':'Caballito '+me.wt.toFixed(1)+' s',.15);$('styB').style.width=(su?podQ():me.style)*100+'%';const pi=$('prog').children;all.forEach((b,i)=>pi[3-i].style.left=clamp(b.x/tr.fin,0,1)*100+'%');
+  $('bar').firstChild.style.width=me.boost*100+'%';const su=!!pod,ll=!su&&me.style>=1;$('sty').className=su||ll?'on':'';if($('pow').className!=(ll?'on':su?'us':''))$('pow').classList.remove('on','us'),ll&&$('pow').classList.add('on'),su&&$('pow').classList.add('us');{const q=Math.round((1-(su?podQ():me.style))*36)/36*100,m=su?2:1;if(powQ[0]!=q||powQ[1]!=m){powQ=[q,m];puno[1].style.clipPath=m==1?'inset('+q+'% 0 0)':'';puno[2].style.clipPath=m==2?'inset('+q+'% 0 0)':''}}if(ll&&clock-listoT<1.6&&!msgT)say('¡'+PODER[save.char].n+' listo!',1.4),listoT=-9;$('styT').textContent=su?PODER[pod.k].n:ll?'¡Poder listo!':clock-repT<1.8?'Repetido: '+repV*100+' %':'Estilo';if(mode=='race'&&!me.air&&me.wt>.5)say(me.wl>.85?'¡Te pasas!':'Caballito '+me.wt.toFixed(1)+' s',.15);$('styB').style.width=(su?podQ():me.style)*100+'%';const pi=$('prog').children;all.forEach((b,i)=>pi[3-i].style.left=clamp(b.x/tr.fin,0,1)*100+'%');
   if(motion.on)$('level').firstChild.style.left=50+motion.val()*46+'%'}
 }
+/* ---------- botones dibujados ---------- */
+function pedal(A,B,C,rayo){const p=Px(42,36),M='#8a8fb0',an=y=>11+Math.round((y-9)*.24); // medio ancho: la plancha se abre hacia abajo
+ p.line(30,1,22,9,M,5);p.line(29,0,21,8,'#d9dcec',1);p.disc(31,3,2.5,'#6b6f92');p.dot(31,3,'#fff4dc');
+ for(let y=8;y<35;y++){const w=an(y)-(y==8||y==34?2:0);p.rect(21-w,y,w*2,1,y>30?C:A);if(y<31){p.rect(21-w,y,1,1,B);p.rect(20+w,y,1,1,C)}}p.rect(12,8,18,1,B);
+ for(const y of[10,25,28]){const w=an(y)-3;if(rayo)for(let x=21-w;x<20+w;x+=4)p.rect(x+(y%2?1:0),y,2,2,C);else p.rect(21-w,y,w*2,2,C)}return p.outline(INK).c}
+function ala(){const p=Px(42,36),A='#ff5d6c',B='#ffb4ba',C='#a82c48';
+ for(const[x,y,a,b]of[[9,20,13,31],[11,19,21,30],[13,17,28,26],[15,14,34,20],[17,11,38,13],[17,8,38,5]]){p.line(x,y,a,b,C,8);p.disc(a,b,3.6,C);p.line(x,y-.5,a,b-.5,A,6);p.disc(a,b-.4,2.7,A);p.line(x+(a-x)*.72,y+(b-y)*.72-2,a,b-2,B)}
+ p.poly([[2,24],[1,16],[4,9],[10,4],[18,4],[24,8],[24,13],[20,19],[13,23],[7,27]],A);p.line(2,18,5,9,B,2);p.line(5,9,11,5,B,2);p.line(11,5,19,5,B,2);return p.outline(INK).c}
+function pu(A,B,C){const p=Px(42,36);p.rect(12,26,19,10,C);p.rect(13,26,16,10,A);p.rect(11,31,21,5,B);p.rect(11,31,21,1,C);p.rect(5,10,32,16,A);p.rect(7,25,28,3,A);p.rect(33,13,4,13,C);p.rect(9,27,24,1,C);
+ for(let i=0;i<4;i++){const x=5+i*8,y=[3,1,1,3][i];p.rect(x+1,y,6,14,A);p.rect(x,y+1,8,12,A);p.rect(x+1,y+1,5,2,B);p.rect(x+7,y+2,1,12-y+1,C)}
+ p.rect(3,13,24,1,C);p.rect(2,14,26,10,A);p.rect(1,15,28,8,A);p.rect(3,14,24,1,B);p.rect(3,24,24,1,C);p.rect(28,15,1,8,C);return p.outline(INK).c}
+const puno=[pu('#6a3f86','#8a5ca8','#43225c'),pu('#ffc53d','#fff2a8','#c8782a'),pu('#1fd0c0','#b8fff0','#0f7f86')];let powQ=[];
+puno.forEach((c,i)=>{if(i)c.className='b';$('pow').insertBefore(c,$('pow').lastChild)});for(const[k,c]of[['gas',pedal('#1fc9b8','#a8fff0','#0f7f86')],['turbo',pedal('#ffc53d','#fff2a8','#c8782a',1)],['jump',ala()]])$(k).prepend(c);
 let myPl=0,gapN=0;const placedAt=()=>{if(clock!==placedAt.c){placedAt.c=clock;myPl=placed}return myPl};
 let last=0;function frame(t){const d=Math.min(.05,(t-last)/1000||0);last=t;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();if(!$('over').hidden&&!$('podC').hidden)fiesta();if(!$('pilots').hidden)posar();seq();
  if(engG){const on=mode=='race'||mode=='count',v=Math.hypot(me.vx,me.vy);engG.gain.setTargetAtTime(on&&!(me.crash>0)?.07:0,AC.currentTime,.05);eng.frequency.setTargetAtTime(48+v*.38+(me.air&&inp.gas?50:0)+(me.turbo?40:0),AC.currentTime,.06)}
