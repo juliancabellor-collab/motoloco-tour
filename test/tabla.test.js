@@ -21,6 +21,10 @@ test('la API guarda, ordena y no revela la clave', async () => {
   const g = await h.GET(new Request('http://x/api/tabla?i=3')), t = await g.text(); assert.equal(JSON.parse(t).list.length, 1); assert.ok(!t.includes('"k"') && !t.includes(id(1)));
   assert.equal((await post(h, '{malo')).status, 400); assert.equal((await post(h, 'x'.repeat(25000))).status, 413); assert.equal((await h.GET(new Request('http://x/api/tabla?i=99'))).status, 400); assert.equal((await h.GET(new Request('http://x/api/tabla?i=0'))).status, 400); assert.equal((await h.GET(new Request('http://x/api/tabla'))).status, 400);
 });
+test('la pista 10 (Concepción) se guarda y se lee', async () => {
+  const h = handlers(memory()); assert.equal((await (await post(h, body(10))).json()).pos, 1);
+  assert.equal((await (await h.GET(new Request('http://x/api/tabla?i=10'))).json()).list.length, 1);
+});
 test('guardados simultáneos no se pisan', async () => {
   const h = handlers(memory()), rs = await Promise.all([1, 2, 3, 4].map(n => post(h, body(4, n)))); assert.deepEqual(rs.map(r => r.status), [200, 200, 200, 200]);
   assert.equal((await (await h.GET(new Request('http://x/api/tabla?i=4'))).json()).list.length, 4);

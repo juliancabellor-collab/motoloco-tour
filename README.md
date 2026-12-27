@@ -40,7 +40,7 @@ La barra de estilo llena enciende el botón Poder (tecla E). Cada piloto tiene e
 
 ## Obstáculos
 
-`OBS` define los nueve y `DELUGAR` cuál le toca a cada lugar; neumáticos y fardos salen en todos. `ponerObs(t)` los ubica sin azar en suelo parejo, lejos de barro, bencina y controles, y quita los que un piloto automático no pueda saltar. En las etapas quedan siempre igual; en el rally dependen de la semilla.
+`OBS` define los diez y `DELUGAR` cuál le toca a cada lugar; neumáticos y fardos salen en todos. `ponerObs(t)` los ubica sin azar en suelo parejo, lejos de barro, bencina y controles, y quita los que un piloto automático no pueda saltar. En las etapas quedan siempre igual; en el rally dependen de la semilla.
 
 Cambian los tiempos, así que `REGLAS` (en `index.html` y `lib/tabla.js`) separa los récords: la tabla nueva parte de cero en `tabla/r1/` y los datos anteriores no se borran.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MOTOLOCO TOUR</title>
-<meta name="claude:search" content="Juego arcade retro de motocross en estilo 16 bits. Nane, Pable, Xalo y Munchi corren en moto contra tres rivales por San Pedro de Atacama, Rapa Nui, Viña del Mar, Valparaíso, Chiloé y Torres del Paine; en el aire se inclina el teléfono para girar la moto, hacer mortales y aterrizar bien. Tiene modo Tour con podio, fantasma del récord y retos para enviar a amigos. Los puntos de cada carrera desbloquean motos y trajes en el garaje. Pixel art con música chiptune. También se juega con teclado o botones táctiles. Carreras de motos, dirt bike, motocross.">
+<meta name="claude:search" content="Juego arcade retro de motocross en estilo 16 bits. Nane, Pable, Xalo, Munchi y Nico corren en moto contra tres rivales por San Pedro de Atacama, Rapa Nui, Viña del Mar, Valparaíso, Concepción, Chiloé y Torres del Paine; en el aire se inclina el teléfono para girar la moto, hacer mortales y aterrizar bien. Tiene modo Tour con podio, fantasma del récord y retos para enviar a amigos. Los puntos de cada carrera desbloquean motos y trajes en el garaje. Pixel art con música chiptune. También se juega con teclado o botones táctiles. Carreras de motos, dirt bike, motocross.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#2a1238">
 <meta name="mobile-web-app-capable" content="yes">
@@ -202,7 +202,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
   </section>
   <section class="scr" id="rally" hidden>
    <h2>Rally Chile</h2>
-   <canvas id="ralC" width="300" height="84" role="img" aria-label="San Pedro de Atacama, Viña del Mar, Valparaíso, Santiago, Chiloé y Torres del Paine, del día a la noche"></canvas>
+   <canvas id="ralC" width="301" height="84" role="img" aria-label="San Pedro de Atacama, Viña del Mar, Valparaíso, Santiago, Concepción, Chiloé y Torres del Paine, del día a la noche"></canvas>
    <p>De San Pedro de Atacama a Torres del Paine, de día y de noche. La ruta y el clima cambian cada vez.</p>
    <p>La gasolina baja al acelerar, y mucho más rápido con el turbo. Se recarga en cada control. Si se acaba, tienes que alcanzar el siguiente rodando.</p>
    <p id="ralM"></p>
@@ -453,17 +453,21 @@ const themes=[,,,
  {name:'Viña del Mar',cl:1,sky:['#1f78c4','#48a8dc','#96dce4','#f4f2d4','#ffdca4'],sun:['#fffdf0','#fff0a8',.84,17],
   far:['#1f86b8','#54c4d8',26,'bahia'],mid:['#2a94b8','#6cd4dc',16,'vina'],near:['#d8a860','#f4d490',18,'playa'],
   top:'#fff0c0',top2:'#f0c880',soil:['#dcaa6a','#bc8456','#87584c','#573a44'],lift:19,prop:'vina',tempo:144,root:45,
-  lead:[12,-1,15,-1,17,19,-1,15,-1,12,-1,15,17,-1,-1,-1,10,-1,14,-1,17,15,-1,14,-1,10,12,-1,7,-1,-1,-1]}];
+  lead:[12,-1,15,-1,17,19,-1,15,-1,12,-1,15,17,-1,-1,-1,10,-1,14,-1,17,15,-1,14,-1,10,12,-1,7,-1,-1,-1]},
+ {name:'Concepción',cl:1,sky:['#3a5a9e','#6a8ac4','#a9bcd8','#f2d6c4','#f8b48c'],sun:['#fff6e0','#ffd8a0',.2,15],
+  far:['#54749a','#8fb0c4',30,'biobio'],mid:['#2f7a96','#6cbcc8',16,'conce'],near:['#2f5a44','#5c9458',22,'pinar'],
+  top:'#d4e08a',top2:'#94b058',soil:['#94605a','#704650','#503444','#352536'],lift:17,prop:'conce',tempo:156,root:40,
+  lead:[12,-1,12,10,-1,12,15,-1,12,-1,10,-1,7,-1,10,-1,12,-1,12,17,-1,15,12,-1,10,-1,7,10,12,-1,-1,-1]}];
 function dither(g,w,h,fn,y0=0){const im=g.createImageData(w,h),d=im.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const Y=y+y0,k=fn(x,Y,BAY[(Y&3)*4+(x&3)]);if(k){const i=(y*w+x)*4;d[i]=k[0];d[i+1]=k[1];d[i+2]=k[2];d[i+3]=255}}g.putImageData(im,0,y0)}
 const LW=512,LH=150;
 function layer([c1,c2,amp,kind],seed){
  const c=mk(LW,LH),g=c.getContext('2d'),A=hex(c1),B=hex(c2),hs=[];
  for(let x=0;x<LW;x++){const t=x/LW*TAU,s=seed;let v;
-  if(kind=='dune'||kind=='playa')v=.5+.3*Math.sin(t*2+s)+.2*Math.sin(t*5+s*2);
+  if(kind=='dune'||kind=='playa'||kind=='pinar'||kind=='biobio')v=.5+.3*Math.sin(t*2+s)+.2*Math.sin(t*5+s*2);
   else{const tri=(f,p)=>Math.abs(((x/LW*f+p)%1)*2-1);v=.6*tri(4,s*.31)+.28*tri(9,s*.17)+.12*tri(23,s*.7);}
   if(kind=='cone'){const q=Math.abs(x-260)/175;v=Math.max(v*.34+.04*Math.sin(t*9),q<1?(q<.05?.97:1.03*Math.pow(1-q,1.45)):0)}
   if(kind=='luna'){const k=(x/LW*6)%1;v=.18+.6*(k<.7?Math.pow(k/.7,1.6):(1-k)/.3)*(.6+.4*Math.sin(t*2+1))+.06*Math.sin(t*37)}
-  if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='bahia')v=.3;if(kind=='palafitos'||kind=='vina'||kind=='ciudad')v=.2;if(kind=='ahu'&&x>150&&x<350)v=.75+(v-.75)*clamp(Math.abs(x-250)/22-3.55,0,1);
+  if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='bahia')v=.3;if(kind=='palafitos'||kind=='vina'||kind=='ciudad'||kind=='conce')v=.2;if(kind=='biobio'){v*=.5;for(const[c,w,h]of[[338,56,.95],[430,64,1.12]]){const e=Math.abs(x-c)/w;if(e<1)v=Math.max(v,v+(h-v)*Math.cos(e*Math.PI/2)**1.3)}}if(kind=='ahu'&&x>150&&x<350)v=.75+(v-.75)*clamp(Math.abs(x-250)/22-3.55,0,1);
   if(kind=='cerros')v=.42+.34*Math.sin(t*2+s)+.18*Math.sin(t*3+s*2);
   if(kind=='torres'){v=v*.42+.16*Math.max(0,1-Math.abs(x-250)/170);for(const[c,w,h]of[[214,13,.86],[246,15,1],[281,13,.9]]){const e=Math.abs(x-c-1)/w;if(e<1.5)v=Math.max(v,e<.35?h-.05*e+.02*Math.sin(x*2):h*(1-.36*(e-.35))-(e>1?(e-1)*.75:0))}}
   hs.push(LH-60-v*amp)}
@@ -474,7 +478,7 @@ function layer([c1,c2,amp,kind],seed){
  if(kind=='luna')for(let x=0;x<LW;x++){for(let y=0;y<60;y+=9)if(rn(x>>3)*9>y%13)px(x,hs[x]+y+3+3*Math.sin(x*.05),1,1,'#c46a58');if(rn(x>>2)>.45)px(x,hs[x],1,3,'#fff0dc')}
  if(kind=='torres')for(let x=0;x<LW;x++){const tw=[214,246,281].some(c=>Math.abs(x-c)<17);const n=tw?0:9+5*Math.sin(x*.7)+4*Math.sin(x*.23);for(let y=0;y<n;y++)if((1-y/n)*1.5>BAY[((hs[x]+y|0)&3)*4+(x&3)])px(x,hs[x]+y,1,1,'#f4f8fc');
   if(tw){if(x%5==0)px(x,hs[x]+5,1,34+x%7,'#8a7c94');const b=54+4*Math.sin(x*.8);for(let y=0;y<9;y++)if(rn(x*9+y)>.35)px(x,b+y,1,1,'#f4f8fc')}}
- if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='palafitos'||kind=='bahia'||kind=='vina'){for(let i=0;i<150;i++)px(rn(i)*LW,hs[0]+3+rn(i+400)*66,3+rn(i+800)*9,1,kind=='lago'?'#b8f0ea':'#a8e0ea');
+ if(kind=='mar'||kind=='lago'||kind=='oceano'||kind=='palafitos'||kind=='bahia'||kind=='vina'||kind=='conce'){for(let i=0;i<150;i++)px(rn(i)*LW,hs[0]+3+rn(i+400)*66,3+rn(i+800)*9,1,kind=='lago'?'#b8f0ea':'#a8e0ea');
   if(kind=='mar')for(const[x,h,k]of[[70,26,'#d84a4a'],[330,34,'#2f4f8a']]){const y=hs[0]+8;px(x,y,h*2,5,k);px(x+3,y+5,h*2-6,2,'#3a2148');px(x+h*2-13,y-9,9,9,'#fff4dc');px(x+h*2-11,y-7,5,2,'#2f4f8a');for(let i=0;i<h-9;i+=6)px(x+4+i,y-5+(i%4),5,5-(i%4),['#ffc53d','#ff5d6c','#58c8cc'][(i/6)%3])}
   if(kind=='lago')for(const x of[120,390]){px(x,hs[0]+5,14,3,'#e8fbff');px(x+3,hs[0]+1,6,4,'#ffffff');px(x+1,hs[0]+8,12,1,'#8fd8ea')}}
  if(kind=='ahu'){const Y=Math.round(hs[250]);px(172,Y-5,156,8,'#3a3040');px(173,Y-4,154,6,'#8a7a78');for(let i=0;i<26;i++)px(173+i*6,Y-4+(i%2)*3,5,2,'#a89890');
@@ -508,6 +512,25 @@ function layer([c1,c2,amp,kind],seed){
   // Muelle Vergara con su grúa
   const P=276;for(let x=0;x<66;x+=8){px(P+x,Y-6,2,17,'#4c3a44');px(P+x+2,Y+1+x%5,5,1,'#4c3a44')}px(P-4,Y-10,72,4,'#b08a68');px(P-4,Y-10,72,1,'#e8c89c');for(let x=0;x<70;x+=5)px(P-3+x,Y-14,1,4,'#fff4dc');px(P-4,Y-14,72,1,'#fff4dc');
   px(P+34,Y-30,8,20,'#d8483c');px(P+36,Y-28,4,5,'#d8f4ff');px(P+32,Y-32,12,3,'#8f2f34');for(let a=0;a<26;a++){px(P+40+a,Y-32-a*.9,2,2,'#d8483c');if(a%5==0)px(P+40+a,Y-30-a*.9,1,3,'#8f2f34')}px(P+65,Y-54,1,34,'#3a2a34');px(P+63,Y-20,5,3,'#ffc53d');px(P+35,Y-42,2,10,'#8f2f34');for(let a=0;a<29;a++)px(P+36+a,Y-42-a*.42,1,1,'#5a4a54')}
+ if(kind=='conce'){const Y=Math.round(hs[0]),V='#ffe89a',N='#3a3560';
+  for(let x=0;x<LW;x++){const h=15+9*Math.sin(x/LW*TAU*2+2.2)+4*Math.sin(x/LW*TAU*5);px(x,Y-h,1,h,(x*7+(x>>2))%5?'#4f8a5a':'#68a468')} // cerro Caracol
+  const E=(x,w,h,k,b)=>{px(x,Y-h,w,h,k);px(x+w-3,Y-h,3,h,'#2a123826');px(x,Y-h,w,1,'#ffffff');for(let y=4;y<h-4;y+=5)for(let a=2;a<w-3;a+=4)px(x+a,Y-h+y,2,3,rn(x*3+a*7+y)>.6?V:N);px(x+2,Y-h-2,w-7,2,b)};
+  [[2,16,30,'#d8c8b4','#8f5a4a'],[20,13,44,'#c8d4dc','#5f8aa8'],[34,18,26,'#e4b48c','#8f4a3c'],[54,14,38,'#e8e0d4','#7a94a8'],[70,17,22,'#b8c4c8','#6f8098'],[196,15,34,'#e8dcc8','#a8544c'],[212,18,48,'#cfdce4','#5f8aa8'],[232,14,28,'#e0a888','#8f4a3c'],[247,16,40,'#f0e8dc','#7a94a8'],[494,14,34,'#d8d0c4','#8f5a4a']].forEach(q=>E(...q));
+  // Universidad: Campanil, Arco y Foro
+  const X=128,B='#f6f2e8',D='#b8b4b8';px(X-34,Y-9,100,5,'#6fb060');px(X-34,Y-9,100,1,'#a4dc84');px(X-36,Y-5,104,3,'#e0d8cc');
+  px(X-7,Y-14,18,6,'#d8d4d0');px(X-5,Y-66,14,54,B);px(X+6,Y-66,3,54,D);for(const a of[-3,0,3])px(X+a,Y-60,2,44,a==3?'#8a8898':'#a4a2b0');for(let y=-56;y<-16;y+=8)px(X-4,Y+y,11,1,'#e4e0d8');
+  px(X-6,Y-69,16,3,D);px(X-4,Y-79,12,10,B);px(X+5,Y-79,3,10,D);px(X-1,Y-77,6,6,INK);px(X,Y-76,4,4,'#ffffff');px(X+2,Y-76,1,2,INK);px(X+2,Y-74,2,1,INK);for(let a=0;a<8;a++)px(X-3+a*.7,Y-80-a,10-a*1.3,1,a%2?'#c8c4cc':B);px(X+2,Y-94,1,7,'#5a4a54');
+  const A=X+26;px(A,Y-34,34,26,B);px(A+31,Y-34,3,26,D);px(A,Y-35,34,2,'#ffffff');px(A+2,Y-30,30,4,'#c8b8a4');for(let a=0;a<28;a+=3)px(A+3+a,Y-30+(a%2),2,3,'#94806c');px(A+10,Y-22,13,14,'#4a5a78');for(let a=0;a<4;a++)px(A+10+a,Y-22-3+a,13-a*2,1,a?'#4a5a78':B);px(A+10,Y-9,13,1,'#6fb060');
+  for(const x of[X-30,X-20,X+66]){px(x+3,Y-15,2,7,'#5a4038');for(let a=0;a<4;a++)px(x-(a>1?1:0)+(a==0?1:0),Y-24+a*3,a==0?6:a==3?8:9,3,a%2?'#3f7a48':'#4f9654')}
+  // Huachipato: altos hornos y humo
+  const h=432;px(h-10,Y-15,66,12,'#6a5a68');px(h-10,Y-15,66,1,'#a08c98');for(let a=0;a<62;a+=5)px(h-8+a,Y-11,3,3,a%10?V:'#ff9a4c');for(let a=0;a<30;a++){px(h-8+a*.9,Y-15-a*.72,2,2,'#8f4a3c')}
+  for(const[x,w,H]of[[8,9,40],[24,9,34]]){px(h+x,Y-H,w,H-6,'#a8483c');px(h+x+w-3,Y-H,3,H-6,'#6f2f34');px(h+x-1,Y-H+9,w+2,2,'#4a3a48');px(h+x-1,Y-H+20,w+2,2,'#4a3a48');px(h+x+1,Y-H-4,w-3,4,'#4a3a48');px(h+x+2,Y-12,w-4,4,'#ffc53d')}
+  for(const[x,H]of[[40,52],[49,44]]){for(let a=0;a<H;a++)px(h+x,Y-a,4,1,(a/6|0)%2&&a>H-19?'#d84a4a':'#e8e0d8');px(h+x+3,Y-H,1,H,'#a898a0');for(let q=0;q<8;q++){const R=2+q*.75;for(let j=-R;j<=R;j++){const w=Math.sqrt(R*R-j*j);px(h+x+2+q*3.4-w,Y-H-3-q*2.6+j,w*2,1,q%2?'#d8d0dc':'#ece4e8')}}}
+  // puente sobre el Biobío, de orilla a orilla, con el Biotrén
+  const U=Y+3;for(let x=268;x<424;x+=13){px(x,U-6,4,17,'#8a8494');px(x+3,U-6,1,17,'#5a5468');px(x-2,U-6,8,2,'#a8a2b0');px(x-1,U+11,7,1,'#d8f4f8')}px(262,U-10,168,4,'#d8d0cc');px(262,U-10,168,1,'#ffffff');px(262,U-7,168,1,'#8a8494');for(let x=264;x<430;x+=5)px(x,U-13,1,3,'#b8b0b8');
+  for(let i=0;i<3;i++){const x=306+i*25;px(x,U-19,24,9,'#f4f0ec');px(x,U-13,24,2,'#d83c4c');px(x,U-20,24,1,'#a8a2b0');for(let a=2;a<22;a+=5)px(x+a,U-18,3,3,'#34506e')}px(381,U-17,3,7,'#d83c4c');px(379,U-18,3,3,'#a8e0f4');
+  px(0,Y-4,262,3,'#c8bcb0');for(let x=0;x<262;x+=6)px(x,Y-1,5,1,'#8a7c80');px(430,Y-4,82,4,'#8a7c80')}
+ if(kind=='pinar')for(let i=0;i<30;i++){const x=6+i*17+(rn(i)*7|0),y=Math.round(hs[Math.min(LW-1,x)])+3,H=13+(rn(i+50)*11|0);if(x>LW-9||rn(i+90)<.2)continue;px(x,y-3,2,6,'#4a3434');for(let a=0;a<H;a++){const w=1+(a%5)*1.1+a*.36;px(x+1-w/2,y-2-H+a,w,1,'#24503c');px(x+1-w/2,y-2-H+a,Math.max(1,w*.4),1,'#4c8a54')}}
  if(kind=='playa')for(let i=0;i<17;i++){const x=12+i*30+rn(i)*9|0,y=Math.round(hs[x])+5+(i%3)*3,k=['#ff5d6c','#ffc53d','#2fb8c8','#ff8a4c','#7a6cd0'][i%5];
   if(i%4==3){px(x-6,y+2,13,3,k);px(x-6,y+3,13,1,'#ffffff');continue}px(x,y-13,1,15,'#fff4dc');for(let a=0;a<5;a++){const w=5+a*4;for(let b=0;b<w;b++)px(x-(w>>1)+b,y-17+a,1,1,Math.floor(b/w*5)%2?'#ffffff':k)}px(x+5,y,8,2,'#8a5c4c');px(x+5,y-1,8,1,'#ffffff')}
  if(kind=='andes')for(let x=0;x<LW;x++){const e=(LH-60-hs[x])/amp,d=e<.3?0:(e-.3)*62+5*Math.sin(x*.8)+4*Math.sin(x*.31);for(let y=0;y<d;y++)if((1-y/d)*1.6>BAY[((hs[x]+y|0)&3)*4+(x&3)])px(x,hs[x]+y,1,1,hs[(x+3)%LW]>hs[x]?'#c8d0e8':'#ffffff')}
@@ -534,6 +557,8 @@ function prop(kind,v){
  else if(kind=='chilote'){if(!v){for(const x of[-7,-3,4,8])p.rect(x,-6,2,7,'#3a3040');for(const[x,y,q]of[[-6,-11,5],[0,-13,6],[6,-11,5],[0,-8,5]])p.disc(x,y,q,'#d8d4d0');for(const[x,y]of[[-6,-13],[0,-16],[5,-13]])p.disc(x,y,3,'#fffaf0');p.disc(12,-15,3,'#3a3040');p.rect(9,-18,2,2,'#5a4a5a');p.dot(13,-16,'#ffffff')}
   else{for(const[x,y,q]of[[-11,-17,7],[9,-22,8],[-1,-32,8],[14,-9,5]]){p.line(0,0,x,y,'#a8544c',2);p.disc(x,y,q,'#2f7044');p.disc(x-1,y-1,q-2,'#4f9a50');for(const a of[-1,0,1])p.line(x,y+q-2,x+a*(q-3),y-q+3,'#a0d070')}}}
  else if(kind=='vina'){for(let i=0;i<30;i++)p.rect(-2+Math.round(Math.sin(i*.07)*2),-i,4,1,i%3?'#a8785a':'#7c5444');for(const[x,y]of[[-16,-24],[-17,-33],[-9,-41],[1,-43],[11,-41],[17,-33],[16,-24]]){p.line(1,-31,(x+1)/2,Math.min(-32,y-2),'#4fa050',3);p.line((x+1)/2,Math.min(-32,y-2),x,y+3,'#2f7a48',3);p.line(1,-33,(x+1)/2,Math.min(-34,y-4),'#a0d870')}for(const x of[-1,2,4])p.disc(x,-28,1.4,'#e8963c')}
+ else if(kind=='conce'){if(!v){p.rect(-1,-40,3,41,'#3f4a5e');p.rect(-3,-3,7,4,'#2f364a');p.line(0,-40,9,-42,'#3f4a5e',2);p.rect(6,-42,7,2,'#2f364a');p.rect(7,-40,5,3,'#ffe89a');p.rect(-13,-36,11,19,'#d83c4c');p.rect(-13,-36,11,2,'#ff7a80');p.rect(-13,-19,11,2,'#8f2438');p.line(-5,-33,-9,-26,'#fff4dc');p.disc(-9,-24,2.6,'#ffc53d');p.disc(-7.5,-26.5,1.7,'#ffc53d');p.dot(-9,-24,INK)}
+  else{p.rect(-2,-10,4,11,'#5a3c34');p.rect(-2,-10,1,11,'#8a6050');for(const[y,w]of[[-9,15],[-18,12],[-27,9],[-35,6]])for(let a=0;a<10;a++){const q=w*(a+1)/10;p.rect(Math.round(-q),y-10+a,Math.round(q*2),1,'#2a5a40');p.rect(Math.round(-q),y-10+a,Math.max(1,Math.round(q*.7)),1,'#4c8a54');if(a==9)p.rect(Math.round(-q)+1,y-1,Math.round(q),1,'#84bc68')}}}
  else if(kind=='santiago'){if(!v){p.rect(-1,-40,3,41,'#5a6478');p.rect(-3,-3,7,4,'#3f4a5e');for(const d of[-1,1]){p.line(0,-39,d*11,-41,'#5a6478',2);p.rect(d*11-3,-41,7,2,'#3f4a5e');p.rect(d*11-2,-39,5,3,'#ffe89a')}p.rect(-5,-22,5,11,'#2f364a');p.rect(-4,-21,3,3,'#d84a4a');p.rect(-4,-17,3,3,'#ffc53d');p.rect(-4,-13,3,2,'#4fc07a')}
   else{p.rect(-2,-20,4,21,'#8a6a54');p.rect(-2,-20,2,21,'#b08c6c');for(const[x,y,q]of[[-8,-22,6],[7,-23,7],[-4,-32,7],[5,-35,5]]){p.disc(x,y,q,'#4c7c40');p.disc(x-1,y-1.5,q-2,'#7cac50')}}}
  else if(kind=='patagonia'){if(!v)camel(p,'#b8683c','#f4e4cc','#5a4a50');else{p.line(4,0,2,-14,'#8c7c78',4);p.line(2,-14,-4,-25,'#8c7c78',3);p.line(5,-2,4,-12,'#5a4c54',1);p.line(2,-14,8,-22,'#8c7c78',2);for(const[x,y,q]of[[-12,-28,5],[-4,-32,6],[4,-29,6],[9,-24,4]]){p.disc(x,y,q,'#a83a30');p.disc(x-1,y-1.5,q-2,'#e0643c');p.line(x-q+2,y-2,x,y-q+1,'#ffb050')}}}
@@ -565,8 +590,10 @@ const plans=[,,,
  'f380 h180,38 f90 m90 f110 r120,54 x54 f130 w8,40,7 f100 m70 f90 r140,68 d170,68 f110 h170,42 h170,42 f110 r120,50 x25 f80 x25 f120 m100 f100 r130,60 x60 f130 w8,40,7 f110 r150,80 d240,80 f130 m80 f90 r120,54 d120,54 r120,54 d150,54 f150 m70 f100 r130,62 f100 d170,30 f110 x32 f170 w5,66,14 f120 r160,88 d250,88 f540',
  , // el 8 es Santiago, que solo existe en el rally
  // Viña: dunas de Concón, terrazas de Reñaca, arena mojada y tablones del muelle
- 'f390 h240,48 h240,48 f100 r150,80 d250,80 f140 m80 f110 r120,52 f100 r114,48 f100 r110,46 x38 f90 x36 f90 x36 f90 x36 f180 w9,40,7 f100 r130,58 x58 f190 m70 f90 h200,44 h260,60 f120 r170,92 d290,92 f160 r120,52 d120,52 r130,58 d170,58 f150 w6,68,15 f130 r140,64 f100 x34 f120 x30 f170 r120,54 x54 f150 m60 f110 r170,96 d300,96 f540'];
-const ETAPAS=[3,6,9,4,7,5]; // de norte a sur, con Rapa Nui de segunda
+ 'f390 h240,48 h240,48 f100 r150,80 d250,80 f140 m80 f110 r120,52 f100 r114,48 f100 r110,46 x38 f90 x36 f90 x36 f90 x36 f180 w9,40,7 f100 r130,58 x58 f190 m70 f90 h200,44 h260,60 f120 r170,92 d290,92 f160 r120,52 d120,52 r130,58 d170,58 f150 w6,68,15 f130 r140,64 f100 x34 f120 x30 f170 r120,54 x54 f150 m60 f110 r170,96 d300,96 f540',
+ // Concepción: puentes del Biobío, subida al cerro Caracol y bajada a la mina
+ 'f390 w10,40,7 f120 r130,58 d160,58 f140 m70 f110 r120,50 f100 r120,52 f100 r130,58 f120 d220,70 f90 d180,60 f180 r120,54 x54 f150 w9,40,7 f110 x30 f120 x30 f120 x40 f190 r160,90 d250,90 f150 m80 f110 h200,46 h220,52 f120 r140,64 f110 r130,58 x58 f190 r120,52 d120,52 r130,58 d170,58 f150 x34 f130 r170,94 d280,94 f160 m60 f110 r130,58 x58 f150 r180,104 d320,104 f540'];
+const ETAPAS=[3,6,9,4,10,7,5]; // de norte a sur, con Rapa Nui de segunda
 const STEP=2;
 function build(pi){return{...trazar(plans[pi]),T:themes[pi],id:pi}}
 function trazar(plan){
@@ -660,12 +687,12 @@ function stepBike(b,inp,dt,t){
  if(b.x<20)b.x=20;
 }
 /* ---------- rally ----------
- Cada semilla da una ruta distinta por seis lugares. Todo depende de la posición: terreno, hora y clima. */
+ Cada semilla da una ruta distinta por siete lugares. Todo depende de la posición: terreno, hora y clima. */
 const CL=40; // px por muestra de clima
-const LUGAR=[{t:3,n:'San Pedro de Atacama'},{t:9,n:'Viña del Mar'},{t:4,n:'Valparaíso'},{t:8,n:'Santiago'},{t:7,n:'Chiloé'},{t:5,n:'Torres del Paine'}];
+const LUGAR=[{t:3,n:'San Pedro de Atacama'},{t:9,n:'Viña del Mar'},{t:4,n:'Valparaíso'},{t:8,n:'Santiago'},{t:10,n:'Concepción'},{t:7,n:'Chiloé'},{t:5,n:'Torres del Paine'}];
 const DIA={3:['#2f6cc0','#5a98d8','#9cc4e4','#e8dccc','#ffd8a0'],7:['#4a7cb0','#7aa8c8','#a8ccd4','#d0dcd4','#ece4cc']};
 const NOCHE=['#070a24','#0d133c','#182058','#28306e','#3e4484'],OCASO=['#2e2a6e','#7a3f8c','#d8587a','#ff9460','#ffd084'],ALBA=['#34488c','#806ab0','#e08ca4','#ffbc90','#ffe6b4'];
-const CLIMAS={3:['sol','sol','viento','viento','niebla'],9:['sol','sol','viento','niebla'],4:['sol','niebla','lluvia','viento'],8:['sol','lluvia','niebla','tormenta'],7:['lluvia','tormenta','lluvia','niebla'],5:['nieve','nieve','viento','lluvia','sol']};
+const CLIMAS={3:['sol','sol','viento','viento','niebla'],9:['sol','sol','viento','niebla'],4:['sol','niebla','lluvia','viento'],8:['sol','lluvia','niebla','tormenta'],10:['lluvia','lluvia','viento','niebla','sol'],7:['lluvia','tormenta','lluvia','niebla'],5:['nieve','nieve','viento','lluvia','sol']};
 const azar=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const suave=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 function ruta(sem){
@@ -676,9 +703,9 @@ function ruta(sem){
   meseta:()=>{const h=n(55,75),k=n(36,50);return`r${h*2+20},${h} f${n(80,110)} r${k*2+26},${k} d${(h+k)*2+n(50,90)},${h+k}`},
   duna:()=>{const h=n(84,106);return`r${h*2-n(6,16)},${h} d${h*3},${h}`},dunas:()=>`h${n(230,280)},${n(46,62)} h${n(230,280)},${n(46,62)}`,
   escalera:()=>{const h=n(50,64),k=n(3,4),c=n(22,30);return`r${h*2+16},${h} f${n(80,100)} r${h*2+10},${h-6} f110 `+Array(k).fill(`x${c} f78`).join(' ')},
-  techos:()=>`r124,50 f100 r120,50 x36 f84 x34`,playa:()=>`h${n(210,250)},${n(40,54)} f${n(70,100)} m${n(60,85)} f90 r116,${n(46,52)} d130,50`,muelle:()=>`w9,40,7 f100 r120,52 x52`,puente:()=>`w8,40,7 f90 m${n(60,90)}`,rampas:()=>`r110,44 x44 f${n(130,170)} r114,46 x46`,cumbre:()=>{const h=n(56,66);return`r${h*2+4},${h} d${h*2+4},${h} r${h*2+12},${h+8} d${h*2+50},${h+8}`}};
- const comun=['corte','lomo','lomas','olas','meseta'],propio={3:['duna','duna','dunas'],9:['duna','playa','playa','muelle'],4:['escalera','escalera','techos'],8:['rampas','techos','corte'],7:['puente','barro','barro','lomas'],5:['cumbre','duna','meseta']};
- let plan='f420';LUGAR.forEach((L,i)=>{let largo=0,prev='',mitad=false;const meta=n(5000,5900);plan+=i?' s0 c f120':' s0';
+  techos:()=>`r124,50 f100 r120,50 x36 f84 x34`,playa:()=>`h${n(210,250)},${n(40,54)} f${n(70,100)} m${n(60,85)} f90 r116,${n(46,52)} d130,50`,muelle:()=>`w9,40,7 f100 r120,52 x52`,viaducto:()=>`w10,40,7 f${n(90,120)} r120,54 d150,54`,puente:()=>`w8,40,7 f90 m${n(60,90)}`,rampas:()=>`r110,44 x44 f${n(130,170)} r114,46 x46`,cumbre:()=>{const h=n(56,66);return`r${h*2+4},${h} d${h*2+4},${h} r${h*2+12},${h+8} d${h*2+50},${h+8}`}};
+ const comun=['corte','lomo','lomas','olas','meseta'],propio={3:['duna','duna','dunas'],9:['duna','playa','playa','muelle'],4:['escalera','escalera','techos'],8:['rampas','techos','corte'],10:['viaducto','viaducto','rampas','barro','dunas'],7:['puente','barro','barro','lomas'],5:['cumbre','duna','meseta']};
+ let plan='f420';LUGAR.forEach((L,i)=>{let largo=0,prev='',mitad=false;const meta=n(4350,5150);plan+=i?' s0 c f120':' s0';
   while(largo<meta){let q;do q=R()<.55?una(propio[L.t]):una(comun);while(q==prev);prev=q;const z=P[q]()+` f${n(100,180)}`;plan+=' '+z;largo+=z.split(' ').reduce((a,k)=>a+(k[0]=='x'?6:k[0]=='w'?k.slice(1).split(',').slice(0,2).reduce((x,y)=>x*y,1):parseInt(k.slice(1))),0);
    if(!mitad&&largo>meta*.5){mitad=true;plan+=' c f110'}}});
  const t=trazar(plan+' f560'),N=Math.ceil(t.len/CL)+1,C={grip:new Float32Array(N),wind:new Float32Array(N),lluvia:new Float32Array(N),nieve:new Float32Array(N),niebla:new Float32Array(N),tormenta:new Float32Array(N)};
@@ -707,8 +734,8 @@ function ai(b,t,k){
  Cada lugar tiene el suyo y dos aparecen en todas partes. d: qué pasa al chocarlo (cae, rompe, rebota) ·
  c: colores de los pedazos · a: qué hay delante, para el aviso de la caída */
 const OBS={roca:{d:'cae',c:['#e08a66','#a85a48'],a:'las rocas'},pukao:{d:'cae',c:['#c8563e','#7c2a2c'],a:'el pukao'},tronco:{d:'cae',c:['#a87450','#ffffff'],a:'el tronco'},
- castillo:{d:'rompe',c:['#f4d090','#cf9f5c']},cajas:{d:'rompe',c:['#b8743c','#6fc0e8']},cerco:{d:'rompe',c:['#c08c58','#6fb858']},obra:{d:'rompe',c:['#ff7a2c','#fff4dc']},fardo:{d:'rompe',c:['#e8b84a','#ffdf86']},neum:{d:'rebota',c:['#5a5470','#8a84a4']}};
-const DELUGAR={3:'roca',6:'pukao',9:'castillo',4:'cajas',7:'cerco',5:'tronco',8:'obra'};
+ castillo:{d:'rompe',c:['#f4d090','#cf9f5c']},cajas:{d:'rompe',c:['#b8743c','#6fc0e8']},cerco:{d:'rompe',c:['#c08c58','#6fb858']},obra:{d:'rompe',c:['#ff7a2c','#fff4dc']},parlante:{d:'rompe',c:['#4a4458','#ff8a3c']},fardo:{d:'rompe',c:['#e8b84a','#ffdf86']},neum:{d:'rebota',c:['#5a5470','#8a84a4']}};
+const DELUGAR={3:'roca',6:'pukao',9:'castillo',4:'cajas',7:'cerco',5:'tronco',8:'obra',10:'parlante'};
 const obsPx=(()=>{const N=()=>Px(80,50,40,44),o={};let p;
 const fin=(k,p)=>o[k]=p.outline(INK).c;
 // neumáticos
@@ -729,6 +756,8 @@ p=N();p.rect(-17,-10,32,10,'#7a4c34');p.rect(-17,-10,32,2,'#a87450');for(let i=0
 p=N();for(const x of[-15,-5,5,14]){p.rect(x-2,-15,4,15,'#9a7048');p.rect(x-2,-15,1,15,'#cfa272');p.rect(x-1,-17,2,2,'#9a7048')}p.rect(-18,-12,36,3,'#c08c58');p.rect(-18,-6,36,3,'#a87446');for(const[x,y]of[[-12,-13],[-9,-7],[1,-12],[9,-6],[11,-13],[-17,-5]]){p.disc(x,y,1.8,'#4f9a4a');p.dot(x,y-1,'#a4dc74')}for(const[x,y]of[[-13,-2],[-3,-1],[7,-2],[16,-1]])p.line(x,0,x+1,y-3,'#6fb858');fin('cerco',p);
 // barrera de obra y conos
 p=N();for(const x of[-9,7]){p.rect(x,-14,2,14,'#8a8fb0');p.rect(x-2,-1,6,1,'#5e6288')}p.rect(-14,-15,28,6,'#fff4dc');for(let i=0;i<4;i++)p.poly([[-13+i*8,-9],[-9+i*8,-15],[-5+i*8,-15],[-9+i*8,-9]],'#ff7a2c');p.disc(-12,-18,2,'#ffc53d');p.disc(12,-18,2,'#ffc53d');for(const x of[-20,21]){p.poly([[x-4,0],[x-1,-11],[x+1,-11],[x+4,0]],'#ff7a2c');p.rect(x-2,-6,5,2,'#fff4dc');p.rect(x-5,-1,11,1,'#c8501c')}fin('obra',p);
+// parlante de recital
+p=N();p.rect(-15,-15,30,15,'#2c2838');p.rect(-15,-15,30,1,'#6a647c');p.rect(-13,-13,26,3,'#e87a34');for(let i=0;i<5;i++)p.rect(-11+i*5,-12,2,1,'#fff4dc');for(const x of[-7,7]){p.disc(x,-5,4.6,'#5a5470');p.disc(x,-5,3.2,'#17131f');p.disc(x,-5,1.4,'#a8a2bc');p.dot(x-2,-7,'#8a84a4')}for(const x of[-15,13])for(const y of[-15,-2])p.rect(x,y,2,2,'#c8c4d4');p.rect(-3,-18,7,2,'#17131f');p.line(14,-2,19,0,'#17131f');fin('parlante',p);
 return o})();
 const OA=18,OH=10; // medio ancho y alto que chocan: algo menos que el dibujo
 /* Lugares para los obstáculos: suelo parejo, lejos de barro, bencina y controles. Seis pilotos automáticos (de lento a rápido, con y sin turbo)
@@ -1372,8 +1401,8 @@ addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.prev
 // Pide la inclinación si hace falta y recién entonces corre. No puede haber un await antes del permiso.
 const conSensor=f=>async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on)return}f()};
 $('pauseB').onclick=()=>setPause(true);$('resume').onclick=()=>setPause(false);$('retryP').onclick=$('retry').onclick=()=>start(tr.id);$('quitP').onclick=$('quit').onclick=title;$('next').onclick=()=>{if(tr.rally)return startRally();if(tour)return tour.s>=ETAPAS.length?startTour():start(ETAPAS[tour.s]);rival=null;start(ETAPAS[(ETAPAS.indexOf(tr.id)+1)%ETAPAS.length])};
-function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabled=false;LUGAR.forEach((L,i)=>{const T=themes[L.t],n=[0,0,0,.35,1,0][i],sky=(DIA[L.t]||T.sky).map((k,j)=>i==3?mez(k,OCASO[j],.9):i==5?ALBA[j]:mez(k,NOCHE[j],n)),q=mk(50,84),z=q.getContext('2d');z.drawImage(skyFor({sky,sun:i==4?['#f4f0ff','#cfc8ec',.7,7]:['#fffbe0','#ffe0a0',.7,8],stars:n==1},50,84),0,0);
-  T.layers.forEach((l,k)=>{const im=n==1?(T.R?.noc[k]||nocturno(l,.7)):l;z.drawImage(im,[[-235,-200,-60],[-20,-208,-8],[-60,-220,-120],[-40,-165,-60],[-60,-267,-80],[-223,-90,-60]][i][k],[-38,-46,-44][k]+(k==1&&L.t==4?14:0))});z.fillStyle=T.top;z.fillRect(0,72,50,3);z.drawImage(T.soilC,0,0,50,10,0,75,50,10);if(n==1){z.fillStyle='#0b103680';z.fillRect(0,72,50,12)}g.drawImage(q,i*50,0);if(i){g.fillStyle=INK;g.fillRect(i*50-1,0,2,84)}});paint(g,riders[0],25,59);
+function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabled=false;LUGAR.forEach((L,i)=>{const T=themes[L.t],n=[0,0,0,.35,1,1,0][i],sky=(DIA[L.t]||T.sky).map((k,j)=>i==3?mez(k,OCASO[j],.9):i==6?ALBA[j]:mez(k,NOCHE[j],n)),q=mk(43,84),z=q.getContext('2d');z.drawImage(skyFor({sky,sun:n==1?['#f4f0ff','#cfc8ec',.7,7]:['#fffbe0','#ffe0a0',.7,8],stars:n==1},43,84),0,0);
+  T.layers.forEach((l,k)=>{const im=n==1?(T.R?.noc[k]||nocturno(l,.7)):l;z.drawImage(im,[[-235,-200,-60],[-20,-208,-8],[-60,-220,-120],[-44,-165,-60],[-60,-114,-80],[-64,-267,-80],[-223,-90,-60]][i][k],[-38,-46,-44][k]+(k==1?{4:14,10:30}[L.t]||0:0))});z.fillStyle=T.top;z.fillRect(0,72,50,3);z.drawImage(T.soilC,0,0,50,10,0,75,50,10);if(n==1){z.fillStyle='#0b103680';z.fillRect(0,72,50,12)}g.drawImage(q,i*43,0);if(i){g.fillStyle=INK;g.fillRect(i*43-1,0,2,84)}});paint(g,riders[0],25,59);
  const o=save.ral;$('ralM').textContent=o?'Tu mejor rally: '+num(o.p)+' puntos'+(o.n?', '+o.n+(o.n>1?' terminados':' terminado')+(o.g?' y '+o.g+(o.g>1?' ganados':' ganado'):''):', '+o.d+' % de la ruta')+'.':'Todavía no tienes récord.'}
 $('ralB').onclick=()=>{audio();show('rally');verRally()};$('ralX').onclick=()=>show('title');$('ralG').onclick=conSensor(()=>startRally());
 $('tourB').onclick=conSensor(startTour);$('tabG').onclick=conSensor(()=>{rival=null;tour=null;start(tabI)});
