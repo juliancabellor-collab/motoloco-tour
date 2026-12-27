@@ -507,7 +507,9 @@ const G=345,HANDS=.62,FEET=.45,SUPER=3.5,BACK=1.15,JUMP=140; // segundos sin man
 const newBike=(i,t)=>({i,x:150-i*36,y:t.gy(150-i*36),vx:0,vy:0,ang:0,av:0,air:false,airT:0,rot:0,boost:.35,crash:0,safe:0,flips:0,crashes:0,wh:0,done:0,squash:0,lean:0,hands:0,nh:0,feet:0,nf:0,ext:0,st:0,wl:0,wt:0,gt:0,tricks:0,style:0,sup:0,jb:0,jd:0});
 function fall(b,why){b.sup=b.hands=b.feet=b.ext=b.wl=b.wt=b.gt=b.jb=0;b.air=false;b.crash=1.25;b.crashes++;b.vx*=.6;ev(b,'crash',why)}
 function endWheelie(b){if(b.wt>=.8){b.tricks++;ev(b,'wheelie',b.wt)}b.wt=0}
-function ev(b,type,n){if(b===me&&mode!='title')onEvent(type,n)}
+function ev(b,type,n){if(b===me){if(mode!='title')onEvent(type,n)}
+ // los rivales también llenan su barra de estilo y arrancan su propio super turbo
+ else if(type=='trick'&&b.sup<=0&&!b.done&&(b.style+=.24)>=1){b.style=0;b.sup=SUPER*.6}}
 function stepBike(b,inp,dt,t){
  if(b.crash>0){b.crash-=dt;b.vx*=.985;b.x+=b.vx*dt;b.y+=(t.gy(b.x)-b.y)*.2;b.ang+=b.vx*dt*.05;
   if(b.crash<=0){b.vx=40;b.vy=0;b.ang=0;b.av=0;b.air=false;b.safe=1.2}return}
@@ -557,6 +559,22 @@ function stepBike(b,inp,dt,t){
 function ai(b,t,k){
  let tilt=0;if(b.air){const f=b.x+b.vx*.22,s=Math.atan(clamp((t.gy(f+6)-t.gy(f-6))/12,-1,1));tilt=clamp(norm(s-b.ang)*1.3,-1,1)}
  const gap=me?me.x-b.x:0;return{gas:1,tilt,k:k*(1+clamp(gap/6000,-.06,.07)),turbo:b.boost>.15&&!b.air&&(b.x+b.i*300)%2100<260}}
+
+/* Rivales con trucos: cada uno tiene su favorito. Al despegar calculan cuánto dura el salto y eligen algo que alcance; a veces se pasan de confiados y se caen. */
+const GUSTO=[['mortal','manos','pies','fly'],['mortal','mortal','manos','pies'],['fly','fly','pies','mortal'],['manos','manos','fly','pies']],DURA={mortal:1.22,manos:.92,fly:.95,pies:.72},GANAS=[.6,.5,.45,.45];
+const vuelo=(b,t)=>{let x=b.x,y=b.y,v=b.vy,T=0;while(T<2.5){T+=1/30;x+=b.vx/30;v+=G/30;y+=v/30;if(y>=t.gy(x))break}return T};
+function aiTruco(b,t,k){
+ const I=ai(b,t,k);if(b.crash>0||b.done){b.plan=null;return I}
+ if(!b.air){b.plan=null;b.ido=false;
+  const s=(t.gy(b.x+8)-t.gy(b.x))/8,s2=(t.gy(b.x+22)-t.gy(b.x+14))/8;
+  // una decisión por rampa, justo en la punta
+  if(s<-.12&&s2>s+.05){if(!b.vio){b.vio=true;if(b.vx>140&&Math.random()<GANAS[b.i])b.jb=.05}}else if(s>-.05)b.vio=false;
+  return I}
+ if(!b.ido&&b.airT>.13){b.ido=true;b.loco=Math.random()<.13;const T=vuelo(b,t)+b.airT,ok=GUSTO[b.i].filter(q=>T>DURA[q]+(b.loco?-.5:.06));
+  if(ok.length&&Math.random()<(b.jd?.95:.35)){b.plan=ok[Math.random()*ok.length|0];b.fin=T;b.gira=Math.random()<.7?-1:1;if(b.plan=='manos')b.hands=HANDS;if(b.plan=='pies')b.feet=FEET}}
+ if(b.plan=='fly')I.fly=b.airT<b.fin-.28;
+ if(b.plan=='mortal'&&Math.abs(b.rot)<TAU-.75)I.tilt=b.gira;
+ return I}
 
 /* ---------- fantasmas y retos ----------
  Una muestra cada 16 pasos (7,5 por segundo): avance 1 letra, altura 2, ángulo 1. */
@@ -748,7 +766,7 @@ function update(dt){
  if(mode=='count'){const o=Math.ceil(count);count-=dt;const n=Math.ceil(count);if(n!=o||count>3.38){if(n>0&&n<4){say(n,9);beep('tick')}}if(count<=0){mode='race';motion.zero();say('¡Ya!',.8);beep('go')}}
  else if(mode!='pause'){
   if(mode=='race'){if(rstep++%16==0)recd.push([me.x,me.y,me.ang]);clock+=dt}
-  all.forEach((b,i)=>{let I;if(i||mode!='race')I=ai(b,tr,i?[0,.95,.915,.88][i]:.97);
+  all.forEach((b,i)=>{let I;if(i||mode!='race')I=(i||mode=='title'?aiTruco:ai)(b,tr,i?[0,.95,.915,.88][i]:.97);
    else{const k=(inp.r?1:0)-(inp.l?1:0);I={gas:inp.gas,turbo:inp.turbo,fly:flying(),tilt:k||motion.val()}}
    if(mode=='over'&&b.x>tr.fin+130)I={gas:0,brake:1,tilt:0};if(b.done&&b.x>tr.fin+200)I={gas:0,brake:1,tilt:0};
    if(mode=='title'&&!i)I.k=1;
@@ -931,7 +949,7 @@ $('sens').value=save.sens;$('inv').checked=save.inv;$('mus').checked=save.mus;$(
 $('opts').addEventListener('input',()=>{save.sens=+$('sens').value;save.inv=$('inv').checked;save.mus=$('mus').checked;save.sfx=$('sfx').checked;save.gho=$('gho').checked;store();vol()});
 try{if(sessionStorage.getItem('ajo2')){sessionStorage.removeItem('ajo2');motion.again=!!window.DeviceMotionEvent?.requestPermission}}catch(e){}
 title();ui();requestAnimationFrame(frame);
-if(location.protocol=='file:')window.__t={onEvent,festejo,look,chars,tapJump,vary,TRICKS,tapGas,addStyle,riders,tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
+if(location.protocol=='file:')window.__t={aiTruco,onEvent,festejo,look,chars,tapJump,vary,TRICKS,tapGas,addStyle,riders,tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
 }
 </script>
 </body>
