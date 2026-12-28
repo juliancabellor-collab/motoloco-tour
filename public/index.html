@@ -925,7 +925,7 @@ function onEvent(k,n){
 function addStyle(v){if(pod||me.done||me.style>=1)return;me.style=Math.min(1,me.style+v);if(me.style>.995){me.style=1;listoT=clock;beep('listo')}}
 /* ---------- superpoderes: uno por piloto, en el mismo orden que chars ---------- */
 const PODER=[null,
- {n:'Meganane',d:1.3,e:'Un rayo láser azul sale del foco de la moto y bota a todos los rivales que van adelante.'},
+ {n:'Meganane',d:1.3,e:'Un rayo láser azul bota a todos los rivales que van adelante y te da un impulso con el turbo lleno.'},
  {n:'Bios hack',d:2.6,e:'Hackea las motos de los rivales y las deja detenidas un momento.'},
  {n:'Headcrash',d:SUPER,e:'Le crece la cabeza, lo envuelve un halo de poder y arranca un super turbo que choca y bota a los que alcanza.'},
  {n:'Armatoste',d:4.5,e:'La moto se transforma en un robot gigante. El temblor de sus pasos bota a los rivales.'},
@@ -948,7 +948,7 @@ function lanzar(b){
  const yo=b===me,k=riders[b.i].c,d=PODER[k].d*(yo?1:.7),viv=all.filter(q=>q!==b&&!q.done&&(yo||Math.abs(q.x-b.x)<900)),S=oye(b)?beep:()=>{};
  b.style=0;b.pod={k,t:0,d,v:k==1?viv.filter(q=>q.x>b.x+10):[]};if(yo)pod=b.pod;
  const suelta=()=>{b.air=false;b.hands=b.feet=b.ext=b.wl=b.wt=b.sup=0},frena=luz=>viv.forEach(q=>{if(inmune(q))return;const D=q===me?d*.75:d;q.hack=q.hd=D;q.luz=luz;if(!q.air){q.vx*=.25;q.vy*=.25}if(q===me){me.prot=CALMA+D;me.hands=me.feet=me.ext=0;golpeo=riders[b.i].n;say(luz?'¡'+golpeo+' te dejó inmóvil!':'¡'+golpeo+' te hackeó!',D)}});
- if(k==1)S('laser');
+ if(k==1){S('laser');if(yo){b.sup=d;b.boost=1;b.prot=CALMA}} // solo a quien juega: sin este impulso, el rayo despeja pero no adelanta
  if(k==2){frena(0);S('hack')}
  if(k==3){b.sup=SUPER*(yo?1:.7);S('super')}
  if(k==5){suelta();b.angel=d;frena(1);S('angel');for(let i=0;i<26;i++)puff(b.x,b.y-24,i%3?'#ffffff':'#ffe89a',170)}
