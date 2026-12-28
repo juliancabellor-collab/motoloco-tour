@@ -644,7 +644,7 @@ const newBike=(i,t)=>({i,x:150-i*28,y:t.gy(150-i*28),vx:0,vy:0,ang:0,av:0,air:fa
 function fall(b,why){b.sup=b.hands=b.feet=b.ext=b.wl=b.wt=b.gt=b.jb=0;b.air=false;b.crash=1.25;b.crashes++;b.vx*=.6;ev(b,'crash',why)}
 /* Armatoste: corre pegado al suelo y no se puede caer */
 /* Arcángel: planea sobre la pista sin tocarla y al terminar vuelve a la moto en el aire */
-function volar(b,dt,t){b.angel-=dt;b.safe=.2;b.turbo=false;b.ang=0;b.vx+=(300-b.vx)*Math.min(1,dt*3);b.x+=b.vx*dt;let g=1e9;for(let i=0;i<=120;i+=20)g=Math.min(g,t.gy(b.x+i));
+function volar(b,dt,t){b.angel-=dt;b.safe=.2;b.turbo=false;b.ang=0;b.vx+=((b===me?250:300)-b.vx)*Math.min(1,dt*3);b.x+=b.vx*dt;let g=1e9;for(let i=0;i<=120;i+=20)g=Math.min(g,t.gy(b.x+i));
  const y0=b.y,q=b.angel<.35?16:58;b.y+=(g-q-b.y)*Math.min(1,dt*5);b.y=Math.min(b.y,t.gy(b.x)-6);b.vy=clamp((b.y-y0)/dt,-120,120);
  if(b.angel<=0||b.done){b.angel=0;b.air=true;b.airT=b.rot=b.av=0;b.jd=true;b.vy=0;b.safe=1;b.ang=Math.atan((t.gy(b.x+30)-t.gy(b.x))/30)}}
 function correrRobot(b,dt,t){
@@ -929,7 +929,7 @@ const PODER=[null,
  {n:'Bios hack',d:2.6,e:'Hackea las motos de los rivales y las deja detenidas un momento.'},
  {n:'Headcrash',d:SUPER,e:'Le crece la cabeza, lo envuelve un halo de poder y arranca un super turbo que choca y bota a los que alcanza.'},
  {n:'Armatoste',d:4.5,e:'La moto se transforma en un robot gigante. El temblor de sus pasos bota a los rivales.'},
- {n:'Arcángel',d:3.2,e:'Le salen alas y vuela sobre la pista. Su luz deja inmóviles a todos los rivales.'}];
+ {n:'Arcángel',d:2,dr:2.24,e:'Le salen alas y vuela sobre la pista. Su luz deja inmóviles a todos los rivales.'}];
 /* b.pod guarda el poder en uso de cada piloto; pod es el de quien juega.
  Los rivales avisan antes (b.carga) y el suyo dura menos. Contra quien juega hay más piedad: el rayo y el temblor
  se esquivan en el aire, el freno dura menos y después de cada golpe hay unos segundos de calma (b.prot). */
@@ -945,7 +945,7 @@ function usarPoder(){
  if(k==1&&!viv.some(b=>b.x>me.x+10))return say('¡No llevas a nadie delante!');if((k==2||k==5)&&!viv.length)return say('¡No quedan rivales en pista!');
  lanzar(me);say('¡'+PODER[k].n.toUpperCase()+'!',1.1);$('msg').className='pw';zt=0;shake=5}
 function lanzar(b){
- const yo=b===me,k=riders[b.i].c,d=PODER[k].d*(yo?1:.7),viv=all.filter(q=>q!==b&&!q.done&&(yo||Math.abs(q.x-b.x)<900)),S=oye(b)?beep:()=>{};
+ const yo=b===me,k=riders[b.i].c,d=yo?PODER[k].d:PODER[k].dr||PODER[k].d*.7,viv=all.filter(q=>q!==b&&!q.done&&(yo||Math.abs(q.x-b.x)<900)),S=oye(b)?beep:()=>{};
  b.style=0;b.pod={k,t:0,d,v:k==1?viv.filter(q=>q.x>b.x+10):[]};if(yo)pod=b.pod;
  const suelta=()=>{b.air=false;b.hands=b.feet=b.ext=b.wl=b.wt=b.sup=0},frena=luz=>viv.forEach(q=>{if(inmune(q))return;const D=q===me?d*.75:d;q.hack=q.hd=D;q.luz=luz;if(!q.air){q.vx*=.25;q.vy*=.25}if(q===me){me.prot=CALMA+D;me.hands=me.feet=me.ext=0;golpeo=riders[b.i].n;say(luz?'¡'+golpeo+' te dejó inmóvil!':'¡'+golpeo+' te hackeó!',D)}});
  if(k==1){S('laser');if(yo){b.sup=d;b.boost=1;b.prot=CALMA}} // solo a quien juega: sin este impulso, el rayo despeja pero no adelanta

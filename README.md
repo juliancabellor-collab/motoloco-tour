@@ -40,7 +40,7 @@ La barra de estilo llena enciende el botón Poder (tecla E). Cada piloto tiene e
 
 ## Rivales
 
-Los rivales son los otros cuatro pilotos (`riders[1..4]`, armados por `dress()`), cada uno con su color de moto, velocidad y trucos favoritos en `RIVAL`. Llenan su barra de estilo con trucos y, al completarla, `rivalPoder()` avisa 1,1 s antes y lanza el poder con `lanzar(b)`. Dura un 30 % menos que el de quien juega. El Meganane, el Headcrash (que bota a quien alcanza por delante, ver `cabezazo()`) y el Armatoste se esquivan en el aire, y después de cada golpe hay unos segundos de calma (`b.prot`). `pique()` hace que aprieten si quien juega se escapa y aflojen un poco si queda muy atrás. Al usarlo, `acercar()` hace un zoom de 1,25× con cámara lenta de menos de un segundo (se omite si el teléfono pide menos movimiento).
+Los rivales son los otros cuatro pilotos (`riders[1..4]`, armados por `dress()`), cada uno con su color de moto, velocidad y trucos favoritos en `RIVAL`. Llenan su barra de estilo con trucos y, al completarla, `rivalPoder()` avisa 1,1 s antes y lanza el poder con `lanzar(b)`. Dura un 30 % menos que el de quien juega, salvo el Arcángel, que tiene su propia duración (`dr`) porque el de quien juega se acortó para emparejarlo. El Meganane, el Headcrash (que bota a quien alcanza por delante, ver `cabezazo()`) y el Armatoste se esquivan en el aire, y después de cada golpe hay unos segundos de calma (`b.prot`). `pique()` hace que aprieten si quien juega se escapa y aflojen un poco si queda muy atrás. Al usarlo, `acercar()` hace un zoom de 1,25× con cámara lenta de menos de un segundo (se omite si el teléfono pide menos movimiento).
 
 ## Obstáculos
 
