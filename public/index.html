@@ -1430,10 +1430,10 @@ function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabl
 $('ralB').onclick=()=>{audio();show('rally');verRally()};$('ralX').onclick=()=>show('title');$('ralG').onclick=conSensor(()=>startRally());
 const lugarDe=i=>LUGAR.find(l=>l.t==i)?.n||themes[i].name;
 /* el paisaje de una etapa encuadrado en su lugar más reconocible: tarjetas del Tour y retos */
-function foto(i,c=mk(160,86)){const T=themes[i],g=c.getContext('2d'),x={3:260,6:250,9:222,4:255,10:146,7:296,5:248}[i];
+function fotoEtapa(i,c=mk(160,86)){const T=themes[i],g=c.getContext('2d'),x={3:260,6:250,9:222,4:255,10:146,7:296,5:248}[i];
  g.drawImage(skyFor(T,160,86),0,0);T.layers.forEach((l,j)=>{const X=80-(j==2?x*1.7%LW:x),Y=[-4,-8,2][j];for(const o of[-LW,0,LW])g.drawImage(l,X+o|0,Y)});g.fillStyle=T.top;g.fillRect(0,79,160,2);g.drawImage(T.soilC,0,0,160,5,0,81,160,5);return c}
 function elegirEtapa(){if(mode!='title')title();const L=$('etaL');show('etapas');if(!L.children[1])ETAPAS.forEach((i,k)=>{const b=document.createElement('button'),n=document.createElement('b'),m=document.createElement('small');
-  b.className='eta';n.textContent=k+1+'. '+lugarDe(i).replace(' de Atacama','');b.append(foto(i),n,m);b.onclick=conSensor(()=>startTour(k));L.insertBefore(b,$('etaX'))});
+  b.className='eta';n.textContent=k+1+'. '+lugarDe(i).replace(' de Atacama','');b.append(fotoEtapa(i),n,m);b.onclick=conSensor(()=>startTour(k));L.insertBefore(b,$('etaX'))});
  ETAPAS.forEach((i,k)=>L.children[k].lastChild.textContent=save.best[i]?'Récord '+fmt(save.best[i]):'Sin récord');$('etapas').scrollTop=0}
 $('tourB').onclick=()=>{audio();elegirEtapa()};$('etaX').onclick=()=>show('title');$('tabG').onclick=conSensor(()=>{rival=null;tour=null;start(tabI)});
 
@@ -1475,7 +1475,7 @@ async function copyDare(i,btn){const g=ghosts[i];if(!g||btn.disabled)return;cons
 const COD='[BCDFGHJKMNPQRSTVWXYZ2-9]{6}',codigoDe=t=>(RegExp('[?&]reto=('+COD+')(?![\\w-])','i').exec(t)||RegExp('^\\s*('+COD+')\\s*$','i').exec(t)||[])[1]?.toUpperCase();
 async function pedirReto(c){const q=await callApi('?c='+c,{},'reto'),[r]=okRows([q]);if(!r||!ETAPAS.includes(q.i)||q.reg!==REGLAS||!(q.t>5&&q.t<600))throw Error('Ese reto es de otra versión del juego');return{i:q.i,n:r.n,t:r.t,d:r.d}}
 function guardarReto(q){const L=(friends[q.i]||[]).filter(f=>f.n!=q.n||f.t<q.t);if(!L.some(f=>f.n==q.n))L.push({n:q.n,t:q.t,d:q.d});friends[q.i]=L.sort((a,b)=>a.t-b.t).slice(0,10);return keep('ajolote-f',friends)}
-function verReto(q,c){show('reto');$('retT').textContent='¡'+q.n+' te reta!';$('retC').hidden=false;foto(q.i,$('retC'));const mio=save.best[q.i];
+function verReto(q,c){show('reto');$('retT').textContent='¡'+q.n+' te reta!';$('retC').hidden=false;fotoEtapa(q.i,$('retC'));const mio=save.best[q.i];
  $('retP').textContent=lugarDe(q.i)+' en '+fmt(q.t)+(mio?'\nTu récord: '+fmt(mio):'')+'\nSu fantasma dorado corre contigo. ¿Le ganas?';$('retG').hidden=false;$('retG').textContent='Aceptar reto';$('retG').onclick=conSensor(()=>{rival=q;tour=null;start(q.i)});
  $('retA').textContent=!APP&&touch&&c?'¿Tienes el juego instalado? Ábrelo desde su ícono, entra a Tabla y escribe '+c+'.':''}
 async function abrirReto(c){show('reto');$('retT').textContent='Te llegó un reto';$('retP').textContent='Buscándolo…';$('retC').hidden=$('retG').hidden=true;$('retA').textContent='';
