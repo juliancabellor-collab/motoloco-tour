@@ -927,7 +927,7 @@ function addStyle(v){if(pod||me.done||me.style>=1)return;me.style=Math.min(1,me.
 const PODER=[null,
  {n:'Meganane',d:1.3,e:'Un rayo láser azul sale del foco de la moto y bota a todos los rivales que van adelante.'},
  {n:'Bios hack',d:2.6,e:'Hackea las motos de los rivales y las deja detenidas un momento.'},
- {n:'Headcrash',d:SUPER,e:'Le crece la cabeza, lo envuelve un halo de poder y arranca un super turbo.'},
+ {n:'Headcrash',d:SUPER,e:'Le crece la cabeza, lo envuelve un halo de poder y arranca un super turbo que choca y bota a los que alcanza.'},
  {n:'Armatoste',d:4.5,e:'La moto se transforma en un robot gigante. El temblor de sus pasos bota a los rivales.'},
  {n:'Arcángel',d:3.2,e:'Le salen alas y vuela sobre la pista. Su luz deja inmóviles a todos los rivales.'}];
 /* b.pod guarda el poder en uso de cada piloto; pod es el de quien juega.
@@ -956,8 +956,12 @@ function lanzar(b){
 /* golpe de un poder que bota de la moto; de es quien lo lanzó */
 const botar=(b,de)=>{if(inmune(b))return;if(b===me){if(b.air){b.prot=2.5;score+=100;addStyle(.15);say('¡Esquivado! +100',1);beep('limpio');return}b.prot=CALMA;golpeo=riders[de.i].n}
  fall(b,'poder');for(let i=0;i<14;i++)puff(b.x,b.y-12,i%2?'#fff4dc':'#7fc8ff',140);if(oye(b))beep('bota')};
+/* Headcrash: mientras dura el super turbo, bota a quien alcanza por delante, también en el aire */
+function cabezazo(b){for(const q of all){const d=q.x-b.x;if(q===b||d<-10||d>50||Math.abs(q.y-b.y)>150||inmune(q)||q.safe>0&&q.crashes)continue;
+ const n=q.crashes;botar(q,b);if(q.crashes>n){if(oye(b))shake=Math.max(shake,7);if(b===me)say('¡Cabezazo a '+riders[q.i].n+'!',.9)}}}
 function podPaso(b,dt){const p=b.pod;
  p.t+=dt;if(p.k==1){for(const o of tr.obs)if(!o.r&&o.x>b.x&&o.x-b.x<Math.min(p.t*1900,W))romper(o,b,tr);p.v=p.v.filter(q=>{if(q.x-b.x>p.t*1900&&p.t<p.d-.05)return true;botar(q,b)})}
+ if(p.k==3&&b.sup>0)cabezazo(b);
  if(p.k==3?b.sup<=0:p.k==4?!(b.robot>0):p.k==5?!(b.angel>0):p.t>=p.d||b.done){b.pod=null;if(b===me)pod=null}}
 /* cuándo usa su poder un rival: con la barra llena, alguien al alcance y nadie más usando el suyo */
 function rivalPoder(b,dt){
@@ -965,7 +969,7 @@ function rivalPoder(b,dt){
  if(b.style<1||b.pod||b.done||me.done||b.crash>0||b.hack>0||clock<7||clock<podLibre)return;
  const k=riders[b.i].c,cerca=(lo,hi)=>all.some(q=>q!==b&&!q.done&&!(q.hack>0)&&q.x-b.x>lo&&q.x-b.x<hi);
  if(!(k==1?cerca(60,650):k==3?!b.air:k==4?cerca(-150,420):cerca(-500,850)))return;
- b.carga=AVISO;podLibre=clock+5;if(oye(b)){const e=$('avi');e.firstChild.replaceWith(retratoDe(k));$('aviT').textContent=riders[b.i].n+': ¡'+PODER[k].n+'!';$('aviS').textContent=(k==1&&me.x>b.x||k==4)&&!inmune(me)?'¡Salta para esquivarlo!':'';e.hidden=false;aviT=AVISO+.9;beep('aviso')}}
+ b.carga=AVISO;podLibre=clock+5;if(oye(b)){const e=$('avi');e.firstChild.replaceWith(retratoDe(k));$('aviT').textContent=riders[b.i].n+': ¡'+PODER[k].n+'!';$('aviS').textContent=((k==1||k==3)&&me.x>b.x||k==4)&&!inmune(me)?'¡Salta para esquivarlo!':'';e.hidden=false;aviT=AVISO+.9;beep('aviso')}}
 /* los rivales aprietan si quien juega se escapa y aflojan un poco si lo dejan muy atrás */
 const pique=b=>clamp((me.x-b.x-120)/1300,-.05,.2);
 let aviT=0;const avisos={},retratoDe=k=>avisos[k]||=(()=>{const c=mk(56,64);c.getContext('2d').drawImage(retrato(chars[k].ch),0,0);return c})();
