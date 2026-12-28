@@ -47,3 +47,8 @@ Cambian los tiempos, así que `REGLAS` (en `index.html` y `lib/tabla.js`) separa
 ## Trajes
 
 `TRAJES` guarda colores y piezas de cada traje, y `trajesL` los puntos que lo desbloquean. Las piezas se dibujan sobre los ejes del torso, así que sirven para todas las poses. La cara siempre queda a la vista.
+
+## Retos
+Al retar, `copyDare` envía la vuelta a `/api/reto` (reglas en `lib/reto.js`, las mismas validaciones de la tabla) y recibe un código de seis caracteres. El mensaje lleva solo el enlace `/?reto=CÓDIGO`. El mismo reto da siempre el mismo código. Quien lo abre ve la pantalla `#reto`; en la app instalada se pega el mensaje o el código en Tabla. Los códigos largos `MLT2.` todavía se leen, y solo se generan donde no hay servidor.
+
+`public/portada.jpg` es la imagen que muestran los chats junto al enlace.

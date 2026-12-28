@@ -10,6 +10,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Motoloco">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="MOTOLOCO TOUR">
+<meta property="og:description" content="Motocross de 16 bits por Chile. Corre, salta y gánales a tus amigos. Gratis y sin instalar nada.">
+<meta property="og:image" content="https://motoloco-tour.vercel.app/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://motoloco-tour.vercel.app/"><meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="moto-180.png">
 <link rel="icon" type="image/png" href="moto-192.png">
@@ -74,7 +80,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 /* pantallas */
 .scr{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;padding:18px 16px;gap:14px;text-align:center}
 .scr>*{flex-shrink:0}.scr>:first-child{margin-top:auto}.scr>.row:nth-last-child(-n+2),#optX,#garX,#tabX,#pilX,#triX,#etaL,#inst>:last-child{margin-bottom:auto}
-#garage,#board,#inst,#tricks,#pilots,#rally,#etapas{background:#2a1238f2}
+#garage,#board,#inst,#tricks,#pilots,#rally,#etapas,#reto{background:#2a1238f2}
 .tab{width:min(100%,520px);display:grid;gap:4px}.tab>div{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 12px;min-height:34px;background:var(--plum);text-align:left}.tab .me{background:var(--teal);color:#08302e}.tab span:nth-child(3){font-variant-numeric:tabular-nums}
 .tab .btn{min-height:44px;padding:4px 12px;background:var(--night);color:var(--ink)}.btn.cup{background:var(--coral);color:#3a0010}.btn:disabled{opacity:.6}
 a{color:var(--sun)}#scope{display:flex;box-shadow:0 0 0 3px var(--ink)}#scope[hidden]{display:none}#scope button{min-height:44px;min-width:130px;background:var(--night);touch-action:manipulation}#scope [aria-pressed=true]{background:var(--teal);color:#08302e}
@@ -108,7 +114,7 @@ label{display:flex;gap:14px;align-items:center;justify-content:space-between;wid
 input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width:26px;height:26px;accent-color:var(--sun)}
 #shareT{position:absolute;top:8px;right:10px;margin:0!important}
 @media(max-width:520px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}#stats{gap:18px!important}}
-@media(max-height:460px){.scr{gap:9px;padding-block:10px}#gTop{grid-template-columns:150px 1fr}#over{padding-bottom:0}#over>.row:last-child{position:sticky;bottom:0;width:100%;padding:6px 0 10px;background:#2a1238}#over h2{font-size:32px}#stats b{font-size:26px}#over #oM{max-width:90ch}#tourT{grid-template-columns:1fr 1fr;width:min(100%,640px)}#podW{width:300px}#ralC{width:330px!important}#rally p{max-width:88ch}#garX,#tabX{position:fixed;z-index:2;top:10px;right:14px;margin:0!important}#garage>p{max-width:none;font-size:19px;margin-bottom:auto}#garage>:first-child{margin-top:0}#menu{gap:8px}#title .gr .btn{min-height:50px}#tip{padding:4px 12px;max-width:80ch}}
+@media(max-height:460px){.scr{gap:9px;padding-block:10px}#gTop{grid-template-columns:150px 1fr}#over{padding-bottom:0}#over>.row:last-child{position:sticky;bottom:0;width:100%;padding:6px 0 10px;background:#2a1238}#over h2{font-size:32px}#stats b{font-size:26px}#over #oM{max-width:90ch}#tourT{grid-template-columns:1fr 1fr;width:min(100%,640px)}#podW{width:300px}#ralC{width:330px!important}#retC{width:290px!important}#rally p{max-width:88ch}#garX,#tabX{position:fixed;z-index:2;top:10px;right:14px;margin:0!important}#garage>p{max-width:none;font-size:19px;margin-bottom:auto}#garage>:first-child{margin-top:0}#menu{gap:8px}#title .gr .btn{min-height:50px}#tip{padding:4px 12px;max-width:80ch}}
 /* bordes seguros: isla, esquinas y barra inferior del iPhone */
 .scr{padding-top:calc(18px + var(--st));padding-right:calc(16px + var(--sr));padding-bottom:calc(18px + var(--sb));padding-left:calc(16px + var(--sl))}
 #pad{padding-right:calc(12px + var(--sr));padding-left:calc(12px + var(--sl))}
@@ -142,7 +148,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
 @media(max-height:400px){#pilP{min-height:0;max-width:90ch}}
 #garX,#tabX{position:relative}@media(max-height:460px){#garX,#tabX{position:fixed}}
 #etaL{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(100%,900px)}#etaL .eta{position:relative;flex:0 1 200px;padding:9px 9px 14px;touch-action:manipulation;line-height:1.1;background:none;border:3px solid transparent;border-image:var(--pp) 63 fill/21px/0 stretch}#etaL .eta:active{transform:translateY(2px);filter:brightness(1.12)}
-#etaL canvas{position:static;display:block;width:100%;height:auto;margin-bottom:6px}#etaL b{display:block;font-weight:400;font-size:22px}#etaL small{display:block;font-size:18px;color:var(--sun)}#etapas p{max-width:46ch}#etaX{align-self:center}
+#etaL canvas{position:static;display:block;width:100%;height:auto;margin-bottom:6px}#etaL b{display:block;font-weight:400;font-size:22px}#etaL small{display:block;font-size:18px;color:var(--sun)}#etapas p{max-width:46ch}#etaX{align-self:center}.sen{color:var(--sun)}.sen:empty{display:none}#reto p{max-width:44ch}#reto .row{margin-bottom:0!important}#retA{margin-bottom:auto;font-size:19px}#retC{position:static;width:min(100%,400px);height:auto;box-shadow:0 0 0 3px var(--ink)}#retP{white-space:pre-line}
 @media(orientation:portrait){#etaL{gap:10px;max-width:460px}#etaL .eta{flex-basis:calc(50% - 5px)}}
 @media(max-height:460px){#etapas p{max-width:88ch;font-size:18px}#etaL{gap:8px;max-width:720px}#etaL .eta{flex-basis:calc(25% - 6px);max-width:172px;padding:7px 7px 10px}#etaL b{font-size:19px}#etaL canvas{margin-bottom:4px}#etaX{position:fixed;z-index:2;top:calc(10px + var(--st));right:calc(14px + var(--sr))}}
 </style>
@@ -175,7 +181,7 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
    <div id="tabL" class="tab"></div><p id="tabE"></p>
    <button class="btn cup" id="pubB" hidden>Publicar mi tiempo</button>
    <label>Tu nombre <input type="text" id="nm" maxlength="12" autocomplete="nickname" placeholder="Para tus retos"></label>
-   <label id="cL">Reto o progreso <textarea id="code" rows="2" placeholder="Pega aquí el mensaje completo"></textarea></label>
+   <label id="cL">Reto o progreso <textarea id="code" rows="2" placeholder="Pega el mensaje o escribe el código"></textarea></label>
    <button class="btn cup" id="addC">Agregar</button><p id="tM" role="status"></p>
    <button class="btn main" id="tabX">Listo</button>
   </section>
@@ -206,8 +212,15 @@ input[type=range]{width:150px;accent-color:var(--sun)}input[type=checkbox]{width
   </section>
   <section class="scr" id="etapas" hidden>
    <h2>¿Dónde partimos?</h2>
-   <p>El Tour sigue desde ahí hasta Torres del Paine. Más etapas, mayor premio.</p>
+   <p>El Tour sigue desde ahí hasta Torres del Paine. Más etapas, mayor premio.</p><p class="sen" role="status"></p>
    <div id="etaL" role="group" aria-label="Etapas"><button class="btn" id="etaX">Volver</button></div>
+  </section>
+  <section class="scr" id="reto" hidden>
+   <h2 id="retT"></h2>
+   <canvas id="retC" width="160" height="86" aria-hidden="true"></canvas>
+   <p id="retP" role="status"></p><p class="sen" role="status"></p>
+   <div class="row"><button class="btn main" id="retG">Aceptar reto</button><button class="btn" id="retX">Ir al menú</button></div>
+   <p id="retA"></p>
   </section>
   <section class="scr" id="rally" hidden>
    <h2>Rally Chile</h2>
@@ -854,7 +867,7 @@ function resize(){const r=$('stage').getBoundingClientRect(),a=r.width/Math.max(
  cv.width=W;cv.height=H;cx.imageSmoothingEnabled=false;skyKey=''}
 new ResizeObserver(resize).observe($('stage'));resize();
 function load(i){tr=i=='R'?rTr&&rTr.sem==rSem?rTr:rTr=rutaBuena(rSem):tracks[i];if(!tr.listo)ponerObs(tr);tr.obs.forEach(o=>o.r=o.t=0);if(tr.rally){tr.cps.forEach(c=>c.got=0);tr.T=themes[LUGAR[0].t];fuel=1;quieto=avisoG=0;rcielo=null;rayo=0;rayoT=4}tr.sparks.forEach(s=>s.got=0);pod=null;all=riders.map((_,k)=>newBike(k,tr));me=all[0];clock=0;score=0;recd=[];rstep=0;parts=[];placed=0;cam.x=me.x-W*.3;cam.y=me.y-H*.64}
-const show=id=>['title','opts','pause','over','garage','board','inst','tricks','pilots','rally','etapas'].forEach(k=>$(k).hidden=k!==id);
+const show=id=>['title','opts','pause','over','garage','board','inst','tricks','pilots','rally','etapas','reto'].forEach(k=>$(k).hidden=k!==id);
 function title(){mode='title';tour=null;rival=null;ghost=null;fondo(Math.random()*ETAPAS.length|0);show('title');$('hud').hidden=true;$('pad').classList.remove('on');music(false)}
 const bidon=(()=>{const p=Px(26,28,13,14);p.line(4,-9,9,-12,'#ffc53d',3);p.rect(-7,-7,14,17,'#e8384a');p.rect(-7,-7,3,17,'#ff7a80');p.rect(5,-7,2,17,'#a81e3c');p.rect(-7,8,14,2,'#a81e3c');p.rect(-6,-11,8,2,'#e8384a');p.rect(-6,-11,2,4,'#e8384a');p.rect(0,-11,2,4,'#a81e3c');p.rect(3,-9,3,2,'#c8d0e4');
  p.line(-3,-2,3,5,'#ffe9a0',1);p.line(3,-2,-3,5,'#ffe9a0',1);return p.outline(INK).c})();
@@ -1001,7 +1014,7 @@ function finish(){
  $('podC').hidden=!cup&&pl!=1;if(!cup&&pl==1)victoria();table($('tourT'),tour?standing().map(k=>({n:riders[k].n+(k?'':' (tú)'),v:tour.pts[k]+' pts',me:!k})):[]);
  if(cup){podium(cup);fiesta();const k=cup.indexOf(0);$('oT').textContent=k?'Tour: '+(k+1)+'.º lugar':tour.d?'¡Ganaste desde '+lugarDe(ETAPAS[tour.d])+'!':'¡Campeón del Tour!';$('oM').textContent='Etapa: +'+num(won)+'. Premio del Tour: +'+num(tour.cup)+'. Tiempo total '+fmt(tour.time)+'. Total: '+num(save.pts)+'.'}
  else if(tour)$('oT').textContent='Etapa '+tour.s+' de '+ETAPAS.length+': '+pl+'.º';
- $('retry').textContent='Repetir';$('retry').hidden=$('dare').hidden=!!tour;$('next').textContent=cup?'Correr otro Tour':tour?'Siguiente etapa':'Siguiente pista';$('dare').textContent='Retar a un amigo';$('pubM').hidden=true;$('pubO').hidden=!canPub(tk);if(canPub(tk)&&save.on&&cleanName(save.nm))pubFromResult(tk);
+ $('retry').textContent='Repetir';$('retry').hidden=$('dare').hidden=!!tour;$('next').textContent=cup?'Correr otro Tour':tour?'Siguiente etapa':'Siguiente pista';$('dare').textContent=$('dare').R='Retar a un amigo';$('dare').S=0;$('pubM').hidden=true;$('pubO').hidden=!canPub(tk);if(canPub(tk)&&save.on&&cleanName(save.nm))pubFromResult(tk);
  $('next').focus({preventScroll:true})},1300)}
 function setPause(p){if(p&&(mode=='race'||mode=='count')){setPause.was=mode;mode='pause';show('pause');music(false)}else if(!p&&mode=='pause'){mode=setPause.was;show('');motion.zero();music(true)}}
 
@@ -1401,7 +1414,7 @@ $('triB').onclick=()=>{audio();openTricks()};$('triX').onclick=()=>show('title')
 
 /* ---------- entradas ---------- */
 const K={ArrowUp:'gas',KeyW:'gas',ArrowDown:'jump',KeyS:'jump',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'turbo',ShiftLeft:'turbo',KeyE:'poder',KeyX:'poder'};
-addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('tricks').hidden)$('triX').click();else if(!$('pilots').hidden)$('pilX').click();else if(!$('rally').hidden)$('ralX').click();else if(!$('etapas').hidden)$('etaX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(!e.repeat){if(K[e.code]=='gas')tapGas();if(K[e.code]=='jump')tapJump();if(K[e.code]=='poder')usarPoder()}inp[K[e.code]]=1}});
+addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){if(!$('opts').hidden)$('optX').click();else if(!$('tricks').hidden)$('triX').click();else if(!$('pilots').hidden)$('pilX').click();else if(!$('rally').hidden)$('ralX').click();else if(!$('etapas').hidden)$('etaX').click();else if(!$('reto').hidden)$('retX').click();else if(!$('garage').hidden)$('garX').click();else if(!$('board').hidden){if(e.code=='Escape')$('tabX').click()}else setPause(mode!='pause');return}if(K[e.code]&&(mode=='race'||mode=='count')){e.preventDefault();if(!e.repeat){if(K[e.code]=='gas')tapGas();if(K[e.code]=='jump')tapJump();if(K[e.code]=='poder')usarPoder()}inp[K[e.code]]=1}});
 addEventListener('keyup',e=>{if(K[e.code])inp[K[e.code]]=0});
 const clearInp=()=>{for(const k in inp)inp[k]=0;document.querySelectorAll('.dn').forEach(b=>b.classList.remove('dn'))};
 addEventListener('blur',clearInp);document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);clearInp();AC?.suspend()}else AC?.resume()});
@@ -1409,17 +1422,18 @@ for(const[id,k]of[['gas','gas'],['jump','jump'],['turbo','turbo'],['pow','poder'
  b.addEventListener('pointerdown',e=>{e.preventDefault();if(k=='gas')tapGas();if(k=='jump')tapJump();if(k=='poder')usarPoder();inp[k]=1;b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}});b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
 addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 // Pide la inclinación si hace falta y recién entonces corre. No puede haber un await antes del permiso.
-const conSensor=f=>async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on)return}f()};
+const conSensor=f=>async()=>{if(touch&&!motion.on&&!motion.bad){await $('motionB').onclick();if(!motion.on){document.querySelectorAll('.sen').forEach(e=>e.textContent=$('tip').textContent);return}}document.querySelectorAll('.sen').forEach(e=>e.textContent='');f()};
 $('pauseB').onclick=()=>setPause(true);$('resume').onclick=()=>setPause(false);$('retryP').onclick=$('retry').onclick=()=>start(tr.id);$('quitP').onclick=$('quit').onclick=title;$('next').onclick=()=>{if(tr.rally)return startRally();if(tour)return tour.s>=ETAPAS.length?elegirEtapa():start(ETAPAS[tour.s]);rival=null;start(ETAPAS[(ETAPAS.indexOf(tr.id)+1)%ETAPAS.length])};
 function verRally(){const c=$('ralC'),g=c.getContext('2d');g.imageSmoothingEnabled=false;LUGAR.forEach((L,i)=>{const T=themes[L.t],n=[0,0,0,.35,1,1,0][i],sky=(DIA[L.t]||T.sky).map((k,j)=>i==3?mez(k,OCASO[j],.9):i==6?ALBA[j]:mez(k,NOCHE[j],n)),q=mk(43,84),z=q.getContext('2d');z.drawImage(skyFor({sky,sun:n==1?['#f4f0ff','#cfc8ec',.7,7]:['#fffbe0','#ffe0a0',.7,8],stars:n==1},43,84),0,0);
   T.layers.forEach((l,k)=>{const im=n==1?(T.R?.noc[k]||nocturno(l,.7)):l;z.drawImage(im,[[-235,-200,-60],[-20,-208,-8],[-60,-220,-120],[-44,-165,-60],[-60,-114,-80],[-64,-267,-80],[-223,-90,-60]][i][k],[-38,-46,-44][k]+(k==1?{4:14,10:30}[L.t]||0:0))});z.fillStyle=T.top;z.fillRect(0,72,50,3);z.drawImage(T.soilC,0,0,50,10,0,75,50,10);if(n==1){z.fillStyle='#0b103680';z.fillRect(0,72,50,12)}g.drawImage(q,i*43,0);if(i){g.fillStyle=INK;g.fillRect(i*43-1,0,2,84)}});paint(g,riders[0],25,59);
  const o=save.ral;$('ralM').textContent=o?'Tu mejor rally: '+num(o.p)+' puntos'+(o.n?', '+o.n+(o.n>1?' terminados':' terminado')+(o.g?' y '+o.g+(o.g>1?' ganados':' ganado'):''):', '+o.d+' % de la ruta')+'.':'Todavía no tienes récord.'}
 $('ralB').onclick=()=>{audio();show('rally');verRally()};$('ralX').onclick=()=>show('title');$('ralG').onclick=conSensor(()=>startRally());
 const lugarDe=i=>LUGAR.find(l=>l.t==i)?.n||themes[i].name;
-/* tarjetas del Tour: el paisaje de cada etapa encuadrado en su lugar más reconocible */
-function elegirEtapa(){if(mode!='title')title();const L=$('etaL');show('etapas');if(!L.children[1])ETAPAS.forEach((i,k)=>{const T=themes[i],b=document.createElement('button'),c=mk(160,86),g=c.getContext('2d'),n=document.createElement('b'),m=document.createElement('small'),x={3:260,6:250,9:222,4:255,10:146,7:296,5:248}[i];
-  g.drawImage(skyFor(T,160,86),0,0);T.layers.forEach((l,j)=>{const X=80-(j==2?x*1.7%LW:x),Y=[-4,-8,2][j];for(const o of[-LW,0,LW])g.drawImage(l,X+o|0,Y)});g.fillStyle=T.top;g.fillRect(0,79,160,2);g.drawImage(T.soilC,0,0,160,5,0,81,160,5);
-  b.className='eta';n.textContent=k+1+'. '+lugarDe(i).replace(' de Atacama','');b.append(c,n,m);b.onclick=conSensor(()=>startTour(k));L.insertBefore(b,$('etaX'))});
+/* el paisaje de una etapa encuadrado en su lugar más reconocible: tarjetas del Tour y retos */
+function foto(i,c=mk(160,86)){const T=themes[i],g=c.getContext('2d'),x={3:260,6:250,9:222,4:255,10:146,7:296,5:248}[i];
+ g.drawImage(skyFor(T,160,86),0,0);T.layers.forEach((l,j)=>{const X=80-(j==2?x*1.7%LW:x),Y=[-4,-8,2][j];for(const o of[-LW,0,LW])g.drawImage(l,X+o|0,Y)});g.fillStyle=T.top;g.fillRect(0,79,160,2);g.drawImage(T.soilC,0,0,160,5,0,81,160,5);return c}
+function elegirEtapa(){if(mode!='title')title();const L=$('etaL');show('etapas');if(!L.children[1])ETAPAS.forEach((i,k)=>{const b=document.createElement('button'),n=document.createElement('b'),m=document.createElement('small');
+  b.className='eta';n.textContent=k+1+'. '+lugarDe(i).replace(' de Atacama','');b.append(foto(i),n,m);b.onclick=conSensor(()=>startTour(k));L.insertBefore(b,$('etaX'))});
  ETAPAS.forEach((i,k)=>L.children[k].lastChild.textContent=save.best[i]?'Récord '+fmt(save.best[i]):'Sin récord');$('etapas').scrollTop=0}
 $('tourB').onclick=()=>{audio();elegirEtapa()};$('etaX').onclick=()=>show('title');$('tabG').onclick=conSensor(()=>{rival=null;tour=null;start(tabI)});
 
@@ -1429,15 +1443,16 @@ let tabI=3;
 const ONLINE=/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
 const LINK='https://motoloco-tour.vercel.app';
 let scope=ONLINE?'w':'f',world={},pubAt={},wErr='',wReq=0;
-async function callApi(q,o){const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const r=await fetch('/api/tabla'+q,{cache:'no-store',...o,signal:c.signal}),j=await r.json();if(!r.ok)throw Error(j.error||'La tabla no responde');if(!Array.isArray(j.list))throw Error('La tabla no responde');return j}
- catch(e){throw Error(e.name=='AbortError'||e instanceof TypeError||e instanceof SyntaxError?'Sin conexión con la tabla':e.message)}finally{clearTimeout(k)}}
+async function callApi(q,o,ruta='tabla'){const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const r=await fetch('/api/'+ruta+q,{cache:'no-store',...o,signal:c.signal}),j=await r.json();if(!r.ok)throw Error(j.error||'La tabla no responde');if(ruta=='tabla'&&!Array.isArray(j.list))throw Error('La tabla no responde');return j}
+ catch(e){throw Error(e.name=='AbortError'||e instanceof TypeError||e instanceof SyntaxError?ruta=='tabla'?'Sin conexión con la tabla':'Sin conexión a internet':e.message)}finally{clearTimeout(k)}}
 const okRows=L=>L.filter(q=>q&&typeof q.t=='number'&&typeof q.d=='string'&&/^[\w-]+$/.test(q.d)&&q.d.length%4==0&&q.d.length<=19000).map(q=>({n:cleanName(q.n)||'Anónimo',t:q.t,d:q.d,me:q.me}));
 async function loadWorld(){const i=tabI,n=++wReq;wErr='';board();try{const j=await callApi('?i='+i);if(n!=wReq)return;const mine=save.sent?.[i],L=okRows(j.list).map(q=>mine&&q.d==mine?{...q,me:1}:q);
  // la red puede entregar una copia de hace unos segundos: no borra lo que acabas de publicar
  if(!(Date.now()-(pubAt[i]||0)<90000&&!L.some(q=>q.me)))world[i]=L}catch(e){if(n!=wReq)return;wErr=e.message}if(!$('board').hidden)board()}
 const canPub=i=>ONLINE&&ghosts[i]&&save.sent?.[i]!=ghosts[i].d;
-async function publish(i){const g=ghosts[i];if(!/^[0-9a-f]{32}$/.test(save.id||''))save.id=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store();
- const j=await callApi('',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i,n:save.nm,t:g.t,d:g.d,id:save.id,reg:REGLAS})});
+const miId=()=>{if(!/^[0-9a-f]{32}$/.test(save.id||'')){save.id=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store()}return save.id};
+async function publish(i){const g=ghosts[i];
+ const j=await callApi('',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i,n:save.nm,t:g.t,d:g.d,id:miId(),reg:REGLAS})});
  world[i]=okRows(j.list);pubAt[i]=Date.now();save.on=true;save.sent={...save.sent,[i]:g.d};store();return j.pos?'Publicado: vas '+j.pos+'.º en el mundo.':'Publicado, pero aún no entra entre los 20 mejores.'}
 async function pubFromResult(i){const m=$('pubM'),b=$('pubO');m.hidden=false;b.disabled=true;m.textContent='Publicando tu tiempo…';let t;try{t=await publish(i);b.hidden=true}catch(e){t=e.message+'. Tu récord sigue guardado aquí.';b.hidden=false}b.disabled=false;if(tr.id==i)m.textContent=t}
 /* progreso: viaja como texto para pasar de un navegador a otro */
@@ -1448,13 +1463,29 @@ function applyProgress(o){if(o.reg!==REGLAS)o={...o,best:{},gh:{},sent:{}};if(!s
  tracks.forEach((_,i)=>{const t=N(o.best?.[i],600),g=o.gh?.[i];if(t>5&&(!save.best[i]||t<save.best[i]))save.best[i]=t;if(g&&N(g.t,600)>5&&typeof g.d=='string'&&/^[\w-]+$/.test(g.d)&&g.d.length%4==0&&g.d.length<=19000&&(!ghosts[i]||g.t<ghosts[i].t))ghosts[i]={t:g.t,d:g.d}});
  if(!save.nm)save.nm=cleanName(o.nm);if(bikesL[o.bike]?.p<=save.pts)save.bike=o.bike;if(trajesL[o.tj]?.p<=save.pts)save.tj=o.tj;if(chars[o.char])save.char=o.char;if(o.ral){const a=save.ral||{},b=o.ral,M=(k,m)=>Math.max(a[k]||0,Math.floor(N(b[k],m))||0);save.ral={p:M('p',1e6),d:M('d',100),n:M('n',1e6),g:M('g',1e6)}}store();keep('ajolote-g',ghosts);dress()}
 
-async function copyDare(i,btn){const g=ghosts[i];if(!g)return;const txt='¡Te reto en MOTOLOCO TOUR! '+tracks[i].T.name+' en '+fmt(g.t)+'. Abre '+LINK+' , entra a Tabla y pega este mensaje completo: '+makeCode(i,g);
- try{await navigator.clipboard.writeText(txt);btn.textContent='¡Copiado! Pégalo en un chat'}catch(e){show('board');tabI=i;board();$('code').value=txt;$('code').focus();$('code').select();$('tM').textContent='No pude copiarlo solo. Copia el texto seleccionado y envíalo.'}}
+/* Retos: en la web la vuelta se guarda en el servidor y el mensaje lleva un enlace corto (lib/reto.js).
+ Sin servidor, dentro de claude.ai, el reto viaja completo como texto. */
+const miNombre=()=>cleanName(save.nm)||chars[save.char].n;
+async function copyDare(i,btn){const g=ghosts[i];if(!g||btn.disabled)return;const n=miNombre(),antes=btn.R||=btn.textContent;let cod='';
+ if(ONLINE){if(g.c?.n==n)cod=g.c.c;else{btn.disabled=true;btn.textContent='Creando enlace…';try{cod=(await callApi('',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i,n,t:g.t,d:g.d,id:miId(),reg:REGLAS})},'reto')).c;g.c={n,c:cod};keep('ajolote-g',ghosts)}catch(e){btn.textContent=e.message+'. Reintentar';return}finally{btn.disabled=false}}}
+ const txt='¡Te reto en MOTOLOCO TOUR! Hice '+lugarDe(i)+' en '+fmt(g.t)+'. ¿Me ganas? '+(cod?LINK+'/?reto='+cod:'Abre '+LINK+' , entra a Tabla y pega este mensaje completo: '+makeCode(i,g));
+ if(cod&&touch&&navigator.share)try{await navigator.share({text:txt});btn.textContent=antes;return}catch(e){btn.textContent=e.name=='AbortError'?antes:'Enlace listo: toca para enviar';if(e.name=='AbortError'||e.name=='NotAllowedError'&&!btn.S){btn.S=1;return}}
+ try{await navigator.clipboard.writeText(txt);btn.textContent='¡Copiado! Pégalo en un chat'}catch(e){if(cod&&!btn.S){btn.S=1;btn.textContent='Enlace listo: toca para copiar';return}btn.textContent=antes;show('board');tabI=i;board();$('code').value=txt;$('code').focus();$('code').select();$('tM').textContent='No pude copiarlo solo. Copia el texto seleccionado y envíalo.'}}
+/* recibir: por el enlace (?reto=), o pegando el mensaje o el código en Tabla */
+const COD='[BCDFGHJKMNPQRSTVWXYZ2-9]{6}',codigoDe=t=>(RegExp('[?&]reto=('+COD+')(?![\\w-])','i').exec(t)||RegExp('^\\s*('+COD+')\\s*$','i').exec(t)||[])[1]?.toUpperCase();
+async function pedirReto(c){const q=await callApi('?c='+c,{},'reto'),[r]=okRows([q]);if(!r||!ETAPAS.includes(q.i)||q.reg!==REGLAS||!(q.t>5&&q.t<600))throw Error('Ese reto es de otra versión del juego');return{i:q.i,n:r.n,t:r.t,d:r.d}}
+function guardarReto(q){const L=(friends[q.i]||[]).filter(f=>f.n!=q.n||f.t<q.t);if(!L.some(f=>f.n==q.n))L.push({n:q.n,t:q.t,d:q.d});friends[q.i]=L.sort((a,b)=>a.t-b.t).slice(0,10);return keep('ajolote-f',friends)}
+function verReto(q,c){show('reto');$('retT').textContent='¡'+q.n+' te reta!';$('retC').hidden=false;foto(q.i,$('retC'));const mio=save.best[q.i];
+ $('retP').textContent=lugarDe(q.i)+' en '+fmt(q.t)+(mio?'\nTu récord: '+fmt(mio):'')+'\nSu fantasma dorado corre contigo. ¿Le ganas?';$('retG').hidden=false;$('retG').textContent='Aceptar reto';$('retG').onclick=conSensor(()=>{rival=q;tour=null;start(q.i)});
+ $('retA').textContent=!APP&&touch&&c?'¿Tienes el juego instalado? Ábrelo desde su ícono, entra a Tabla y escribe '+c+'.':''}
+async function abrirReto(c){show('reto');$('retT').textContent='Te llegó un reto';$('retP').textContent='Buscándolo…';$('retC').hidden=$('retG').hidden=true;$('retA').textContent='';
+ try{const q=await pedirReto(c);guardarReto(q);if($('reto').hidden)return;history.replaceState(null,'','/');verReto(q,c)}catch(e){$('retP').textContent=e.message+'.';$('retG').hidden=false;$('retG').textContent='Reintentar';$('retG').onclick=()=>abrirReto(c)}}
+$('retX').onclick=()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}show('title')};
 function board(){const sl=$('tabS');sl.textContent='';ETAPAS.forEach(i=>{const o=document.createElement('option');o.value=i;o.textContent=tracks[i].T.name;sl.append(o)});sl.value=tabI;$('nm').value=save.nm||'';
  const w=scope=='w';$('scope').hidden=!ONLINE;$('webL').hidden=ONLINE;$('sW').setAttribute('aria-pressed',w);$('sF').setAttribute('aria-pressed',!w);
  let L;if(w)L=(world[tabI]||[]).map(f=>({...f,f}));else{L=(friends[tabI]||[]).map(f=>({...f,f}));if(save.best[tabI])L.push({n:'Tú',t:save.best[tabI],me:1})}
  L.sort((a,b)=>a.t-b.t);table($('tabL'),L.map(q=>({n:q.n+(w&&q.me?' (tú)':''),v:fmt(q.t),me:q.me})));
- [...$('tabL').children].forEach((d,k)=>{const q=L[k],b=document.createElement('button');b.className='btn';if(q.me){b.textContent=ghosts[tabI]?'Copiar reto':'Corre para retar';b.disabled=!ghosts[tabI];b.onclick=()=>copyDare(tabI,b)}else{b.textContent='Correr';b.setAttribute('aria-label','Correr contra '+q.n);b.onclick=()=>{audio();rival=q.f;tour=null;start(tabI)}}d.append(b)});
+ [...$('tabL').children].forEach((d,k)=>{const q=L[k],b=document.createElement('button');b.className='btn';if(q.me){b.textContent=ghosts[tabI]?'Retar':'Corre para retar';b.disabled=!ghosts[tabI];b.onclick=()=>copyDare(tabI,b)}else{b.textContent='Correr';b.setAttribute('aria-label','Correr contra '+q.n);b.onclick=()=>{audio();rival=q.f;tour=null;start(tabI)}}d.append(b)});
  const e=$('tabE');e.hidden=!!L.length&&!(w&&wErr);e.textContent=w?wErr?wErr+'.':world[tabI]?'Nadie ha publicado un tiempo aquí. ¡Sé el primero!':'Cargando la tabla…':'Aún no hay tiempos aquí. Corre esta pista o agrega el reto de un amigo.';
  $('pubB').hidden=!w||!canPub(tabI);$('pubB').textContent='Publicar mi tiempo'+(ghosts[tabI]?': '+fmt(ghosts[tabI].t):'')}
 const openBoard=()=>{show('board');scope=='w'?loadWorld():board()};
@@ -1465,9 +1496,10 @@ $('pubO').onclick=()=>{if(cleanName(save.nm))return pubFromResult(tr.id);tabI=tr
 const exportar=msg=>async()=>{const q=packText({reg:REGLAS,pts:save.pts,best:save.best,nm:save.nm,bike:save.bike,tj:save.tj,char:save.char,ral:save.ral,gh:ghosts,...(save.on?{id:save.id,sent:save.sent}:{})}),t='MLP1.'+q+'.'+sum(q);try{await navigator.clipboard.writeText(t);$(msg).textContent=msg=='expM'?'¡Copiado! Pégalo en Tabla, en el otro navegador. No lo publiques: es tu partida.':'¡Copiado!'}catch(e){show('board');board();$('code').value=t;$('code').focus();$('code').select();$('tM').textContent='No pude copiarlo solo. Copia el texto seleccionado.'}};
 $('tabB').onclick=()=>{audio();tabI=tr.id;$('tM').textContent='';openBoard()};$('tabX').onclick=title;$('tabS').onchange=()=>{tabI=+$('tabS').value;scope=='w'?loadWorld():board()};
 $('nm').oninput=()=>{save.nm=cleanName($('nm').value);store()};$('dare').onclick=()=>copyDare(tr.id,$('dare'));
-$('addC').onclick=()=>{const pr=readProgress($('code').value);if(pr){applyProgress(pr);$('code').value='';board();$('tM').textContent='Progreso agregado: '+num(save.pts)+' puntos.';return}
- const q=readCode($('code').value);if(!q&&/MLT1\./.test($('code').value)){$('tM').textContent='Ese reto es de antes de los obstáculos. Pídele a tu amigo uno nuevo.';return}if(!q){$('tM').textContent='No encontré un reto ni un progreso completo ahí. Pega el mensaje entero, sin recortarlo.';return}
- const L=(friends[q.i]||[]).filter(f=>f.n!=q.n||f.t<q.t);if(!L.some(f=>f.n==q.n))L.push({n:q.n,t:q.t,d:q.d});friends[q.i]=L.sort((a,b)=>a.t-b.t).slice(0,10);const ok=keep('ajolote-f',friends);tabI=q.i;scope='f';$('code').value='';board();$('tM').textContent='Reto de '+q.n+' en '+tracks[q.i].T.name+' agregado.'+(ok?'':' No se pudo guardar: solo durará hasta que cierres.')};
+$('addC').onclick=async()=>{const cc=ONLINE&&codigoDe($('code').value);if(cc){$('addC').disabled=true;$('tM').textContent='Buscando el reto…';try{const q=await pedirReto(cc);guardarReto(q);$('code').value='';$('tM').textContent='';if(!$('board').hidden)verReto(q)}catch(e){$('tM').textContent=e.message+'.'}$('addC').disabled=false;return}
+ const pr=readProgress($('code').value);if(pr){applyProgress(pr);$('code').value='';board();$('tM').textContent='Progreso agregado: '+num(save.pts)+' puntos.';return}
+ const q=readCode($('code').value);if(!q&&/MLT1\./.test($('code').value)){$('tM').textContent='Ese reto es de antes de los obstáculos. Pídele a tu amigo uno nuevo.';return}if(!q){$('tM').textContent='No encontré un reto ni un progreso completo ahí. Pega el mensaje entero o escribe el código de 6 letras y números.';return}
+ const ok=guardarReto(q);tabI=q.i;scope='f';$('code').value='';board();$('tM').textContent='Reto de '+q.n+' en '+tracks[q.i].T.name+' agregado.'+(ok?'':' No se pudo guardar: solo durará hasta que cierres.')};
 $('garB').onclick=()=>{audio();sel=null;show('garage');garage()};$('garX').onclick=()=>{sel=null;show('title')};
 $('expB').onclick=exportar('expM');$('expB2').onclick=exportar('expM2');
 /* instalación: solo en la web; el juego queda guardado para jugar sin internet */
@@ -1480,7 +1512,7 @@ $('optB').onclick=()=>{audio();show('opts')};$('optX').onclick=()=>show('title')
 $('sens').value=save.sens;$('inv').checked=save.inv;$('mus').checked=save.mus;$('sfx').checked=save.sfx;$('gho').checked=save.gho!==false;
 $('opts').addEventListener('input',()=>{save.sens=+$('sens').value;save.inv=$('inv').checked;save.mus=$('mus').checked;save.sfx=$('sfx').checked;save.gho=$('gho').checked;store();vol()});
 try{if(sessionStorage.getItem('ajo2')){sessionStorage.removeItem('ajo2');motion.again=!!window.DeviceMotionEvent?.requestPermission}}catch(e){}
-title();ui();requestAnimationFrame(frame);
+title();ui();requestAnimationFrame(frame);{const c=ONLINE&&codigoDe(location.search);if(c)abrirReto(c)}
 if(location.protocol=='file:')window.__t={start,fondo,getFondo:()=>[fonI,fonT,!!velo],sprites,chars,wheelSets,angel,usarPoder,PODER,getPod:()=>pod,getZ:()=>[zt,zv],ponerObs,OBS,obsPx,getMsg:()=>$('msg').textContent,robot,cabezon,ruta,rutaBuena,probar,startRally,ambiente,amb,LUGAR,themes,getFuel:()=>fuel,setFuel:v=>fuel=v,tr:()=>tr,gasto,CARGA,aiTruco,onEvent,festejo,look,chars,tapJump,vary,TRICKS,tapGas,addStyle,riders,tracks,newBike,stepBike,ai,get:()=>({me,all,mode,clock,motion,inp}),setMe:b=>me=b,save,enc,dec,readCode,makeCode,ghosts,friends,getTour:()=>tour,getGhost:()=>ghost,win:n=>{score=n;me.x=tr.fin-60;me.y=tr.gy(me.x);me.air=false}};
 }
 </script>

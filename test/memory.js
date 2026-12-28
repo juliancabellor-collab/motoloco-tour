@@ -6,3 +6,7 @@ export function memory() {
     async write(i, list, tag) { await w(); if ((m.get(i)?.tag ?? null) !== tag) return false; m.set(i, { s: JSON.stringify(list), tag: 'e' + ++v }); return true; },
   };
 }
+export function memoryReto() {
+  const m = new Map();
+  return { m, async read(c) { return m.has(c) ? JSON.parse(m.get(c)) : null; }, async write(c, r) { if (m.has(c)) return false; m.set(c, JSON.stringify(r)); return true; } };
+}
